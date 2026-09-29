@@ -1,0 +1,10 @@
+numpy
+scipy
+pandas
+matplotlib
+pyyaml
+opencv-python
+open3d
+transforms3d
+pytest
+pytest-cov
