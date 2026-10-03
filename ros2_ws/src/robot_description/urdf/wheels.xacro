@@ -1,0 +1,106 @@
+<?xml version="1.0"?>
+
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- ===================================================== -->
+  <!-- Wheel parameters                                     -->
+  <!-- ===================================================== -->
+
+  <xacro:property name="wheel_radius" value="0.065"/>
+  <xacro:property name="wheel_width"  value="0.035"/>
+  <xacro:property name="wheel_mass"   value="0.20"/>
+
+
+  <!-- ===================================================== -->
+  <!-- Reusable wheel macro                                 -->
+  <!-- ===================================================== -->
+
+  <xacro:macro
+    name="wheel"
+    params="name parent x y z">
+
+    <!-- Wheel rigid body -->
+
+    <link name="${name}_link">
+
+      <visual>
+
+        <!--
+          URDF cylinder axis is along Z by default.
+          Rotate 90 degrees around X so the wheel axle aligns with Y.
+        -->
+
+        <origin
+          xyz="0 0 0"
+          rpy="1.5708 0 0"/>
+
+        <geometry>
+          <cylinder
+            radius="${wheel_radius}"
+            length="${wheel_width}"/>
+        </geometry>
+
+        <material name="wheel_black">
+          <color rgba="0.05 0.05 0.05 1.0"/>
+        </material>
+
+      </visual>
+
+
+      <collision>
+
+        <origin
+          xyz="0 0 0"
+          rpy="1.5708 0 0"/>
+
+        <geometry>
+          <cylinder
+            radius="${wheel_radius}"
+            length="${wheel_width}"/>
+        </geometry>
+
+      </collision>
+
+
+      <inertial>
+
+        <origin
+          xyz="0 0 0"
+          rpy="0 0 0"/>
+
+        <mass value="${wheel_mass}"/>
+
+        <inertia
+          ixx="0.00025"
+          ixy="0.0"
+          ixz="0.0"
+          iyy="0.00042"
+          iyz="0.0"
+          izz="0.00025"/>
+
+      </inertial>
+
+    </link>
+
+
+    <!-- Wheel joint -->
+
+    <joint
+      name="${name}_joint"
+      type="continuous">
+
+      <parent link="${parent}"/>
+      <child link="${name}_link"/>
+
+      <origin
+        xyz="${x} ${y} ${z}"
+        rpy="0 0 0"/>
+
+      <!-- axle direction -->
+      <axis xyz="0 1 0"/>
+
+    </joint>
+
+  </xacro:macro>
+
+</robot>

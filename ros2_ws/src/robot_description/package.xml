@@ -1,6 +1,5 @@
 <?xml version="1.0"?>
 
-<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
 
   <name>robot_description</name>
@@ -8,20 +7,49 @@
   <version>0.0.1</version>
 
   <description>
-    Robot description and URDF/Xacro model for the Reliability-Aware 4WD UGV.
+    Robot description package for the reliability-aware 4WD autonomous UGV.
   </description>
 
-  <maintainer email="kadambamanikanta311@gmail.com">Manikanta Kadamba</maintainer>
+  <maintainer email="mani@example.com">
+    mani
+  </maintainer>
 
   <license>Apache-2.0</license>
 
 
-  <buildtool_depend>ament_cmake</buildtool_depend>
+  <!-- Build system -->
+
+  <buildtool_depend>ament_python</buildtool_depend>
+
+
+  <!-- Runtime dependencies -->
 
   <exec_depend>xacro</exec_depend>
+
   <exec_depend>robot_state_publisher</exec_depend>
+
   <exec_depend>joint_state_publisher</exec_depend>
+
   <exec_depend>joint_state_publisher_gui</exec_depend>
+
   <exec_depend>rviz2</exec_depend>
+
+
+  <!-- Testing -->
+
+  <test_depend>ament_copyright</test_depend>
+
+  <test_depend>ament_flake8</test_depend>
+
+  <test_depend>ament_pep257</test_depend>
+
+  <test_depend>python3-pytest</test_depend>
+
+
+  <export>
+
+    <build_type>ament_python</build_type>
+
+  </export>
 
 </package>
