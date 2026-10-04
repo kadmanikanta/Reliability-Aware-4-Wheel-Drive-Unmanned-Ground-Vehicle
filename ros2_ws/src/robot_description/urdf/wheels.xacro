@@ -6,10 +6,9 @@
   <!-- Wheel parameters                                     -->
   <!-- ===================================================== -->
 
-  <xacro:property name="wheel_radius" value="0.065"/>
-  <xacro:property name="wheel_width"  value="0.035"/>
-  <xacro:property name="wheel_mass"   value="0.20"/>
-
+  <xacro:property name="wheel_radius" value="0.040"/>
+<xacro:property name="wheel_width" value="0.042"/>
+<xacro:property name="wheel_mass" value="0.20"/>
 
   <!-- ===================================================== -->
   <!-- Reusable wheel macro                                 -->

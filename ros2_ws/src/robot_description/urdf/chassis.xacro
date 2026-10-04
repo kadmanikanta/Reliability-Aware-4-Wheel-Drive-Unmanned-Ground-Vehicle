@@ -6,11 +6,10 @@
   <!-- Mechanical parameters                                -->
   <!-- ===================================================== -->
 
-  <xacro:property name="chassis_length" value="0.40"/>
-  <xacro:property name="chassis_width"  value="0.28"/>
-  <xacro:property name="chassis_height" value="0.10"/>
-  <xacro:property name="chassis_mass"   value="3.0"/>
-
+  <xacro:property name="chassis_length" value="0.252"/>
+<xacro:property name="chassis_width" value="0.230"/>
+<xacro:property name="chassis_height" value="0.025"/>
+<xacro:property name="chassis_mass" value="2.0"/>
 
   <!-- ===================================================== -->
   <!-- Ground reference frame                               -->
@@ -27,9 +26,7 @@
 
     <visual>
 
-      <origin
-        xyz="0 0 ${chassis_height / 2.0}"
-        rpy="0 0 0"/>
+      <origin xyz="0 0 0.0525" rpy="0 0 0"/>
 
       <geometry>
         <box size="${chassis_length} ${chassis_width} ${chassis_height}"/>
@@ -45,7 +42,7 @@
     <collision>
 
       <origin
-        xyz="0 0 ${chassis_height / 2.0}"
+        xyz="0 0 0.0525"
         rpy="0 0 0"/>
 
       <geometry>

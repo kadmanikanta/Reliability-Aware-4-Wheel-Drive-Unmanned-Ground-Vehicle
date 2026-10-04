@@ -16,36 +16,49 @@
   <!-- +X forward, +Y left, +Z up                           -->
   <!-- ===================================================== -->
 
-  <!-- Front Left -->
+  <!-- Front -->
   <xacro:wheel
-    name="front_left_wheel"
-    parent="base_link"
-    x="0.14"
-    y="0.16"
-    z="0.065"/>
+      name="front_left_wheel"
+      parent="base_link"
+      x="0.085"
+      y="0.110"
+      z="0.040"/>
 
-  <!-- Front Right -->
   <xacro:wheel
-    name="front_right_wheel"
-    parent="base_link"
-    x="0.14"
-    y="-0.16"
-    z="0.065"/>
+      name="front_right_wheel"
+      parent="base_link"
+      x="0.085"
+      y="-0.110"
+      z="0.040"/>
 
-  <!-- Rear Left -->
+  <!-- Middle -->
   <xacro:wheel
-    name="rear_left_wheel"
-    parent="base_link"
-    x="-0.14"
-    y="0.16"
-    z="0.065"/>
+      name="middle_left_wheel"
+      parent="base_link"
+      x="0.0"
+      y="0.110"
+      z="0.040"/>
 
-  <!-- Rear Right -->
   <xacro:wheel
-    name="rear_right_wheel"
-    parent="base_link"
-    x="-0.14"
-    y="-0.16"
-    z="0.065"/>
+      name="middle_right_wheel"
+      parent="base_link"
+      x="0.0"
+      y="-0.110"
+      z="0.040"/>
+
+  <!-- Rear -->
+  <xacro:wheel
+      name="rear_left_wheel"
+      parent="base_link"
+      x="-0.085"
+      y="0.110"
+      z="0.040"/>
+
+  <xacro:wheel
+      name="rear_right_wheel"
+      parent="base_link"
+      x="-0.085"
+      y="-0.110"
+      z="0.040"/>
 
 </robot>

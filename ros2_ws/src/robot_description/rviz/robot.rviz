@@ -89,6 +89,16 @@ Visualization Manager:
           Show Axes: false
           Show Trail: false
           Value: true
+        middle_left_wheel_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        middle_right_wheel_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
         rear_left_wheel_link:
           Alpha: 1
           Show Axes: false
@@ -122,6 +132,10 @@ Visualization Manager:
           Value: true
         front_right_wheel_link:
           Value: true
+        middle_left_wheel_link:
+          Value: true
+        middle_right_wheel_link:
+          Value: true
         rear_left_wheel_link:
           Value: true
         rear_right_wheel_link:
@@ -137,6 +151,10 @@ Visualization Manager:
             front_left_wheel_link:
               {}
             front_right_wheel_link:
+              {}
+            middle_left_wheel_link:
+              {}
+            middle_right_wheel_link:
               {}
             rear_left_wheel_link:
               {}
@@ -205,10 +223,10 @@ Visualization Manager:
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Pitch: -1.2897964715957642
+      Pitch: 0.639796257019043
       Target Frame: <Fixed Frame>
       Value: Orbit (rviz)
-      Yaw: 4.890401840209961
+      Yaw: 1.0622081756591797
     Saved: ~
 Window Geometry:
   Displays:
@@ -226,5 +244,5 @@ Window Geometry:
   Views:
     collapsed: false
   Width: 1908
-  X: 0
-  Y: 0
+  X: -32
+  Y: -32
