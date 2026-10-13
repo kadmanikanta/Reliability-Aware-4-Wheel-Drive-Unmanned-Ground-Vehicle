@@ -1,0 +1,76 @@
+controller_manager:
+  ros__parameters:
+
+    # Controller execution frequency
+    update_rate: 100
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    diff_drive_controller:
+      type: diff_drive_controller/DiffDriveController
+
+
+diff_drive_controller:
+  ros__parameters:
+
+    # --------------------------------------------------------
+    # THREE LEFT DRIVEN WHEELS
+    # --------------------------------------------------------
+
+    left_wheel_names:
+      - front_left_wheel_joint
+      - middle_left_wheel_joint
+      - rear_left_wheel_joint
+
+
+    # --------------------------------------------------------
+    # THREE RIGHT DRIVEN WHEELS
+    # --------------------------------------------------------
+
+    right_wheel_names:
+      - front_right_wheel_joint
+      - middle_right_wheel_joint
+      - rear_right_wheel_joint
+
+
+    # Distance from left wheel centre line
+    # to right wheel centre line.
+    wheel_separation: 0.220
+
+    # Wheel radius
+    wheel_radius: 0.040
+
+
+    # --------------------------------------------------------
+    # FRAMES
+    # --------------------------------------------------------
+
+    odom_frame_id: odom
+
+    base_frame_id: base_footprint
+
+
+    # --------------------------------------------------------
+    # ODOMETRY
+    # --------------------------------------------------------
+
+    # Use measured joint positions
+    position_feedback: true
+
+    # Do not simply integrate commanded velocity.
+    open_loop: false
+
+    # We will allow EKF/localization to own odom TF later.
+    enable_odom_tf: false
+
+
+    # --------------------------------------------------------
+    # COMMAND SAFETY
+    # --------------------------------------------------------
+
+    cmd_vel_timeout: 0.5
+
+    publish_limited_velocity: true
+
+    velocity_rolling_window_size: 10

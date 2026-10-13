@@ -1,22 +1,73 @@
 <?xml version="1.0"?>
-<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
-<package format="3">
-  <name>robot_simulation</name>
-  <version>0.0.0</version>
-  <description>TODO: Package description</description>
-  <maintainer email="kadambamanikanta311@gmail.com">mani</maintainer>
-  <license>TODO: License declaration</license>
 
-  <test_depend>ament_copyright</test_depend>
-  <test_depend>ament_flake8</test_depend>
-  <test_depend>ament_pep257</test_depend>
-  <test_depend>python3-pytest</test_depend>
-  
-  <exec_depend>ros_gz_sim</exec_depend>
-  <exec_depend>robot_state_publisher</exec_depend>
-  <exec_depend>xacro</exec_depend>
+<package format="3">
+
+  <name>
+    robot_simulation
+  </name>
+
+  <version>
+    0.0.1
+  </version>
+
+  <description>
+    Gazebo simulation and controller configuration
+    for the reliability-aware autonomous 6WD UGV.
+  </description>
+
+  <maintainer email="mani@example.com">
+    mani
+  </maintainer>
+
+  <license>
+    Apache-2.0
+  </license>
+
+
+  <buildtool_depend>
+    ament_python
+  </buildtool_depend>
+
+
+  <exec_depend>
+    robot_description
+  </exec_depend>
+
+  <exec_depend>
+    ros_gz_sim
+  </exec_depend>
+
+  <exec_depend>
+    gz_ros2_control
+  </exec_depend>
+
+  <exec_depend>
+    controller_manager
+  </exec_depend>
+
+  <exec_depend>
+    joint_state_broadcaster
+  </exec_depend>
+
+  <exec_depend>
+    diff_drive_controller
+  </exec_depend>
+
+  <exec_depend>
+    robot_state_publisher
+  </exec_depend>
+
+  <exec_depend>
+    xacro
+  </exec_depend>
+
 
   <export>
-    <build_type>ament_python</build_type>
+
+    <build_type>
+      ament_python
+    </build_type>
+
   </export>
+
 </package>

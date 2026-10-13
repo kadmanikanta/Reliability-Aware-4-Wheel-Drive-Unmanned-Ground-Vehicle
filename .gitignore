@@ -1,4 +1,3 @@
-@"
 # ROS 2
 ros2_ws/build/
 ros2_ws/install/
@@ -10,6 +9,7 @@ __pycache__/
 .pytest_cache/
 .venv/
 venv/
+phd/
 
 # IDE
 .vscode/
@@ -23,11 +23,9 @@ Thumbs.db
 *.bag
 *.db3
 *.log
+log/
 
 # Large generated data
 *.mp4
 *.avi
 *.mov
-"@ | Set-Content .gitignore
-# Python virtual environment
-phd/

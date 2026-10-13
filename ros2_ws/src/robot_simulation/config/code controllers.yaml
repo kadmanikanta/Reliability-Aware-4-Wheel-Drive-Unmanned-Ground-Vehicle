@@ -1,0 +1,91 @@
+controller_manager:
+  ros__parameters:
+
+    # Controller update frequency.
+    # 100 Hz means controllers update every 0.01 seconds.
+    update_rate: 100
+
+    # Publishes wheel joint positions and velocities.
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    # Converts robot linear/angular commands to wheel velocities.
+    diff_drive_controller:
+      type: diff_drive_controller/DiffDriveController
+
+
+diff_drive_controller:
+  ros__parameters:
+
+    # ========================================================
+    # LEFT SIDE
+    # ========================================================
+
+    left_wheel_names:
+      - front_left_wheel_joint
+      - middle_left_wheel_joint
+      - rear_left_wheel_joint
+
+
+    # ========================================================
+    # RIGHT SIDE
+    # ========================================================
+
+    right_wheel_names:
+      - front_right_wheel_joint
+      - middle_right_wheel_joint
+      - rear_right_wheel_joint
+
+
+    # Distance between left and right wheel center lines.
+    wheel_separation: 0.220
+
+    # Radius of every wheel.
+    wheel_radius: 0.040
+
+
+    # ========================================================
+    # ODOMETRY FRAMES
+    # ========================================================
+
+    odom_frame_id: odom
+
+    base_frame_id: base_footprint
+
+
+    # ========================================================
+    # FEEDBACK
+    # ========================================================
+
+    # Use wheel joint position feedback to estimate odometry.
+    position_feedback: true
+
+    # False means use actual wheel feedback rather than
+    # assuming commanded motion occurred perfectly.
+    open_loop: false
+
+
+    # ========================================================
+    # TF
+    # ========================================================
+
+    # Keep false because later our localization/EKF stack
+    # will own the odom -> base_footprint transform.
+    enable_odom_tf: false
+
+
+    # ========================================================
+    # COMMAND SAFETY
+    # ========================================================
+
+    # If no velocity command arrives for 0.5 seconds,
+    # stop the vehicle.
+    cmd_vel_timeout: 0.5
+
+
+    # Publish the velocity after controller limits.
+    publish_limited_velocity: true
+
+
+    # Smooth wheel velocity feedback for odometry.
+    velocity_rolling_window_size: 10

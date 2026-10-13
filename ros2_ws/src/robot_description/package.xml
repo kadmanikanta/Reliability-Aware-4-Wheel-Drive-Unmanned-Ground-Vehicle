@@ -2,53 +2,63 @@
 
 <package format="3">
 
-  <name>robot_description</name>
+  <name>
+    robot_description
+  </name>
 
-  <version>0.0.1</version>
+  <version>
+    0.0.1
+  </version>
 
   <description>
-    Robot description package for the reliability-aware 4WD autonomous UGV.
+    Robot description package for the reliability-aware
+    autonomous six-wheel-drive unmanned ground vehicle.
   </description>
 
   <maintainer email="mani@example.com">
     mani
   </maintainer>
 
-  <license>Apache-2.0</license>
+  <license>
+    Apache-2.0
+  </license>
 
 
-  <!-- Build system -->
-
-  <buildtool_depend>ament_python</buildtool_depend>
-
-
-  <!-- Runtime dependencies -->
-
-  <exec_depend>xacro</exec_depend>
-
-  <exec_depend>robot_state_publisher</exec_depend>
-
-  <exec_depend>joint_state_publisher</exec_depend>
-
-  <exec_depend>joint_state_publisher_gui</exec_depend>
-
-  <exec_depend>rviz2</exec_depend>
+  <buildtool_depend>
+    ament_python
+  </buildtool_depend>
 
 
-  <!-- Testing -->
+  <exec_depend>
+    xacro
+  </exec_depend>
 
-  <test_depend>ament_copyright</test_depend>
+  <exec_depend>
+    robot_state_publisher
+  </exec_depend>
 
-  <test_depend>ament_flake8</test_depend>
+  <exec_depend>
+    joint_state_publisher
+  </exec_depend>
 
-  <test_depend>ament_pep257</test_depend>
+  <exec_depend>
+    joint_state_publisher_gui
+  </exec_depend>
 
-  <test_depend>python3-pytest</test_depend>
+  <exec_depend>
+    rviz2
+  </exec_depend>
+
+  <exec_depend>
+    gz_ros2_control
+  </exec_depend>
 
 
   <export>
 
-    <build_type>ament_python</build_type>
+    <build_type>
+      ament_python
+    </build_type>
 
   </export>
 

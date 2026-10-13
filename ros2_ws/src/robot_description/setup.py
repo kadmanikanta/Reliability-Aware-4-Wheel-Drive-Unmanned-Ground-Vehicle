@@ -1,75 +1,140 @@
-from setuptools import find_packages, setup
 import os
+
 from glob import glob
 
-package_name = 'robot_description'
+from setuptools import find_packages
+from setuptools import setup
+
+
+package_name = "robot_description"
+
 
 setup(
+
     name=package_name,
-    version='0.0.0',
+
+    version="0.0.1",
 
     packages=find_packages(
-        exclude=['test']
+        exclude=["test"]
     ),
 
     data_files=[
-        (
-            'share/ament_index/resource_index/packages',
-            ['resource/' + package_name]
-        ),
+
+        # ----------------------------------------------------
+        # Ament package index
+        # ----------------------------------------------------
 
         (
-            'share/' + package_name,
-            ['package.xml']
+            "share/ament_index/resource_index/packages",
+            [
+                "resource/" + package_name
+            ]
         ),
+
+
+        # ----------------------------------------------------
+        # package.xml
+        # ----------------------------------------------------
+
+        (
+            "share/" + package_name,
+            [
+                "package.xml"
+            ]
+        ),
+
+
+        # ----------------------------------------------------
+        # URDF / XACRO FILES
+        # ----------------------------------------------------
 
         (
             os.path.join(
-                'share',
+                "share",
                 package_name,
-                'launch'
+                "urdf"
             ),
-            glob('launch/*.launch.py')
+
+            glob(
+                "urdf/*"
+            )
         ),
+
+
+        # ----------------------------------------------------
+        # LAUNCH FILES
+        # ----------------------------------------------------
 
         (
             os.path.join(
-                'share',
+                "share",
                 package_name,
-                'urdf'
+                "launch"
             ),
-            glob('urdf/*')
+
+            glob(
+                "launch/*.launch.py"
+            )
         ),
+
+
+        # ----------------------------------------------------
+        # RVIZ CONFIGURATION
+        # ----------------------------------------------------
 
         (
             os.path.join(
-                'share',
+                "share",
                 package_name,
-                'rviz'
+                "rviz"
             ),
-            glob('rviz/*')
+
+            glob(
+                "rviz/*"
+            )
+        ),
+
+
+        # ----------------------------------------------------
+        # CONFIGURATION
+        # ----------------------------------------------------
+
+        (
+            os.path.join(
+                "share",
+                package_name,
+                "config"
+            ),
+
+            glob(
+                "config/*"
+            )
         ),
     ],
 
-    install_requires=['setuptools'],
+    install_requires=[
+        "setuptools"
+    ],
 
     zip_safe=True,
 
-    maintainer='mani',
+    maintainer="mani",
 
-    maintainer_email='mani@todo.todo',
+    maintainer_email="mani@example.com",
 
-    description='Robot description package for the reliability-aware 4WD UGV',
+    description=(
+        "URDF, Xacro, TF and visualization description "
+        "for the reliability-aware autonomous 6WD UGV"
+    ),
 
-    license='Apache-2.0',
+    license="Apache-2.0",
 
-    extras_require={
-        'test': [
-            'pytest',
-        ],
-    },
+    tests_require=[
+        "pytest"
+    ],
 
     entry_points={
-        'console_scripts': [],
+        "console_scripts": []
     },
 )

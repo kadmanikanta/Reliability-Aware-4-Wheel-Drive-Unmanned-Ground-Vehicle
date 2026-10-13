@@ -2,101 +2,128 @@
 
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-  <!-- ===================================================== -->
-  <!-- Wheel parameters                                     -->
-  <!-- ===================================================== -->
+  <!-- ====================================================== -->
+  <!-- WHEEL PARAMETERS                                       -->
+  <!-- ====================================================== -->
 
-  <xacro:property name="wheel_radius" value="0.040"/>
-<xacro:property name="wheel_width" value="0.042"/>
-<xacro:property name="wheel_mass" value="0.20"/>
+  <xacro:property
+      name="wheel_radius"
+      value="0.040"/>
 
-  <!-- ===================================================== -->
-  <!-- Reusable wheel macro                                 -->
-  <!-- ===================================================== -->
+  <xacro:property
+      name="wheel_width"
+      value="0.042"/>
+
+  <xacro:property
+      name="wheel_mass"
+      value="0.20"/>
+
+
+  <!-- ====================================================== -->
+  <!-- REUSABLE WHEEL MACRO                                   -->
+  <!-- ====================================================== -->
 
   <xacro:macro
-    name="wheel"
-    params="name parent x y z">
-
-    <!-- Wheel rigid body -->
+      name="wheel"
+      params="name parent x y z">
 
     <link name="${name}_link">
 
+      <!-- Visible wheel -->
       <visual>
 
         <!--
-          URDF cylinder axis is along Z by default.
-          Rotate 90 degrees around X so the wheel axle aligns with Y.
+          URDF cylinders point along Z by default.
+
+          Rotating 90 degrees about X makes the
+          wheel axle align approximately with Y.
         -->
 
         <origin
-          xyz="0 0 0"
-          rpy="1.5708 0 0"/>
+            xyz="0 0 0"
+            rpy="1.5708 0 0"/>
 
         <geometry>
+
           <cylinder
-            radius="${wheel_radius}"
-            length="${wheel_width}"/>
+              radius="${wheel_radius}"
+              length="${wheel_width}"/>
+
         </geometry>
 
         <material name="wheel_black">
-          <color rgba="0.05 0.05 0.05 1.0"/>
+
+          <color
+              rgba="0.05 0.05 0.05 1.0"/>
+
         </material>
 
       </visual>
 
 
+      <!-- Gazebo collision shape -->
       <collision>
 
         <origin
-          xyz="0 0 0"
-          rpy="1.5708 0 0"/>
+            xyz="0 0 0"
+            rpy="1.5708 0 0"/>
 
         <geometry>
+
           <cylinder
-            radius="${wheel_radius}"
-            length="${wheel_width}"/>
+              radius="${wheel_radius}"
+              length="${wheel_width}"/>
+
         </geometry>
 
       </collision>
 
 
+      <!-- Wheel mass / rotational inertia -->
       <inertial>
 
         <origin
-          xyz="0 0 0"
-          rpy="0 0 0"/>
+            xyz="0 0 0"
+            rpy="0 0 0"/>
 
-        <mass value="${wheel_mass}"/>
+        <mass
+            value="${wheel_mass}"/>
 
         <inertia
-          ixx="0.00025"
-          ixy="0.0"
-          ixz="0.0"
-          iyy="0.00042"
-          iyz="0.0"
-          izz="0.00025"/>
+            ixx="0.000232"
+            ixy="0"
+            ixz="0"
+            iyy="0.000423"
+            iyz="0"
+            izz="0.000232"/>
 
       </inertial>
 
     </link>
 
 
-    <!-- Wheel joint -->
+    <!--
+      continuous joint means the wheel can rotate
+      indefinitely.
+    -->
 
     <joint
-      name="${name}_joint"
-      type="continuous">
+        name="${name}_joint"
+        type="continuous">
 
-      <parent link="${parent}"/>
-      <child link="${name}_link"/>
+      <parent
+          link="${parent}"/>
+
+      <child
+          link="${name}_link"/>
 
       <origin
-        xyz="${x} ${y} ${z}"
-        rpy="0 0 0"/>
+          xyz="${x} ${y} ${z}"
+          rpy="0 0 0"/>
 
-      <!-- axle direction -->
-      <axis xyz="0 1 0"/>
+      <!-- Wheel axle -->
+      <axis
+          xyz="0 1 0"/>
 
     </joint>
 

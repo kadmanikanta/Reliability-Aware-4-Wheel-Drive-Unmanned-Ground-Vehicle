@@ -2,91 +2,117 @@
 
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-  <!-- ===================================================== -->
-  <!-- Mechanical parameters                                -->
-  <!-- ===================================================== -->
+  <!-- ====================================================== -->
+  <!-- CHASSIS PARAMETERS                                     -->
+  <!-- ====================================================== -->
 
   <xacro:property name="chassis_length" value="0.252"/>
-<xacro:property name="chassis_width" value="0.230"/>
-<xacro:property name="chassis_height" value="0.025"/>
-<xacro:property name="chassis_mass" value="2.0"/>
+  <xacro:property name="chassis_width" value="0.230"/>
+  <xacro:property name="chassis_height" value="0.025"/>
+  <xacro:property name="chassis_mass" value="2.0"/>
 
-  <!-- ===================================================== -->
-  <!-- Ground reference frame                               -->
-  <!-- ===================================================== -->
+
+  <!-- ====================================================== -->
+  <!-- BASE FOOTPRINT                                         -->
+  <!-- ====================================================== -->
+
+  <!--
+    base_footprint is the ground-reference frame.
+
+    It intentionally has no visual or collision geometry.
+  -->
 
   <link name="base_footprint"/>
 
 
-  <!-- ===================================================== -->
-  <!-- Main chassis                                         -->
-  <!-- ===================================================== -->
+  <!-- ====================================================== -->
+  <!-- BASE LINK                                              -->
+  <!-- ====================================================== -->
 
   <link name="base_link">
 
+    <!-- Visible chassis -->
     <visual>
 
-      <origin xyz="0 0 0.0525" rpy="0 0 0"/>
+      <origin
+          xyz="0 0 0.0525"
+          rpy="0 0 0"/>
 
       <geometry>
-        <box size="${chassis_length} ${chassis_width} ${chassis_height}"/>
+
+        <box
+            size="${chassis_length}
+                  ${chassis_width}
+                  ${chassis_height}"/>
+
       </geometry>
 
       <material name="chassis_blue">
-        <color rgba="0.10 0.30 0.80 1.0"/>
+
+        <color
+            rgba="0.1 0.3 0.8 1.0"/>
+
       </material>
 
     </visual>
 
 
+    <!-- Collision body used by Gazebo physics -->
     <collision>
 
       <origin
-        xyz="0 0 0.0525"
-        rpy="0 0 0"/>
+          xyz="0 0 0.0525"
+          rpy="0 0 0"/>
 
       <geometry>
-        <box size="${chassis_length} ${chassis_width} ${chassis_height}"/>
+
+        <box
+            size="${chassis_length}
+                  ${chassis_width}
+                  ${chassis_height}"/>
+
       </geometry>
 
     </collision>
 
 
+    <!-- Physical properties -->
     <inertial>
 
       <origin
-        xyz="0 0 ${chassis_height / 2.0}"
-        rpy="0 0 0"/>
+          xyz="0 0 0.0525"
+          rpy="0 0 0"/>
 
       <mass value="${chassis_mass}"/>
 
       <inertia
-        ixx="0.022"
-        ixy="0.0"
-        ixz="0.0"
-        iyy="0.042"
-        iyz="0.0"
-        izz="0.057"/>
+          ixx="0.009"
+          ixy="0.0"
+          ixz="0.0"
+          iyy="0.011"
+          iyz="0.0"
+          izz="0.018"/>
 
     </inertial>
 
   </link>
 
 
-  <!-- ===================================================== -->
-  <!-- Ground frame -> chassis                              -->
-  <!-- ===================================================== -->
+  <!-- ====================================================== -->
+  <!-- BASE FOOTPRINT -> BASE LINK                            -->
+  <!-- ====================================================== -->
 
   <joint
-    name="base_footprint_joint"
-    type="fixed">
+      name="base_footprint_joint"
+      type="fixed">
 
     <parent link="base_footprint"/>
+
     <child link="base_link"/>
 
     <origin
-      xyz="0 0 0"
-      rpy="0 0 0"/>
+        xyz="0 0 0"
+        rpy="0 0 0"/>
 
   </joint>
 

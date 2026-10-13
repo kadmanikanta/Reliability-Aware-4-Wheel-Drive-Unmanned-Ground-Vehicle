@@ -1,22 +1,31 @@
 <?xml version="1.0"?>
 
 <robot
-  xmlns:xacro="http://www.ros.org/wiki/xacro"
-  name="reliability_aware_4wd_ugv">
+    xmlns:xacro="http://www.ros.org/wiki/xacro"
+    name="reliability_aware_6wd_ugv">
 
-  <!-- ===================================================== -->
-  <!-- Include component definitions                        -->
-  <!-- ===================================================== -->
 
-  <xacro:include filename="chassis.xacro"/>
-  <xacro:include filename="wheels.xacro"/>
-  <!-- ===================================================== -->
-  <!-- Wheel placement                                      -->
-  <!-- Coordinate convention:                               -->
-  <!-- +X forward, +Y left, +Z up                           -->
-  <!-- ===================================================== -->
+  <!-- ====================================================== -->
+  <!-- COMPONENT FILES                                       -->
+  <!-- ====================================================== -->
 
-  <!-- Front -->
+  <xacro:include
+      filename="$(find robot_description)/urdf/chassis.xacro"/>
+
+  <xacro:include
+      filename="$(find robot_description)/urdf/wheels.xacro"/>
+
+  <xacro:include
+      filename="$(find robot_description)/urdf/ros2_control.xacro"/>
+
+  <xacro:include
+      filename="$(find robot_description)/urdf/gazebo_control.xacro"/>
+
+
+  <!-- ====================================================== -->
+  <!-- FRONT AXLE                                             -->
+  <!-- ====================================================== -->
+
   <xacro:wheel
       name="front_left_wheel"
       parent="base_link"
@@ -31,22 +40,30 @@
       y="-0.110"
       z="0.040"/>
 
-  <!-- Middle -->
+
+  <!-- ====================================================== -->
+  <!-- MIDDLE AXLE                                            -->
+  <!-- ====================================================== -->
+
   <xacro:wheel
       name="middle_left_wheel"
       parent="base_link"
-      x="0.0"
+      x="0.000"
       y="0.110"
       z="0.040"/>
 
   <xacro:wheel
       name="middle_right_wheel"
       parent="base_link"
-      x="0.0"
+      x="0.000"
       y="-0.110"
       z="0.040"/>
 
-  <!-- Rear -->
+
+  <!-- ====================================================== -->
+  <!-- REAR AXLE                                              -->
+  <!-- ====================================================== -->
+
   <xacro:wheel
       name="rear_left_wheel"
       parent="base_link"

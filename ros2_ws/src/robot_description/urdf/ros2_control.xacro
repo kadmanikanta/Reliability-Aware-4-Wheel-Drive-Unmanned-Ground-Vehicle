@@ -1,0 +1,117 @@
+<?xml version="1.0"?>
+
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- ====================================================== -->
+  <!-- ROS 2 CONTROL HARDWARE DESCRIPTION                     -->
+  <!-- ====================================================== -->
+
+  <ros2_control
+      name="GazeboSimSystem"
+      type="system">
+
+    <hardware>
+
+      <!--
+        Gazebo acts as simulated robot hardware.
+      -->
+
+      <plugin>
+        gz_ros2_control/GazeboSimSystem
+      </plugin>
+
+    </hardware>
+
+
+    <!-- ================= LEFT SIDE ========================= -->
+
+
+    <joint name="front_left_wheel_joint">
+
+      <command_interface
+          name="velocity"/>
+
+      <state_interface
+          name="position"/>
+
+      <state_interface
+          name="velocity"/>
+
+    </joint>
+
+
+    <joint name="middle_left_wheel_joint">
+
+      <command_interface
+          name="velocity"/>
+
+      <state_interface
+          name="position"/>
+
+      <state_interface
+          name="velocity"/>
+
+    </joint>
+
+
+    <joint name="rear_left_wheel_joint">
+
+      <command_interface
+          name="velocity"/>
+
+      <state_interface
+          name="position"/>
+
+      <state_interface
+          name="velocity"/>
+
+    </joint>
+
+
+    <!-- ================= RIGHT SIDE ======================== -->
+
+
+    <joint name="front_right_wheel_joint">
+
+      <command_interface
+          name="velocity"/>
+
+      <state_interface
+          name="position"/>
+
+      <state_interface
+          name="velocity"/>
+
+    </joint>
+
+
+    <joint name="middle_right_wheel_joint">
+
+      <command_interface
+          name="velocity"/>
+
+      <state_interface
+          name="position"/>
+
+      <state_interface
+          name="velocity"/>
+
+    </joint>
+
+
+    <joint name="rear_right_wheel_joint">
+
+      <command_interface
+          name="velocity"/>
+
+      <state_interface
+          name="position"/>
+
+      <state_interface
+          name="velocity"/>
+
+    </joint>
+
+  </ros2_control>
+
+</robot>
