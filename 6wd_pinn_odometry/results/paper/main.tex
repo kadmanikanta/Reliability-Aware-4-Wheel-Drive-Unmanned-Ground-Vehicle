@@ -1,0 +1,254 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\wrap}{\operatorname{wrap}}
+\newcommand{\med}{\operatorname{median}}
+\newcommand{\diag}{\operatorname{diag}}
+\title{Physics-Regularized Six-Wheel Odometry under Encoder Faults and Wheel Slip}
+% Replace with actual author details before submission.
+\author{\IEEEauthorblockN{Author names to be added}
+\IEEEauthorblockA{Affiliations and email addresses to be added}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Six-wheel drive provides redundant encoders, but robustness to corrupted measurements does not imply robustness to wheel--ground slip. This paper evaluates mean aggregation, median aggregation, median plus a neural body-velocity residual, and an identical residual network trained with an additional multi-step kinematic consistency loss. A ROS~2/Gazebo platform supplies actual model-pose ground truth, synchronized encoder measurements, and paired estimator inputs. Six training and three validation trajectories are separated from nine test trajectories. Additional tests introduce unseen encoder faults and compare nine normal-friction with nine low-friction physical simulation runs. On the familiar fault protocol, median odometry rejects single-wheel corruption but fails under a same-side majority fault. For that majority fault, five-seed position RMSE is $0.0302\pm0.0044$~m for the supervised residual and $0.0381\pm0.0133$~m for the physics-regularized residual. Under verified low-friction contact, frozen neural models attain 0.6700 and 0.6716~m pooled position RMSE, compared with 0.5820~m for median odometry. The experiments demonstrate conditional benefits of learned correction, mixed effects of kinematic regularization, and substantial generalization limits. Encoder corruption, physical slip, training-seed variability, and transient versus endpoint error must therefore be evaluated separately.
+\end{abstract}
+\begin{IEEEkeywords}
+wheel odometry, six-wheel drive, encoder faults, skid steering, physics-regularized learning, wheel slip
+\end{IEEEkeywords}
+
+\section{Introduction}
+Wheel odometry provides a compact incremental motion estimate, but its accuracy depends on both measurement quality and the relation between wheel rotation and body motion. Systematic geometric errors can often be calibrated~\cite{borenstein1996}. Skid steering introduces a different difficulty: turning motion depends on contact and slip, so a differential-drive approximation need not reproduce the actual body trajectory~\cite{mandow2007}. A six-wheel robot adds encoder redundancy without eliminating this modeling discrepancy.
+
+These mechanisms should not be conflated. A biased encoder changes the estimator's input even if the robot moves normally. Physical slip changes the relation between measured wheel rotation and displacement even when every encoder is correct. Median aggregation can reject an isolated outlier among three wheels on a side. It cannot recover information lost when a majority on that side is corrupted, nor can it identify common-mode wheel slip from agreement alone. Similarly, a neural correction may learn familiar bias patterns and turning discrepancies without learning a transferable slip model.
+
+Physics-informed learning motivates the use of known structure in data-driven estimation~\cite{karpatne2017,raissi2019}. However, a kinematic consistency term is not a guarantee of improved odometry. The assumed motion model can itself be incomplete, the added constraint can compete with velocity supervision, and the deployment distribution can differ from training. A controlled comparison must therefore hold architecture and training data fixed and report outcomes where regularization does not help.
+
+This paper presents a reproducible simulation study of four estimators: mean odometry (M1), median odometry (M2), a median-based neural residual (M3), and the same network with a nonlinear multi-step consistency loss (M4). Its contributions are: (i) a paired six-encoder benchmark with direct model-pose ground truth and validated timestamp alignment; (ii) an architecture-controlled comparison over five training seeds; and (iii) separate unseen-fault and contact-friction tests exposing the limits of learned correction. The contribution is the measured comparison and failure analysis, rather than a claim of universal slip rejection or a new general-purpose physics-informed neural network.
+
+\section{Related Work}
+Borenstein and Feng~\cite{borenstein1996} separate and calibrate systematic odometry errors associated with wheel geometry. Their work motivates careful measurement against an independent reference, but geometric calibration does not by itself address transient encoder faults. For skid-steer platforms, Mandow \emph{et al.}~\cite{mandow2007} use experimentally identified instantaneous centers of rotation to account for slip in kinematic estimation. Such models are more expressive than treating nominal track width as an exact turning parameter.
+
+Zuo \emph{et al.}~\cite{zuo2020} estimate skid-steer kinematic parameters together with pose using camera and encoder measurements, optionally including an IMU. Their observability analysis highlights the role of complementary sensing. In contrast, all four estimators here receive only wheel-derived measurements at inference. The present experiments do not benchmark against visual--inertial fusion or claim to replace it.
+
+Learned wheel correction is also established outside PINNs. WhONet~\cite{onyekpe2021} learns uncertainties in wheel-speed measurements for vehicle localization. Navone \emph{et al.}~\cite{navone2023} study online attention-based wheel-odometry correction. Our study uses a smaller fixed, memoryless residual and does not reproduce those methods. Instead, it isolates the effect of one kinematic training term and tests whether familiar-fault improvements transfer to unseen faults and physical contact changes.
+
+Theory-guided learning incorporates domain knowledge into statistical models~\cite{karpatne2017}. The PINN formulation of Raissi \emph{et al.}~\cite{raissi2019} encodes governing differential equations in learning. Our M4 uses a narrower construction: predicted body twists are integrated under planar kinematics and compared with training ground-truth transitions. We therefore describe it as \emph{physics-regularized residual odometry}. It neither solves a governing PDE nor models wheel contact forces. Its multi-step term supplies an additional trajectory-level training constraint, whose benefit must be established empirically.
+
+\section{Estimation and Learning}
+\subsection{Six-Wheel Aggregation and Pose Integration}
+Let $\dot\phi_{s,j,k}$ denote measured angular velocity of wheel $j\in\{1,2,3\}$ on side $s\in\{L,R\}$ at time $t_k$. With radius $r=0.040$~m and separation $b=0.220$~m,
+\begin{equation}
+ u_{s,k}^{(1)}=\frac{r}{3}\sum_{j=1}^{3}\dot\phi_{s,j,k},
+ \qquad u_{s,k}^{(2)}=r\,\med_j\dot\phi_{s,j,k}.
+\end{equation}
+For either aggregation, forward and yaw velocities are
+\begin{equation}
+ v_k=\frac{u_{R,k}+u_{L,k}}{2},\qquad
+ \omega_k=\frac{u_{R,k}-u_{L,k}}{b}.
+ \label{eq:twist}
+\end{equation}
+Zero is treated as a valid encoder value, including during a zero-valued fault; it is not silently discarded as missing data.
+
+Every method uses the same midpoint integration at encoder timestamps. With $\Delta t_k=t_k-t_{k-1}$,
+\begin{align}
+ \psi_k&=\psi_{k-1}+\omega_k\Delta t_k,\\
+ \mathbf p_k&=\mathbf p_{k-1}+v_k\Delta t_k
+ \begin{bmatrix}
+ \cos(\psi_{k-1}+\omega_k\Delta t_k/2)\\
+ \sin(\psi_{k-1}+\omega_k\Delta t_k/2)
+ \end{bmatrix}.
+ \label{eq:integration}
+\end{align}
+The current sample is used for the interval ending at $t_k$, matching the existing live estimator. Each offline trial starts at zero position and heading in its own initial frame.
+
+\subsection{Matched Neural Residuals}
+The eight inputs are the six wheel linear speeds and median-derived $v_k,\omega_k$. Each feature is centered and scaled using training statistics only; standard deviations have a numerical floor of 0.01. A fully connected $8$--$32$--$32$--$2$ network with two tanh hidden layers contains 1,410 parameters. Its output layer is initialized to zero. The corrected twist is
+\begin{equation}
+ \widehat{\mathbf q}_k=\mathbf q_k^{(2)}
+       +S f_\theta(\mathbf z_k),\qquad S=\diag(0.2,0.6),
+ \label{eq:residual}
+\end{equation}
+where the output scales are in m/s and rad/s, respectively. Neither commanded motion nor ground truth is an inference input. There is no recurrent state, slip classifier, reliability gate, or post-test correction rule.
+
+Training targets are forward and yaw velocities derived from Gazebo pose. Position and unwrapped yaw are resampled to a uniform time grid and differentiated using a 31-point, third-order Savitzky--Golay filter~\cite{savitzky1964}; derivatives are interpolated back to encoder times. World-frame translational derivatives are projected onto the robot's heading. This smoothing uses ground truth only for offline labels, not as a future input during inference.
+
+For $B$ windows with $H=50$ samples each, let $\mathbf y_{n,h}=S^{-1}(\mathbf q^{\mathrm{gt}}_{n,h}-\mathbf q^{(2)}_{n,h})$. M3 minimizes
+\begin{equation}
+ L_v=\frac{1}{2BH}\sum_{n=1}^{B}\sum_{h=1}^{H}
+ \left\|f_\theta(\mathbf z_{n,h})-\mathbf y_{n,h}\right\|_2^2.
+\end{equation}
+M4 uses the identical architecture and supervised term.
+
+\subsection{Nonlinear Multi-Step Consistency}
+Starting from zero pose, integrate the corrected twists over each window using~\eqref{eq:integration}. The endpoint $\widehat{\boldsymbol\xi}_n\in\R^3$ contains planar displacement and yaw change. Its reference $\boldsymbol\xi_n^{\mathrm{gt}}$ is the measured pose transition expressed in the window's initial frame. For duration $\tau_n$, define
+\begin{equation}
+ D_n=\diag(0.2\tau_n,\,0.2\tau_n,\,0.6\tau_n).
+\end{equation}
+The added loss and combined objective are
+\begin{align}
+ L_{\mathrm{kin}}&=\frac{1}{3B}\sum_{n=1}^{B}
+ \left\|D_n^{-1}(\widehat{\boldsymbol\xi}_n-\boldsymbol\xi_n^{\mathrm{gt}})\right\|_2^2,\\
+ L_{\mathrm{M4}}&=L_v+\lambda L_{\mathrm{kin}},\qquad \lambda=1.
+ \label{eq:loss}
+\end{align}
+Normalization uses translational scales of 0.2~m/s and an angular scale of 0.6~rad/s times the actual horizon. Nonlinear heading-dependent integration couples multiple predictions; this is not merely a repeated pointwise velocity error. A numerical test verifies a nonzero gradient from this term.
+
+The constraint is nevertheless supervised by training pose transitions. It adds no independent sensor information, and the planar nonholonomic approximation omits lateral contact dynamics. Under slip, discrepancies can reflect model mismatch as well as prediction error. These distinctions are essential when interpreting M4.
+
+\section{Experimental Protocol}
+\subsection{Platform and Ground Truth}
+The existing six-wheel simulation is reused with Ubuntu~24.04, ROS~2 Jazzy~\cite{macenski2022}, Gazebo Harmonic, and \texttt{ros2\_control}. The three wheel centers per side lie at longitudinal offsets $+0.085$, $0$, and $-0.085$~m. A single clock bridge and one paired odometry node serve the active joint-state and differential-drive controllers. Encoder measurements arrive at approximately 100~Hz. Offline M1/M2 velocities and relative poses are checked against recorded live topics.
+
+Ground truth is the world pose of the exact Gazebo model \texttt{reliability\_aware\_6wd\_ugv}, read through native transport from \texttt{/world/empty\_world/dynamic\_pose/info}. Model identity and quaternion norms are checked. Child-link poses and wheel-controller odometry are never used as the reference. The model origin coincides with the planar base reference used in the experiment.
+
+Simulation timestamps are integer nanoseconds. Position and unwrapped yaw are interpolated to encoder times with no extrapolation. A single initial SE(2) transform aligns truth and estimates; there is no fitted alignment, scale correction, or endpoint matching. Predefined maximum truth brackets and encoder intervals are 80 and 100~ms. Accepted physical tests have at most 18~ms truth brackets and 32~ms encoder intervals. Their largest live/replay pose-component discrepancy is below $5\times10^{-13}$.
+
+\subsection{Trajectories, Splits, and Training}
+Six complete trajectories train the networks, three distinct trajectories select checkpoints, and nine held-out trajectories evaluate them. Splits occur by entire recording, not random samples. Training includes forward/reverse straight motion and both turning directions. Tests comprise three repetitions each of straight, turning, and combined motion.
+
+The straight test commands 0.15~m/s for 15~s. Turning commands $(v,\omega)=(0.12,0.35)$ in m/s and rad/s for 18~s. Combined motion commands $(0.16,0)$ for 6~s, $(0.13,0.30)$ for 8~s, $(0.12,0)$ for 5~s, and $(0.10,-0.35)$ for 8~s. Baseline trials add 2~s stops before and after movement. Repetitions run in a continuous session with independent initial-frame alignment.
+
+Training and validation recordings are each replayed under C0--C3. These test fault definitions are therefore familiar, although test trajectories are held out. Fifty-sample windows, with stride 10, stay within recordings. Both networks use Adam~\cite{kingma2015}, learning rate $10^{-3}$, batches of 64 windows, gradient-norm clipping at 5, and 120 epochs. M3/M4 share initialization and minibatch permutations within each seed. Checkpoints minimize validation mean$(\mathrm{position\ RMSE}+0.2\,\mathrm{heading\ RMSE})$, with heading in radians.
+
+Five seeds, 20261014--20261018, vary initialization/training order without changing hyperparameters. Test measurements never enter training or checkpoint selection. Additional seed workspaces contain test metadata only. The original seed 20261014 is fixed for detailed encoder and physical transfer tests; it is not chosen as the best test seed.
+
+\begin{table}[t]
+\caption{Conditions. Sensor faults affect estimator inputs only; C6 changes physical contact.}
+\label{tab:conditions}
+\centering\footnotesize
+\begin{tabular}{lp{6.7cm}}
+\toprule
+ID & Intervention\\
+\midrule
+C0 & Unmodified encoder velocities.\\
+C1 & Rear-left encoder: $+8$~rad/s.\\
+C2 & Rear-left encoder: zero velocity.\\
+C3 & Front-left and rear-left encoders: $+8$~rad/s.\\
+C4 & Rear-left and rear-right encoders: $+8$~rad/s.\\
+C5 & Rear-left velocity held for 1~s every 2~s.\\
+G1 & Front-right encoder: $-8$~rad/s.\\
+G2 & Rear-left encoder: $+16$~rad/s.\\
+C6 & Ground $\mu=\mu_2=0.002$ versus control $\mu=\mu_2=1$.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Sensor Faults and Physical Slip}
+Table~\ref{tab:conditions} defines the interventions. Sensor corruption is active during 25--75\% of each recording and is materialized once for all estimators. C5 freezes only selected velocity at its last pre-hold value; timestamps remain correct. It does not emulate dropped messages or frozen time. C4/C5/G1/G2 are held out from training and introduced in an extension protocol fixed before their evaluation. Original model weights remain frozen.
+
+C6 is a separate contact-friction experiment, not synthetic encoder corruption. Copied worlds set the ground's two ODE friction coefficients to 1 for control or 0.002 for a severe low-friction stress test~\cite{sdformat}. Runtime world exports verify the values, and loaded libraries identify DART~6.13.2 and gz-physics~7.8.0. These specified surface coefficients are not calibrated real-material properties or measurements of the effective contact-pair coefficient.
+
+Nine tests per environment repeat identical movement segments, with a 4~s leading stop and 15~s trailing stop for physical settling. Total straight/turning/combined durations are 34/37/46~s. The simulation resets between environments, not between repeats. Low friction runs first; environment order and simulator seeds are not randomized. Neither environment's new recordings enter training. Low friction should be compared with its matched control, because baseline C0 has different stopping durations.
+
+To verify physical slip, a central 0.2~s position difference yields body-forward speed $v^{\mathrm{gt}}$. For median wheel-derived speed $v_w>0.05$~m/s, define
+\begin{equation}
+ s=\frac{v_w-v^{\mathrm{gt}}}{\max(|v_w|,0.05)}.
+ \label{eq:slip}
+\end{equation}
+Predefined acceptance requires $s>0.2$ for at least 1~s in every low-friction straight test. This robot-level longitudinal indicator is not a per-wheel contact or lateral-slip estimate.
+
+\subsection{Metrics and Data Quality}
+Position error is $e_{p,k}=\|\widehat{\mathbf p}_k-\mathbf p_k^{\mathrm{gt}}\|_2$; heading error is $\wrap(\widehat\psi_k-\psi_k^{\mathrm{gt}})\in[-\pi,\pi]$. RMSE pools squared errors across synchronized samples. Maximum error is the largest position error; final drift is endpoint position error averaged over trials. Stops remain in full-trial metrics. Baseline has 21,602 test samples per sensor condition; each physical environment has 35,094. These are temporally correlated samples, not independent statistical replications.
+
+Forty raw recordings are retained: 18 baseline train/validation/test runs, three pilots, 18 physical tests, and one rejected baseline test. The rejected run had a 136~ms encoder gap exceeding the predefined limit and was replaced with identical commands before training. Repeated stamps retain the first sample, matching the live zero-time skip: one in baseline training and 12 across physical recordings. Initial low-friction startup timing failed; a retained retry and all accepted recording audits passed. Exclusions depend on timing, not estimator performance.
+
+\begin{table*}[t]
+\caption{Paired encoder-fault results on nine held-out trajectories, frozen seed 20261014. C0--C3 fault definitions also occur in training; C4/C5/G1/G2 do not. All methods receive the same input arrays.}
+\label{tab:encoder}
+\centering\small
+\input{tables/encoder_results.tex}
+\end{table*}
+
+\section{Results}
+\subsection{Familiar Faults: Benefits and the Median Limit}
+Table~\ref{tab:encoder} shows nominal M1/M2 position RMSE of 0.2040~m. A single rear-left outlier raises M1 error to 1.6415~m, while M2 remains at 0.2040~m. Zeroing that encoder yields 1.0041~m for M1 and again 0.2040~m for M2. This is the expected redundancy benefit when the other two measurements on a side agree.
+
+The same-side C3 majority fault defeats the median: M2 rises to 1.1077~m and $98.50^\circ$. M3/M4 attain 0.0327/0.0324~m for the fixed seed. Figure~\ref{fig:trajectories} shows corresponding examples. These improvements are conditional on training that already includes the same corrupted wheels, amplitude, and fractional fault window. They do not establish recovery from arbitrary two-wheel faults.
+
+Nominal gains also depend on motion. In baseline straight tests, M2 position RMSE is approximately 0.0016~m, compared with 0.0068/0.0070~m for M3/M4. Pooled improvements therefore arise mainly from other motion segments; a learned residual is not uniformly beneficial. Nominal turning discrepancy is observed, but its physical cause is not isolated by this experiment.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{trajectories.pdf}
+\caption{Actual Gazebo pose and four estimates for the first test repeat of each motion, without fitted trajectory alignment. C0 is nominal; C3 corrupts two left-side encoders. Neural corrections learn the familiar fault protocol. Coincident estimates can overlap.}
+\label{fig:trajectories}
+\end{figure*}
+
+\subsection{Training Seeds: No Consistent Physics-Loss Advantage}
+Table~\ref{tab:seeds} and Fig.~\ref{fig:seeds} report variation over five paired seeds. M4's mean position RMSE is slightly lower for C0 and C2, but higher for C1 and C3. Paired mean M4-minus-M3 differences are $-0.00075$, $+0.00162$, $-0.00096$, and $+0.00789$~m, respectively. M4 wins in only two of five C3 seeds, and its C3 standard deviation is approximately three times M3's.
+
+Heading results show the same unfavorable C3 tendency: M3 averages $2.854\pm0.325^\circ$ and M4 $3.435\pm0.897^\circ$. The marginal fixed-seed C3 position advantage therefore does not persist in the seed average. Standard deviations describe training variability on one fixed test dataset; they are not confidence intervals or evidence of statistical significance. No physics-weight sweep was performed, so the conclusion applies to this matched $\lambda=1$ comparison.
+
+\begin{table}[t]
+\caption{Five-seed position results on familiar faults. SD is across training seeds. M4 wins counts lower position RMSE within a paired seed.}
+\label{tab:seeds}
+\centering\footnotesize
+\input{tables/seed_results.tex}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{seed_variation.pdf}
+\caption{Mean pooled position RMSE with sample SD over five training seeds. The physics term has mixed effects and greater C3 variability.}
+\label{fig:seeds}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{physical_slip.pdf}
+\caption{First straight test under each friction setting. Body speed lags wheel rotation under low friction and persists after wheel stopping. Large transient position error can disappear at the endpoint. M1/M2 overlap; error axes intentionally use different scales.}
+\label{fig:slip}
+\end{figure*}
+
+\subsection{Unseen Faults Expose Distribution Dependence}
+For C4, the median retains 0.2040~m position RMSE, whereas M3/M4 reach 0.8828/0.8812~m. Although each side has only one corrupted wheel, the residual converts a robust median baseline into a substantially worse estimate. G1 likewise leaves the median unchanged while M3/M4 reach 0.6452/0.6370~m. Agreement with familiar C0--C3 patterns is insufficient evidence of general fault tolerance.
+
+The unseen larger magnitude G2 is less damaging: M3/M4 attain 0.0963/0.0901~m, below the median but worse than their familiar single-outlier results. C5 yields 0.0255/0.0272~m. Its held velocity changes little on constant-speed segments, so this favorable result is limited to the specified stale-velocity pattern. C5 also improves M1's pooled position error relative to nominal despite adding a fault; accidental compensation of model error is possible. Fault severity should not be inferred solely from its label.
+
+\begin{table*}[t]
+\caption{Physical-friction comparison: nine tests per setting, unmodified encoders, frozen seed-20261014 models. Max.\ error spans samples; final drift averages endpoints. Longer stops distinguish these runs from baseline C0.}
+\label{tab:physical}
+\centering\small
+\input{tables/physical_results.tex}
+\end{table*}
+
+\subsection{Physical Slip and Misleading Endpoint Drift}
+All low-friction straight tests satisfy the slip criterion. Durations above 20\% are 6.120, 4.321, and 4.329~s; mean signed slip during active wheel motion is 0.2544, 0.1803, and 0.1803. Unmodified encoders and runtime contact verification support interpreting these as physical simulation slip. All physical tests settle below 0.01~m/s body speed at the tail.
+
+Table~\ref{tab:physical} shows pooled M1/M2 position RMSE rising from 0.2447~m in control to 0.5820~m under low friction. M3/M4 rise from 0.0352/0.0358~m to 0.6700/0.6716~m. Although their low-friction heading RMSE is lower than M2's, their position RMSE, maximum error, and mean final drift are worse. A claim that either learned model is robust to this physical-slip intervention is unsupported.
+
+Figure~\ref{fig:slip} explains why endpoint error alone is inadequate. Wheel speed rises immediately while actual body speed ramps up; after stopping the wheels, the body coasts. For low-friction straight runs, M2 has 0.2929~m position RMSE and 0.5739~m maximum error, yet mean final drift is only 0.000163~m. Acceleration lag and braking coast nearly cancel in displacement. Short differentiation transients occur in control, motivating the duration criterion rather than a single threshold crossing.
+
+
+
+\section{Discussion and Reproducibility}
+\subsection{What the Constraint Can and Cannot Supply}
+The experiments distinguish robust aggregation, distribution-specific correction, and physical observability. Median aggregation exploits disagreement between redundant measurements. M3/M4 additionally exploit patterns in the six raw channels, helping on familiar same-side faults but allowing unseen corruptions to bypass median robustness. A consistency penalty during training does not guarantee preservation of the baseline under unfamiliar inputs.
+
+The physical test illustrates an information limitation. Equal wheel-speed vectors can accompany different body velocities when contact conditions change. A memoryless function of those vectors cannot uniquely distinguish such states. M4's training-time pose supervision does not become an independent runtime measurement. Complementary sensing, temporal state, or a validated contact model may be necessary; none is evaluated here. This is a design implication of the measured failures, not a proof of the best remedy.
+
+\subsection{Scope and Threats to Validity}
+Results are simulation-only. The low-friction coefficient is deliberately severe and is not tied to a real material. Each environment uses one continuous session, fixed order, and three repeats per motion. Neither randomized terrain nor independent simulator seeds are sampled. Five neural seeds measure variation on a small fixed dataset rather than generalization across robots. Familiar faults have fixed locations, magnitudes, and windows; broader noise processes and actual communication failures remain untested.
+
+The physics model omits lateral velocity and full contact dynamics, and the loss weight is fixed. Further experiments should distinguish sensitivity to model choice from sensitivity to optimization. Online neural latency, hardware encoder behavior, and real-world localization accuracy were not measured. These limits prevent interpreting the study as a deployable slip-robust odometry system.
+
+\subsection{Reproducible Artifacts}
+Raw model poses, encoder positions/velocities, commands, live odometry, synchronized arrays, corrupted inputs, predictions, configurations, and training logs are preserved in the project results directory. Source/input hashes and checkpoint manifests support replay. Manuscript tables and figures are generated from saved measurements rather than manually entered estimates. Seventeen numerical tests cover kinematics, frames, faults, and the nonzero consistency-loss gradient; separate integrity audits verify split isolation, shared inputs, live/replay agreement, and metric recomputation.
+
+The implementation reuses the original platform and live estimator code. A public artifact URL is not claimed here; a repository or archive identifier must accompany the eventual submission. M3/M4 remain offline research implementations.
+
+\section{Conclusion}
+A controlled six-wheel simulation benchmark shows that encoder redundancy and learned residual correction address different errors. Median odometry rejects isolated corruption but fails under a same-side majority fault. Neural correction improves familiar cases, yet unseen wheel/sign combinations can make it worse than the median. Across five seeds, the tested multi-step kinematic loss offers no consistent advantage. Verified low-friction contact further exposes poor transfer and the inadequacy of endpoint drift alone. Reliable claims require separate sensor-fault and physical-slip tests, held-out trajectories, seed variation, and time-resolved error reporting.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

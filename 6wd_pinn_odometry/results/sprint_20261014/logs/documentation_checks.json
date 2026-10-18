@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "broken_links": [],
+  "pdf_checks": {
+    "fault_comparison.pdf": {
+      "pdf_header": true,
+      "type3_fonts_present": false
+    },
+    "repeat_variation.pdf": {
+      "pdf_header": true,
+      "type3_fonts_present": false
+    },
+    "training_curves.pdf": {
+      "pdf_header": true,
+      "type3_fonts_present": false
+    },
+    "trajectories.pdf": {
+      "pdf_header": true,
+      "type3_fonts_present": false
+    }
+  },
+  "visual_review": [
+    "trajectories",
+    "fault_comparison",
+    "repeat_variation",
+    "training_curves"
+  ],
+  "latex_table": "Generated fragment requiring booktabs; LaTeX compilation not tested (pdflatex unavailable)"
+}

@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "artifact_count": 248,
+  "accepted_train_validation_test": [
+    6,
+    3,
+    9
+  ],
+  "rejected_recordings": [
+    "test_turning_2"
+  ],
+  "scope_limits": [
+    "Physical-slip intervention not executed",
+    "One neural initialization seed",
+    "Pre-existing package flake8 failure is separate from scientific checks"
+  ]
+}
+214 integrity checks PASS

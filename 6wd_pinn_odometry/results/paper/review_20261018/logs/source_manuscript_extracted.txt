@@ -1,0 +1,246 @@
+Physics-Regularized Six-Wheel Odometry under Encoder Faults and Wheel Slip: An Experimental Reliability Study
+Abstract
+Six-wheel skid-steer vehicles carry redundant wheel encoders, yet agreement among wheel measurements is not evidence that the vehicle is moving as predicted. We examine this distinction through a controlled simulation study of four encoder-based odometry estimators: side-wise mean aggregation (M1), median aggregation (M2), a learned correction to median odometry (M3), and the same residual network trained with an additional multi-step kinematic-consistency objective (M4). A ROS 2 Jazzy–Gazebo Harmonic platform supplies synchronized wheel measurements and an independently recorded model pose. Six trajectories are used for training, three for validation, and nine for held-out evaluation; additional tests introduce unfamiliar encoder corruptions and low-friction contact. A single rear-wheel outlier raises M1 position RMSE from 0.2040 to 1.6415 m, while M2 remains at 0.2040 m. When two encoders on the same side are corrupted, M2 reaches 1.1077 m; the fixed-seed M3/M4 errors are 0.0327/0.0324 m. Across five seeds, however, M4 gives no consistent advantage over M3. Under independently verified low-friction contact, the neural estimators worsen position RMSE to 0.6700/0.6716 m, compared with 0.5820 m for mean/median odometry. These results separate robustness to measurement faults from robustness to physical slip and clarify the limits of encoder-only learned correction.
+Author Name(s) to Be Added; Department, Institution, City, Country; Email address(es) to be added.
+Six-wheel drive, skid steering, wheel odometry, encoder faults, residual learning, physics regularization, wheel slip.
+Introduction
+Wheel encoders provide a convenient estimate of ground-robot motion, but the estimate rests on two different assumptions: the measurements themselves must be trustworthy, and wheel rotation must remain informative about vehicle displacement. Recent studies address these problems with inertial–wheel learning [1], fault-aware sensor fusion [2], and multi-sensor factor-graph estimation [3]. Their successes underscore an important distinction. A faulty encoder can report a wrong rotation while the robot moves normally; under wheel slip, an accurate encoder may report exactly what its wheel did, yet imply the wrong body motion.
+For a six-wheel skid-steer UGV, three driven wheels contribute measurements on each side. This redundancy makes a robust aggregate attractive: the median ignores an isolated extreme reading without a learned model. It cannot, however, recover the correct side velocity when two of the three readings are corrupted. Nor does agreement between three encoders establish traction. Slip-dependent effective kinematics and contact dynamics complicate skid-steer motion [4,5]; online kinematic calibration offers one route to addressing them, often supported by LiDAR or inertial measurements. Encoder-only estimation instead faces an information constraint that cannot be removed merely by increasing model capacity.
+Learning-based wheel correction has become a practical way of compensating for systematic errors [6,7]. A narrower question remains insufficiently settled: when training data contain recurring encoder-fault patterns, does a neural residual learn a generally reliable correction, or does it learn the particulars of those faults? Further, does a multi-step kinematic loss improve transfer once the wheel–ground relation changes? This issue is especially pertinent because physics-informed training can be sensitive to the fidelity of its assumed model [8,9].
+We study four methods with matched wheel inputs and independently recorded Gazebo model pose. The contributions are (i) a synchronized six-encoder benchmark with recording-level train/validation/test isolation; (ii) a controlled comparison of mean, median, learned residual, and physics-regularized residual estimators; and (iii) separate evaluations of familiar encoder faults, unseen corruption patterns, and verified low-friction motion. The paper reports adverse outcomes as well as gains. Our aim is to establish what the measurements support, not to presume that regularization must improve performance.
+Related Work
+Wheel Odometry and Fault-Tolerant Estimation
+Kim et al. [1] used wheel and inertial histories for learned robot motion estimation. Zhang et al. [3] and Kheirandish et al. [2] considered, respectively, adaptive factor-graph positioning and fault-tolerant filtering. Depth-aided visual–inertial–wheel estimation [10], observability-aware visual–inertial–wheel estimation [11], and EKF-assisted wheeled localization [12,13] likewise improve positioning by exploiting measurements beyond wheel encoders. These approaches provide useful context, but their additional sensors also make them different from the encoder-only estimators evaluated here.
+Skid-steer contact introduces an error mechanism that is not equivalent to a sensor outlier. Korayem et al. [4] modeled slipping parameters for mobile-robot control, while Okawara et al. [5] incorporated online kinematic calibration into LiDAR–IMU–wheel odometry. The distinction matters for six-wheel aggregation: a median can reject disagreement, but it has no independent evidence of the true ground velocity when all wheels agree.
+Learned Correction and Physical Structure
+Reginald et al. [14] addressed slip within visual–inertial–wheel odometry using learned compensation; Okawara et al. [6] learned a neural kinematic model within factor-graph optimization. WING [7] incorporated neural processing and ground-manifold constraints, and a recent four-wheel skid-steer preprint [15] explored compact learned correction from wheel-related inputs. All suggest that learned residuals can be useful, although the availability of extra sensors, commanded velocities, or training conditions differs across studies.
+Physics-guided robot learning has also advanced. Liu et al. [8] examined physics-informed modeling and control; Kowshik et al. [16] developed physics-informed tire–terrain surrogate models; Sahoo and Klein [17] investigated physics-informed inertial navigation. Cortese and Lenzo [9] showed that the way physical knowledge enters an estimator’s loss can materially affect generalization. Slip-correction experiments on contrasting surfaces [18] further motivate separating true contact changes from synthetic measurement faults. These findings motivate our ablation without implying that an encoder-only loss reconstructs unobserved contact physics.
+Estimation and Learning
+Six-Wheel Kinematic Baselines
+Let ϕs,j,k denote wheel angular velocity, with side s∈{L,R}, wheel j∈{1,2,3}, and sample index k. Wheel radius is r=0.040 m and nominal track separation is b=0.220 m. The two side-velocity estimates are
+us,k1=r3j=13ϕs,j,k, us,k2=r medianjϕs,j,k.
+The resulting forward velocity and yaw rate are
+vk=uR,k+uL,k2,  ωk=uR,k−uL,kb.
+With measured sample spacing Δtk=tk−tk−1, we use midpoint pose integration:
+ψk=ψk−1+ωkΔtk,pk=pk−1+vkΔtkcosψk−1+ωkΔtk2sinψk−1+ωkΔtk2.
+All methods start from the same zero relative pose. A zero encoder measurement is retained, including when a sensor is intentionally frozen at zero.
+Matched Residual Networks
+M3 and M4 share eight inputs: six wheel tangential velocities and the median-derived forward velocity and yaw rate. Features are standardized with training-set statistics only, using a small numerical floor for nearly constant features. Both models employ an 8–32–32–2 fully connected network with tanh hidden activations (1,410 parameters). The corrected body twist is
+qk=qk2+Sfθzk,  S=diag0.2,0.6,
+where q=v,ωT and output scales carry units of m/s and rad/s. Encoder histories are not recurrent inputs to this network; instead, overlapping windows couple training samples. Ground truth is never supplied at inference. During training, synchronized Gazebo position and unwrapped yaw are differentiated after uniform resampling and Savitzky–Golay smoothing [19]; the resulting motion targets are expressed in the body frame. For batch size B and window length H=50, M3 minimizes
+Lv=12BHn=1Bh=1Hfθzn,h−yn,h22,
+where y denotes the normalized target residual.
+Multi-Step Kinematic Regularization
+M4 retains exactly the same network and supervised loss. For each window, corrected twists are integrated from zero relative pose through (3). The resulting translation and yaw change, ξn, are compared against the synchronized ground-truth transition ξngt. With window duration τn and Dn=diag0.2τn,0.2τn,0.6τn,
+Lkin=13Bn=1BDn−1ξn−ξngt22,
+LM4=Lv+λLkin,  λ=1.
+This is a physics-regularized residual estimator, not a classical PINN solving a governing differential equation. The added term constrains a sequence of learned twists using training-pose supervision; it provides neither a runtime measurement of slip nor a contact-force model.
+Experimental Protocol
+Platform, Ground Truth, and Splits
+Experiments reuse the six-wheel skid-steer simulation under Ubuntu 24.04, ROS 2 Jazzy, Gazebo Harmonic, and ros2_control. Wheel longitudinal centers are +0.085, 0, and −0.085 m, and lateral centers are ±0.110 m. A single clock bridge feeds timestamped measurements at approximately 100 Hz. Independent reference pose is the world pose of the exact Gazebo model reliability_aware_6wd_ugv, obtained from /world/empty_world/dynamic_pose/info; neither child-link poses nor wheel-controller odometry serve as ground truth.
+Six complete trajectories train the models, three validate checkpoint selection, and nine held-out trajectories (three straight, three turning, three combined) evaluate them. Splitting is by entire recording, never random timestamps. The straight segment commands 0.15 m/s for 15 s; turning uses approximately v,ω=0.12,±0.35 for 18 s. Combined paths interleave translation and turns, with stationary intervals. The networks train for 120 epochs using Adam (10−3 learning rate), 64 windows per batch, gradient clipping at 5, and 50-sample windows of stride 10. Five random training seeds vary initialization and minibatch order without changing hyperparameters. The detailed tables use seed 20261014; seed means and standard deviations are reported separately.
+Synchronized samples undergo timestamp, interpolation, and input-integrity checks. One shared initial planar transform aligns each estimator with its ground-truth trajectory; no fitted trajectory alignment, endpoint matching, or scale correction is permitted. A failed-timing recording was preserved and replaced rather than silently used.
+Fault and Low-Friction Conditions
+Sensor faults change estimator inputs only; they do not alter Gazebo contact. Table I lists the interventions. C0–C3 occur in the familiar training protocol, whereas C4, C5, G1, and G2 are held out from model fitting and selection. Faults occupy 25–75% of affected recordings. In C5, the selected velocity is held at its last pre-hold value; message timestamps continue and no packet loss is simulated.
+Experimental conditions; C6 changes simulated ground contact.
+ID
+Intervention
+C0
+No encoder modification
+C1
+Rear-left: +8 rad/s
+C2
+Rear-left: zero velocity
+C3
+Front-left and rear-left: +8 rad/s
+C4
+Rear-left and rear-right: +8 rad/s
+C5
+Rear-left: held for 1 s every 2 s
+G1
+Front-right: −8 rad/s
+G2
+Rear-left: +16 rad/s
+C6
+Ground μ1=μ2=0.002 (control: 1)
+C6 is an independent contact-friction test. Identical scripted motions are run on a control world and a copied world whose two ODE ground-friction coefficients are reduced from 1 to 0.002. These are specified simulator parameters, not measured contact-pair coefficients or calibrated real surfaces. Nine runs are retained per setting, with separate straight, turning, and combined repeats. For a wheel-derived speed vw and Gazebo body-forward speed vgt, the diagnostic slip indicator is
+s=vw−vgtmaxvw,0.05.
+The predefined straight-test criterion requires s>0.2 for at least 1 s while the wheels are active. This longitudinal robot-level indicator does not estimate individual wheel slip or lateral contact motion. Low-friction recordings were never used to retrain M3 or M4.
+Evaluation
+For time-aligned planar poses, position error is ep,k=∥pk−pkgt∥2; yaw error is the wrapped heading difference. We report position and heading RMSE, maximum position error, and final drift. Pooled sample errors are descriptive, not independent statistical replications. Across-seed spread describes training sensitivity on the same test recordings, not uncertainty across terrains or robots.
+Results
+Familiar and Unseen Encoder Faults
+Table II contains the fixed-seed held-out results. Under C0, the two simple estimators have identical position RMSE (0.2040 m); the neural estimators reduce it to 0.0250–0.0267 m, chiefly through correction of recurring turning bias. In C1 a single wheel outlier raises M1 error to 1.6415 m, while M2 remains at 0.2040 m. A zero-valued wheel in C2 gives the same median robustness. This is redundancy, not learning.
+C3 removes the median’s two-good-wheel majority: M2 error climbs to 1.1077 m and heading RMSE to 98.50∘. Because the corruption pattern appears in training, M3/M4 reduce the fixed-seed position error to 0.0327/0.0324 m. The gain is real for this controlled protocol, but does not establish recovery from arbitrary two-wheel faults. In unseen C4 and G1, the median remains at its nominal 0.2040 m, while M3/M4 degrade sharply. Learned corrections can therefore undo a robust estimator’s useful resistance to unfamiliar corruption.
+
+Position RMSE (m)
+Heading RMSE (​∘)
+2-5(l)6-9 Condition
+M1
+M2
+M3
+M4
+M1
+M2
+M3
+M4
+C0
+0.2040
+0.2040
+0.0250
+0.0267
+18.89
+18.89
+2.03
+2.11
+C1
+1.6415
+0.2040
+0.0273
+0.0299
+88.58
+18.89
+2.61
+2.75
+C2
+1.0041
+0.2040
+0.0306
+0.0289
+90.56
+18.89
+2.82
+2.81
+C3
+1.2004
+1.1077
+0.0327
+0.0324
+105.45
+98.50
+3.27
+3.33
+C4
+0.6561
+0.2040
+0.8828
+0.8812
+18.89
+18.89
+83.78
+83.70
+C5
+0.1766
+0.2040
+0.0255
+0.0272
+18.49
+18.89
+2.04
+2.12
+G1
+1.2161
+0.2040
+0.6452
+0.6370
+88.58
+18.89
+48.00
+47.39
+G2
+1.2004
+0.2040
+0.0963
+0.0901
+105.45
+18.89
+7.52
+7.29
+
+Five-Seed Comparison of M3 and M4
+The favorable fixed-seed C3 comparison changes when repeated training is considered. Across five paired seeds, C3 position RMSE is 0.0302±0.0044 m for M3 but 0.0381±0.0133 m for M4. The corresponding means in C0 are 0.0280±0.0052 and 0.0272±0.0055 m; in C1, 0.0330±0.0037 and 0.0346±0.0035 m; in C2, 0.0295±0.0055 and 0.0285±0.0051 m. M4 yields lower mean position RMSE in only two of the four conditions. Its C3 variability is larger, and it wins that condition for only two of five seeds. No physics-weight sweep or significance test was performed. Accordingly, these results do not establish a consistent benefit from λ=1 regularization.
+Verified Low-Friction Contact
+All accepted low-friction straight trials meet the predefined duration criterion; the three periods above 20% slip are approximately 6.12, 4.32, and 4.33 s. With unmodified encoders, average position RMSE rises from 0.2447 m (control) to 0.5820 m (low friction) for both M1 and M2. M3/M4 deteriorate from 0.0352/0.0358 m to 0.6700/0.6716 m (Table III). Although their low-friction heading RMSE is smaller than the baselines’, position error, maximum error, and final drift are worse. Hence neither learned method can be described as robust to this unseen slip setting.
+Control versus low-friction contact (nine runs/setting).
+Surface
+Model
+Pos. RMSE
+Yaw (​∘)
+Max. err.
+Drift
+Control
+M1
+0.2447
+23.18
+0.4982
+0.2550
+
+M2
+0.2447
+23.18
+0.4982
+0.2550
+
+M3
+0.0352
+3.81
+0.0898
+0.0351
+
+M4
+0.0358
+3.97
+0.0887
+0.0358
+Low fric.
+M1
+0.5820
+65.70
+1.3213
+0.4718
+
+M2
+0.5820
+65.70
+1.3213
+0.4718
+
+M3
+0.6700
+48.85
+1.3848
+0.6541
+
+M4
+0.6716
+49.00
+1.3871
+0.6546
+
+Time history resolves a deceptive endpoint effect: during severe slip, ground speed rises slowly relative to wheel-derived speed, and after the wheels stop the body continues moving. The resulting transient error may partially disappear by the final timestamp. Indeed, low-friction straight M2 produces a maximum position error of roughly 0.574 m yet ends with only 0.000163 m drift in one trial. Reporting endpoint drift alone would hide the failure.
+Discussion and Limitations
+The evidence points to three distinct regimes. First, robust aggregation is a transparent defense against isolated encoder disagreement: median voting succeeds when a good same-side majority remains. Second, residual learning can correct repeatable biases and familiar fault patterns, including the majority-side error that defeats the median. Third, neither result implies that encoder measurements uniquely reveal ground motion when wheel–terrain contact changes. Different vehicle speeds can produce similar encoder vectors. The learned correction therefore becomes a distribution-dependent prior, not a direct slip measurement.
+M4’s multi-step loss does not add an independent runtime sensor. It also uses a planar model that omits lateral scrubbing, changing normal forces, and wheel–terrain dynamics; those omissions may matter most under low friction. The negative transfer results are consequently informative rather than anomalous. Complementary measurements, a validated contact model, or a model with temporal state may help, but none is tested here.
+The benchmark is simulation-only. The severe low-friction parameters are not tied to a measured material. Each environment is collected in one simulator session and a fixed sequence, not randomized across independent terrain seeds. The familiar corruption protocol uses fixed wheels, magnitudes, and time fractions; controller commands and scenario identifiers are not model inputs. Paired neural seeds vary training randomness on the same small set of trajectories and do not quantify deployment uncertainty. Neural latency and hardware effects remain unmeasured; M3/M4 are offline estimators in this study. Raw wheel data, world poses, command logs, configurations, per-run predictions, and metric scripts should accompany the eventual archived release so that the results can be recomputed.
+Conclusion
+A six-wheel platform provides useful encoder redundancy, but the form of failure determines whether that redundancy helps. Median aggregation rejects a single encoder outlier and fails predictably when a same-side majority is corrupted. Neural residual models correct familiar patterns in this benchmark but can degrade a robust median estimate on unseen inputs. Adding multi-step planar-kinematic regularization produced no consistent five-seed advantage. Verified low-friction contact further exposed the limits of encoder-only correction: both neural estimators worsened position error despite lower heading error than the baselines. The practical lesson is to evaluate encoder corruption and physical slip separately and to report full time-resolved error, not favorable endpoint measures alone.
+References
+[1] M. Kim, K. Jang, and J. Park, “Learning-based inertial-wheel odometry for a mobile robot,” J. Korea Robot. Soc., vol. 18, no. 4, pp. 427–435, 2023, doi: 10.7746/jkros.2023.18.4.427.
+[2] M. Kheirandish, E. Azadi Yazdi, H. Mohammadi, and M. Mohammadi, “A fault-tolerant sensor fusion in mobile robots using multiple model Kalman filters,” Robot. Auton. Syst., vol. 161, Art. no. 104343, 2023, doi: 10.1016/j.robot.2022.104343.
+[3] L. Zhang, X. Wu, R. Gao, L. Pan, and Q. Zhang, “A multi-sensor fusion positioning approach for indoor mobile robot using factor graph,” Measurement, vol. 216, Art. no. 112926, 2023, doi: 10.1016/j.measurement.2023.112926.
+[4] M. H. Korayem, M. Safarbali, and N. Yousefi Lademakhi, “Adaptive robust control with slipping parameters estimation based on intelligent learning for wheeled mobile robot,” ISA Trans., vol. 147, pp. 577–589, 2024, doi: 10.1016/j.isatra.2024.02.008.
+[5] T. Okawara et al., “Tightly-coupled LiDAR-IMU-wheel odometry with online calibration of a kinematic model for skid-steering robots,” IEEE Access, vol. 12, pp. 134728–134738, 2024, doi: 10.1109/ACCESS.2024.3461655.
+[6] T. Okawara et al., “Tightly-coupled LiDAR-IMU-wheel odometry with an online neural kinematic model learning via factor graph optimization,” Robot. Auton. Syst., vol. 187, Art. no. 104929, 2025, doi: 10.1016/j.robot.2025.104929.
+[7] C. Jiang, K. Zhang, S. Yang, S. Shen, C. Xu, and F. Gao, “WING: Wheel-inertial neural odometry with ground manifold constraints,” IEEE Trans. Intell. Veh., vol. 10, no. 3, pp. 1510–1525, 2025, doi: 10.1109/TIV.2024.3429167.
+[8] J. Liu, P. Borja, and C. Della Santina, “Physics-informed neural networks to model and control robots: A theoretical and experimental investigation,” Adv. Intell. Syst., vol. 6, no. 5, Art. no. 2300385, 2024, doi: 10.1002/aisy.202300385.
+[9] M. Cortese and B. Lenzo, “Physics-informed training strategies for neural estimators in ODE-governed dynamical systems: An application to vehicle sideslip estimation,” IEEE Trans. Veh. Technol., early access, 2026, doi: 10.1109/TVT.2026.3704200.
+[10] X. Zhao, Q. Li, C. Wang, H. Dou, and B. Liu, “Robust depth-aided visual-inertial-wheel odometry for mobile robots,” IEEE Trans. Ind. Electron., vol. 71, no. 8, pp. 9161–9171, 2024, doi: 10.1109/TIE.2023.3323731.
+[11] J. Liu, W. Gao, C. Xie, and Z. Hu, “Implementation and observability analysis of visual-inertial-wheel odometry with robust initialization and online extrinsic calibration,” Robot. Auton. Syst., vol. 176, Art. no. 104686, 2024, doi: 10.1016/j.robot.2024.104686.
+[12] X. Teng, Z. Shen, L. Huang, H. Li, and W. Li, “Multi-sensor fusion based wheeled robot research on indoor positioning method,” Results Eng., vol. 22, Art. no. 102268, 2024, doi: 10.1016/j.rineng.2024.102268.
+[13] N. Cigarini, M. Sorge, G. Michieletto, A. Masiero, A. Cenedese, and A. Guarnieri, “Multi-modal odometry estimation via EKF-based feedback architecture,” IFAC-PapersOnLine, vol. 59, no. 25, pp. 1–6, 2025, doi: 10.1016/j.ifacol.2025.11.915.
+[14] N. Reginald, O. Al-Buraiki, T. Choopojcharoen, B. Fidan, and E. Hashemi, “Visual-inertial-wheel odometry with slip compensation and dynamic feature elimination,” Sensors, vol. 25, no. 5, Art. no. 1537, 2025, doi: 10.3390/s25051537.
+[15] P. Prabhu and V. L. Dsouza, “Slip-aware wheel odometry for 4-wheeled skid-steer mobile robots using a compact 1-D convolutional neural network,” Research Square, preprint, Jun. 2026, doi: 10.21203/rs.3.rs-9959755/v1.
+[16] S. A. Kowshik, A. Fisseler, A. R. Srinivasa, and J. N. Reddy, “Physics informed Gaussian process models for real-time simulation of tire terrain interactions for off-road conditions,” J. Terramech., vol. 120, Art. no. 101077, 2025, doi: 10.1016/j.jterra.2025.101077.
+[17] A. K. Sahoo and I. Klein, “MoRPI-PINN: A physics-informed framework for mobile robot pure inertial navigation,” Sci. Rep., vol. 16, Art. no. 19827, 2026, doi: 10.1038/s41598-026-50630-y.
+[18] J. Diab and B. W. Surgenor, “Slip-correction methods for improved dead reckoning in autonomous wheeled robots,” in Proc. IEEE Can. Conf. Electr. Comput. Eng. (CCECE), 2026, doi: 10.1109/CCECE68150.2026.11610462.
+[19] A. Savitzky and M. J. E. Golay, “Smoothing and differentiation of data by simplified least squares procedures,” Anal. Chem., vol. 36, no. 8, pp. 1627–1639, 1964, doi: 10.1021/ac60214a047.

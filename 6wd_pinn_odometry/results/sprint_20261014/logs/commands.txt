@@ -1,0 +1,55 @@
+# Main research commands actually executed in Ubuntu-24.04.
+# Working directory: /home/mani/robotics/reliability_aware_robot
+# Separate long-running terminals were used for simulation and paired odometry.
+source /opt/ros/jazzy/setup.bash
+source ros2_ws/install/local_setup.bash
+source 6wd_pinn_odometry/ros2_ws/install/local_setup.bash
+export ROS_DOMAIN_ID=0
+
+git status --short
+ros2 node list --no-daemon --spin-time 3
+ros2 launch robot_simulation simulation.launch.py
+ros2 run conference_odometry paired_odometry --ros-args -p use_sim_time:=true
+ros2 control list_controllers
+python3 6wd_pinn_odometry/scripts/verify_singletons.py --duration 5
+
+python3 -m venv --system-site-packages 6wd_pinn_odometry/results/sprint_20261014/.venv
+6wd_pinn_odometry/results/sprint_20261014/.venv/bin/pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+python3 6wd_pinn_odometry/results/sprint_20261014/scripts/collect.py --config 6wd_pinn_odometry/results/sprint_20261014/experiment_config.json --out 6wd_pinn_odometry/results/sprint_20261014 --only pilot_straight
+python3 6wd_pinn_odometry/results/sprint_20261014/scripts/evaluate.py --run 6wd_pinn_odometry/results/sprint_20261014 --include-pilot
+python3 6wd_pinn_odometry/results/sprint_20261014/scripts/collect.py --config 6wd_pinn_odometry/results/sprint_20261014/experiment_config.json --out 6wd_pinn_odometry/results/sprint_20261014 --only train_straight_1,train_turning_1,train_combined_1,train_straight_2,train_turning_2,train_combined_2,val_straight,val_turning,val_combined,test_straight_1,test_turning_1,test_combined_1,test_straight_2,test_turning_2,test_combined_2,test_straight_3,test_turning_3,test_combined_3
+
+# One test recording failed the original 100 ms encoder-gap threshold.
+# It remains preserved and explicitly excluded in the amended configuration.
+python3 6wd_pinn_odometry/results/sprint_20261014/scripts/collect.py --config 6wd_pinn_odometry/results/sprint_20261014/experiment_config.json --out 6wd_pinn_odometry/results/sprint_20261014 --only test_turning_2_retry1
+python3 6wd_pinn_odometry/results/sprint_20261014/scripts/evaluate.py --run 6wd_pinn_odometry/results/sprint_20261014
+
+6wd_pinn_odometry/results/sprint_20261014/.venv/bin/python 6wd_pinn_odometry/results/sprint_20261014/scripts/train.py --run 6wd_pinn_odometry/results/sprint_20261014 --epochs 120 --physics-weight 1.0
+6wd_pinn_odometry/results/sprint_20261014/.venv/bin/python 6wd_pinn_odometry/results/sprint_20261014/scripts/evaluate.py --run 6wd_pinn_odometry/results/sprint_20261014 --neural
+python3 6wd_pinn_odometry/results/sprint_20261014/scripts/paper_assets.py --run 6wd_pinn_odometry/results/sprint_20261014
+
+6wd_pinn_odometry/results/sprint_20261014/.venv/bin/python 6wd_pinn_odometry/results/sprint_20261014/scripts/test_experiment.py
+python3 6wd_pinn_odometry/scripts/verify_singletons.py --duration 5
+python3 6wd_pinn_odometry/results/sprint_20261014/scripts/verify_live.py
+# Shutdown used SIGINT on the exact sprint-owned paired node and simulation launch PIDs.
+# PID-specific stop commands are deliberately not reproduced as reusable commands.
+ros2 node list --no-daemon --spin-time 3
+
+# Executed from 6wd_pinn_odometry/ros2_ws:
+colcon test --packages-select conference_odometry --event-handlers console_direct+
+colcon test-result --verbose
+# Existing test result: one flake8 failure, one pass, one skip.
+
+# Executed from parent ros2_ws, after stopping simulation:
+colcon build --symlink-install --packages-select robot_description robot_simulation
+# Executed from 6wd_pinn_odometry/ros2_ws:
+colcon build --symlink-install --packages-select conference_odometry
+
+# Executed again from repository root:
+python3 6wd_pinn_odometry/results/sprint_20261014/scripts/report.py --run 6wd_pinn_odometry/results/sprint_20261014
+
+# Final scientific verification (executed):
+6wd_pinn_odometry/results/sprint_20261014/.venv/bin/python 6wd_pinn_odometry/results/sprint_20261014/scripts/audit.py --run 6wd_pinn_odometry/results/sprint_20261014
+git diff --check
+git status --short

@@ -1,0 +1,27 @@
+{
+  "id": "control_turning_1",
+  "split": "test",
+  "samples": 3698,
+  "duration_s": 36.989000000000004,
+  "duplicate_encoder_stamps_discarded": 2,
+  "encoder_timestamp_policy": "retain first repeated stamp as live node does; reject backwards time",
+  "max_gt_bracket_s": 0.018000000000000002,
+  "max_encoder_gap_s": 0.03200000000000003,
+  "model_id": 10,
+  "quaternion_norm_max_error": 4.440892098500626e-16,
+  "gt_displacement_m": 0.3330358284726144,
+  "gt_path_length_m": 2.1651080593851666,
+  "online_replay": {
+    "mean": {
+      "matched": 3698,
+      "velocity_max_abs": 0.0,
+      "relative_pose_max_abs": 1.4710455076283324e-14
+    },
+    "median": {
+      "matched": 3698,
+      "velocity_max_abs": 0.0,
+      "relative_pose_max_abs": 1.099120794378905e-14
+    }
+  },
+  "status": "PASS"
+}

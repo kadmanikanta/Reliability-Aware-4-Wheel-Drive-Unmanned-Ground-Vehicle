@@ -1,0 +1,68 @@
+note: Running TeX ...
+note: downloading fontenc.sty
+note: downloading t1ptm.fd
+note: downloading ptmr8t.tfm
+note: downloading ptmb8t.tfm
+note: downloading ptmri8t.tfm
+note: downloading ptmbi8t.tfm
+note: downloading ptmrc8t.tfm
+note: downloading t1pcr.fd
+note: downloading pcrr8t.tfm
+warning: main.tex:110: Underfull \hbox (badness 10000) in paragraph at lines 109--110
+warning: main.tex:112: Underfull \hbox (badness 10000) in paragraph at lines 111--112
+warning: main.tex:112: Underfull \hbox (badness 10000) in paragraph at lines 111--112
+warning: main.tex:112: Underfull \hbox (badness 10000) in paragraph at lines 111--112
+warning: main.tex:112: Underfull \hbox (badness 1742) in paragraph at lines 111--112
+warning: main.tex:112: Underfull \hbox (badness 3601) in paragraph at lines 111--112
+warning: main.tex:163: Underfull \hbox (badness 10000) in paragraph at lines 162--163
+warning: main.tex:163: Underfull \hbox (badness 2261) in paragraph at lines 162--163
+warning: main.tex:174: Underfull \hbox (badness 2245) in paragraph at lines 173--174
+warning: main.tex:236: Underfull \hbox (badness 10000) in paragraph at lines 235--236
+note: Running BibTeX on main.aux ...
+note: Rerunning TeX because bibtex was run ...
+warning: main.tex:110: Underfull \hbox (badness 10000) in paragraph at lines 109--110
+warning: main.tex:112: Underfull \hbox (badness 10000) in paragraph at lines 111--112
+warning: main.tex:112: Underfull \hbox (badness 10000) in paragraph at lines 111--112
+warning: main.tex:112: Underfull \hbox (badness 10000) in paragraph at lines 111--112
+warning: main.tex:112: Underfull \hbox (badness 1742) in paragraph at lines 111--112
+warning: main.tex:112: Underfull \hbox (badness 3601) in paragraph at lines 111--112
+warning: main.tex:163: Underfull \hbox (badness 10000) in paragraph at lines 162--163
+warning: main.tex:163: Underfull \hbox (badness 2261) in paragraph at lines 162--163
+warning: main.tex:174: Underfull \hbox (badness 3098) in paragraph at lines 173--174
+warning: main.tex:236: Underfull \hbox (badness 10000) in paragraph at lines 235--236
+note: Rerunning TeX because "main.aux" changed ...
+warning: main.tex:110: Underfull \hbox (badness 10000) in paragraph at lines 109--110
+warning: main.tex:112: Underfull \hbox (badness 10000) in paragraph at lines 111--112
+warning: main.tex:112: Underfull \hbox (badness 10000) in paragraph at lines 111--112
+warning: main.tex:112: Underfull \hbox (badness 10000) in paragraph at lines 111--112
+warning: main.tex:112: Underfull \hbox (badness 1742) in paragraph at lines 111--112
+warning: main.tex:112: Underfull \hbox (badness 3601) in paragraph at lines 111--112
+warning: main.tex:163: Underfull \hbox (badness 10000) in paragraph at lines 162--163
+warning: main.tex:163: Underfull \hbox (badness 2261) in paragraph at lines 162--163
+warning: main.tex:174: Underfull \hbox (badness 3098) in paragraph at lines 173--174
+warning: main.tex:236: Underfull \hbox (badness 10000) in paragraph at lines 235--236
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+note: Running xdvipdfmx ...
+note: downloading ptmr8t.vf
+note: downloading ptmr8r.tfm
+note: downloading 8r.enc
+note: downloading utmr8a.pfb
+note: downloading ptmbi8t.vf
+note: downloading ptmbi8r.tfm
+note: downloading utmbi8a.pfb
+note: downloading ptmb8t.vf
+note: downloading ptmb8r.tfm
+note: downloading utmb8a.pfb
+note: downloading ptmrc8t.vf
+note: downloading ptmri8t.vf
+note: downloading ptmri8r.tfm
+note: downloading utmri8a.pfb
+note: downloading pcrr8t.vf
+note: downloading pcrr8r.tfm
+note: downloading ucrr8a.pfb
+note: Writing `build/main.log` (14.8115234375 KiB)
+note: Writing `build/main.pdf` (142.04296875 KiB)
+note: Writing `build/main.out` (4.296875 KiB)
+note: Writing `build/main.blg` (379 B)
+note: Writing `build/main.aux` (8.1455078125 KiB)
+note: Writing `build/main.bbl` (3.8046875 KiB)

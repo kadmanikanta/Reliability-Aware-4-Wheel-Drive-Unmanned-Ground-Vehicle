@@ -1,0 +1,386 @@
+{
+  "indexed": {
+    "date-parts": [
+      [
+        2026,
+        9,
+        19
+      ]
+    ],
+    "date-time": "2026-09-19T03:51:13Z",
+    "timestamp": 1789789873151,
+    "version": "4.0.1"
+  },
+  "reference-count": 30,
+  "publisher": "IEEE",
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2023,
+            8,
+            26
+          ]
+        ],
+        "date-time": "2023-08-26T00:00:00Z",
+        "timestamp": 1693008000000
+      },
+      "content-version": "stm-asf",
+      "delay-in-days": 0,
+      "URL": "https://doi.org/10.15223/policy-029"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2023,
+            8,
+            26
+          ]
+        ],
+        "date-time": "2023-08-26T00:00:00Z",
+        "timestamp": 1693008000000
+      },
+      "content-version": "stm-asf",
+      "delay-in-days": 0,
+      "URL": "https://doi.org/10.15223/policy-037"
+    }
+  ],
+  "content-domain": {
+    "domain": [],
+    "crossmark-restriction": false
+  },
+  "short-container-title": [],
+  "published-print": {
+    "date-parts": [
+      [
+        2023,
+        8,
+        26
+      ]
+    ]
+  },
+  "DOI": "10.1109/case56687.2023.10260407",
+  "type": "proceedings-article",
+  "created": {
+    "date-parts": [
+      [
+        2023,
+        9,
+        28
+      ]
+    ],
+    "date-time": "2023-09-28T13:32:23Z",
+    "timestamp": 1695907943000
+  },
+  "page": "1-6",
+  "source": "Crossref",
+  "is-referenced-by-count": 4,
+  "title": [
+    "Online Learning of Wheel Odometry Correction for Mobile Robots with Attention-based Neural Network"
+  ],
+  "prefix": "10.1109",
+  "author": [
+    {
+      "given": "Alessandro",
+      "family": "Navone",
+      "sequence": "first",
+      "affiliation": [
+        {
+          "name": "Politecnico di Torino,Department of Electronics and Telecommunications,Torino,Italy,10129"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Mauro",
+      "family": "Martini",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "Politecnico di Torino,Department of Electronics and Telecommunications,Torino,Italy,10129"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Simone",
+      "family": "Angarano",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "Politecnico di Torino,Department of Electronics and Telecommunications,Torino,Italy,10129"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Marcello",
+      "family": "Chiaberge",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "Politecnico di Torino,Department of Electronics and Telecommunications,Torino,Italy,10129"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "member": "263",
+  "reference": [
+    {
+      "key": "ref13",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/ICMLA51294.2020.00121"
+    },
+    {
+      "key": "ref12",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/DCABES50732.2020.00026"
+    },
+    {
+      "key": "ref15",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/IPCCC50635.2020.9391535"
+    },
+    {
+      "key": "ref14",
+      "doi-asserted-by": "crossref",
+      "first-page": "1351",
+      "DOI": "10.1109/TMC.2019.2960780",
+      "article-title": "Deep Neural Network Based Inertial Odometry Using Low-Cost In-ertial Measurement Units",
+      "volume": "20",
+      "author": "chen",
+      "year": "0",
+      "journal-title": "IEEE Transactions on Mobile Computing"
+    },
+    {
+      "key": "ref30",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/LRA.2017.2778765"
+    },
+    {
+      "key": "ref11",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/ICMLA.2009.96"
+    },
+    {
+      "key": "ref10",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1007/s10462-016-9526-2"
+    },
+    {
+      "key": "ref2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TCDS.2020.3038898"
+    },
+    {
+      "key": "ref1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/ACCESS.2019.2929133"
+    },
+    {
+      "key": "ref17",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1609/aaai.v32i1.12102"
+    },
+    {
+      "key": "ref16",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.23919/ICIF.2018.8455482"
+    },
+    {
+      "key": "ref19",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TIV.2020.2980758"
+    },
+    {
+      "key": "ref18",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1007/s12008-016-0340-5"
+    },
+    {
+      "key": "ref24",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1007/s11370-022-00430-w"
+    },
+    {
+      "key": "ref23",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/CVCI54083.2021.9661121"
+    },
+    {
+      "key": "ref26",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1007/978-3-031-10464-0_56"
+    },
+    {
+      "key": "ref25",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/j.engappai.2021.104278"
+    },
+    {
+      "key": "ref20",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TITS.2019.2909064"
+    },
+    {
+      "key": "ref22",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/ACC.2011.5990946"
+    },
+    {
+      "key": "ref21",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/ACCESS.2021.3062817"
+    },
+    {
+      "key": "ref28",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1007/978-3-319-54526-4_43"
+    },
+    {
+      "key": "ref27",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/CVPR.2018.00745"
+    },
+    {
+      "key": "ref29",
+      "article-title": "Adam: A Method for Stochastic Optimization",
+      "author": "kingma",
+      "year": "2017",
+      "journal-title": "arXiv 1412 6980"
+    },
+    {
+      "key": "ref8",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/j.comnet.2020.107374"
+    },
+    {
+      "key": "ref7",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/MRA.2020.3044953"
+    },
+    {
+      "key": "ref9",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/CASE49997.2022.9926582"
+    },
+    {
+      "key": "ref4",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.3390/s22041390"
+    },
+    {
+      "key": "ref3",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1002/rob.21871"
+    },
+    {
+      "key": "ref6",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.3390/robotics11050108"
+    },
+    {
+      "key": "ref5",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.3390/s22145261"
+    }
+  ],
+  "event": {
+    "name": "2023 IEEE 19th International Conference on Automation Science and Engineering (CASE)",
+    "location": "Auckland, New Zealand",
+    "start": {
+      "date-parts": [
+        [
+          2023,
+          8,
+          26
+        ]
+      ]
+    },
+    "end": {
+      "date-parts": [
+        [
+          2023,
+          8,
+          30
+        ]
+      ]
+    }
+  },
+  "container-title": [
+    "2023 IEEE 19th International Conference on Automation Science and Engineering (CASE)"
+  ],
+  "original-title": [],
+  "link": [
+    {
+      "URL": "http://xplorestaging.ieee.org/ielx7/10260321/10260291/10260407.pdf?arnumber=10260407",
+      "content-type": "unspecified",
+      "content-version": "vor",
+      "intended-application": "similarity-checking"
+    }
+  ],
+  "deposited": {
+    "date-parts": [
+      [
+        2023,
+        10,
+        16
+      ]
+    ],
+    "date-time": "2023-10-16T13:54:47Z",
+    "timestamp": 1697464487000
+  },
+  "score": 1,
+  "resource": {
+    "primary": {
+      "URL": "https://ieeexplore.ieee.org/document/10260407/"
+    }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+    "date-parts": [
+      [
+        2023,
+        8,
+        26
+      ]
+    ]
+  },
+  "references-count": 30,
+  "URL": "https://doi.org/10.1109/case56687.2023.10260407",
+  "relation": {},
+  "subject": [],
+  "published": {
+    "date-parts": [
+      [
+        2023,
+        8,
+        26
+      ]
+    ]
+  }
+}

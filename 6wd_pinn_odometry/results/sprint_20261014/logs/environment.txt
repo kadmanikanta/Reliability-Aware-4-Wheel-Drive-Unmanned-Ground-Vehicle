@@ -1,0 +1,10 @@
+Ubuntu 24.04.5 LTS
+Linux Matthews 6.18.33.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+8.15.0
+Python 3.12.3
+torch 2.14.1+cpu numpy 1.26.4 scipy 1.11.4 matplotlib 3.6.3
+Node not found
+Double value is: 0.22
+Boolean value is: True
+Double value is: 0.04
+Double value is: 0.22

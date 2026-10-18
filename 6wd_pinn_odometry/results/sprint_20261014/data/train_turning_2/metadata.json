@@ -1,0 +1,46 @@
+{
+  "id": "train_turning_2",
+  "split": "train",
+  "trajectory": "turning",
+  "segments": [
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      9,
+      0.09,
+      -0.28
+    ],
+    [
+      3,
+      0,
+      0
+    ],
+    [
+      9,
+      0.13,
+      0.4
+    ],
+    [
+      2,
+      0,
+      0
+    ]
+  ],
+  "start_ns": 315502000000,
+  "end_ns": 340502000000,
+  "counts": {
+    "gt": 2652,
+    "encoders": 2540,
+    "mean": 2540,
+    "median": 2540,
+    "commands": 634
+  },
+  "model_id": 10,
+  "ground_truth_frame": "empty_world",
+  "source": "/world/empty_world/dynamic_pose/info",
+  "ground_truth_entity": "reliability_aware_6wd_ugv",
+  "fault_application": "offline encoder velocity corruption; no physical intervention"
+}

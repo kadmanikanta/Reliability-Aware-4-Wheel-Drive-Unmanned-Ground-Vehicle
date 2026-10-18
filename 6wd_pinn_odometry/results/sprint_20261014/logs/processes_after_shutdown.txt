@@ -1,0 +1,38 @@
+    PID    PPID COMMAND
+      1       0 /sbin/init
+      2       1 /init
+      7       2 plan9 --control-socket 7 --log-level 4 --server-fd 8 --pipe-fd 10 --log-truncate
+   2573       1 /usr/lib/systemd/systemd-journald
+   2618       1 /usr/lib/systemd/systemd-udevd
+   2627       1 snapfuse /var/lib/snapd/snaps/codex_34.snap /snap/codex/34 -o ro,nodev,allow_other,suid
+   2635       1 snapfuse /var/lib/snapd/snaps/core22_2955.snap /snap/core22/2955 -o ro,nodev,allow_other,suid
+   2639       1 snapfuse /var/lib/snapd/snaps/core24_2124.snap /snap/core24/2124 -o ro,nodev,allow_other,suid
+   2642       1 snapfuse /var/lib/snapd/snaps/tree_54.snap /snap/tree/54 -o ro,nodev,allow_other,suid
+   2646       1 snapfuse /var/lib/snapd/snaps/snapd_28254.snap /snap/snapd/28254 -o ro,nodev,allow_other,suid
+   2680       1 /usr/lib/systemd/systemd-resolved
+   2687       1 /usr/lib/systemd/systemd-timesyncd
+   2737       1 avahi-daemon: running [Matthews-2.local]
+   2738       1 /usr/sbin/cron -f -P
+   2740       1 @dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+   2746       1 /usr/bin/lttng-sessiond
+   2747       1 /usr/lib/polkit-1/polkitd --no-debug
+   2750       1 /snap/snapd/current/usr/lib/snapd/snapd
+   2751       1 /usr/lib/systemd/systemd-logind
+   2757    2737 avahi-daemon: chroot helper
+   2758       1 /usr/sbin/wpa_supplicant -u -s -O DIR=/run/wpa_supplicant GROUP=netdev
+   2760       1 /usr/sbin/rsyslogd -n -iNONE
+   2767    2746 /usr/bin/lttng-sessiond
+   2795       1 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal
+   2945       2 /bin/login -f
+   2993       1 /usr/lib/systemd/systemd --user
+   2994    2993 (sd-pam)
+   3010    2945 -bash
+   3322    2993 /usr/bin/dbus-daemon --session --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+  13175       2 /init
+  13176   13175 /init
+  13177   13176 bash -lc source /opt/ros/jazzy/setup.bash; source ros2_ws/install/local_setup.bash; source 6wd_pinn_odometry/ros2_ws/install/local_setup.bash; export ROS_DOMAIN_ID=0; python3 6wd_pinn_odometry/results/sprint_20261014/scripts/evaluate.py --run 6wd_pinn_odometry/results/sprint_20261014 > 6wd_pinn_odometry/results/sprint_20261014/logs/baseline_evaluation.txt 2>&1 && 6wd_pinn_odometry/results/sprint_20261014/.venv/bin/python 6wd_pinn_odometry/results/sprint_20261014/scripts/train.py --run 6wd_pinn_odometry/results/sprint_20261014 --epochs 120 --physics-weight 1.0 > 6wd_pinn_odometry/results/sprint_20261014/logs/training_console.txt 2>&1
+  13198   13177 6wd_pinn_odometry/results/sprint_20261014/.venv/bin/python 6wd_pinn_odometry/results/sprint_20261014/scripts/train.py --run 6wd_pinn_odometry/results/sprint_20261014 --epochs 120 --physics-weight 1.0
+  13335       2 /init
+  13336   13335 /init
+  13337   13336 bash -lc source /opt/ros/jazzy/setup.bash; source ros2_ws/install/local_setup.bash; source 6wd_pinn_odometry/ros2_ws/install/local_setup.bash; export ROS_DOMAIN_ID=0; ros2 node list --no-daemon --spin-time 3 > 6wd_pinn_odometry/results/sprint_20261014/logs/graph_after_shutdown.txt; ps -eo pid,ppid,args > 6wd_pinn_odometry/results/sprint_20261014/logs/processes_after_shutdown.txt; cd ros2_ws; colcon build --symlink-install --packages-select robot_description robot_simulation > ../6wd_pinn_odometry/results/sprint_20261014/logs/platform_rebuild.txt 2>&1 && cd ../6wd_pinn_odometry/ros2_ws && colcon build --symlink-install --packages-select conference_odometry > ../results/sprint_20261014/logs/conference_rebuild.txt 2>&1
+  13371   13337 ps -eo pid,ppid,args

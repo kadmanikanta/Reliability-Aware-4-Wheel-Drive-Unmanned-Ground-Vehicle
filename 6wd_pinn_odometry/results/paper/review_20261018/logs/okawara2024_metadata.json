@@ -1,0 +1,416 @@
+{
+  "status": "ok",
+  "message-type": "work",
+  "message-version": "1.0.0",
+  "message": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          8,
+          29
+        ]
+      ],
+      "date-time": "2026-08-29T15:49:42Z",
+      "timestamp": 1788018582658,
+      "version": "build-2784847793"
+    },
+    "reference-count": 23,
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2024,
+              1,
+              1
+            ]
+          ],
+          "date-time": "2024-01-01T00:00:00Z",
+          "timestamp": 1704067200000
+        },
+        "content-version": "vor",
+        "delay-in-days": 0,
+        "URL": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+      }
+    ],
+    "funder": [
+      {
+        "DOI": "10.13039/501100000646",
+        "name": "Japan Society for the Promotion of Science (JSPS) KAKENHI",
+        "doi-asserted-by": "publisher",
+        "award": [
+          "22KJ0292"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "22KJ0292"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/501100000646",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      },
+      {
+        "name": "project commissioned"
+      },
+      {
+        "DOI": "10.13039/501100001863",
+        "name": "New Energy and Industrial Technology Development Organization",
+        "doi-asserted-by": "publisher",
+        "id": [
+          {
+            "id": "10.13039/501100001863",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "IEEE Access"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "DOI": "10.1109/access.2024.3461655",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2024,
+          9,
+          16
+        ]
+      ],
+      "date-time": "2024-09-16T18:06:33Z",
+      "timestamp": 1726509993000
+    },
+    "page": "134728-134738",
+    "source": "Crossref",
+    "is-referenced-by-count": 13,
+    "title": [
+      "Tightly-Coupled LiDAR-IMU-Wheel Odometry With Online Calibration of a Kinematic Model for Skid-Steering Robots"
+    ],
+    "prefix": "10.1109",
+    "volume": "12",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0009-0001-7689-822X",
+        "authenticated-orcid": false,
+        "given": "Taku",
+        "family": "Okawara",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Department of Aerospace Engineering, Space Robotics Laboratory, Graduate School of Engineering, Tohoku University, Sendai, Miyagi, Japan"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-5361-1428",
+        "authenticated-orcid": false,
+        "given": "Kenji",
+        "family": "Koide",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Information Technology and Human Factors, National Institute of Advanced Industrial Science and Technology, Tsukuba, Ibaraki, Japan"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-4872-9699",
+        "authenticated-orcid": false,
+        "given": "Shuji",
+        "family": "Oishi",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Information Technology and Human Factors, National Institute of Advanced Industrial Science and Technology, Tsukuba, Ibaraki, Japan"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-5716-205X",
+        "authenticated-orcid": false,
+        "given": "Masashi",
+        "family": "Yokozuka",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Information Technology and Human Factors, National Institute of Advanced Industrial Science and Technology, Tsukuba, Ibaraki, Japan"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Atsuhiko",
+        "family": "Banno",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Information Technology and Human Factors, National Institute of Advanced Industrial Science and Technology, Tsukuba, Ibaraki, Japan"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-2647-2124",
+        "authenticated-orcid": false,
+        "given": "Kentaro",
+        "family": "Uno",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Aerospace Engineering, Space Robotics Laboratory, Graduate School of Engineering, Tohoku University, Sendai, Miyagi, Japan"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Kazuya",
+        "family": "Yoshida",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Aerospace Engineering, Space Robotics Laboratory, Graduate School of Engineering, Tohoku University, Sendai, Miyagi, Japan"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "263",
+    "reference": [
+      {
+        "key": "ref1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/LRA.2021.3062815"
+      },
+      {
+        "key": "ref2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/ICRA40945.2020.9197567"
+      },
+      {
+        "key": "ref3",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/TRO.2022.3141876"
+      },
+      {
+        "key": "ref4",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/ROBOT.2004.1307211"
+      },
+      {
+        "key": "ref5",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/IROS45743.2020.9341161"
+      },
+      {
+        "key": "ref6",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/978-3-030-95459-8_45"
+      },
+      {
+        "key": "ref7",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/TASE.2022.3214984"
+      },
+      {
+        "key": "ref8",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/IROS.2011.6094817"
+      },
+      {
+        "key": "ref9",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/01691864.2012.728694"
+      },
+      {
+        "key": "ref10",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/ECMR59166.2023.10256356"
+      },
+      {
+        "key": "ref11",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/IROS.2007.4399139"
+      },
+      {
+        "key": "ref12",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3390/s150509681"
+      },
+      {
+        "key": "ref13",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/CRV50864.2020.00034"
+      },
+      {
+        "key": "ref14",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/JSEN.2023.3319345"
+      },
+      {
+        "key": "ref15",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/LRA.2021.3113043"
+      },
+      {
+        "key": "ref16",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/ICRA48506.2021.9560835"
+      },
+      {
+        "key": "ref17",
+        "first-page": "47",
+        "article-title": "Optimized spatial hashing for collision detection of deformable objects",
+        "volume-title": "Proc. Int. Symp. Vis., Modeling, Visualizat. (VMV)",
+        "volume": "3",
+        "author": "Teschner"
+      },
+      {
+        "key": "ref18",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/ICRA46639.2022.9812385"
+      },
+      {
+        "key": "ref19",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/TRO.2016.2597321"
+      },
+      {
+        "key": "ref20",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/TRO.2018.2853729"
+      },
+      {
+        "key": "ref21",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0278364911430419"
+      },
+      {
+        "key": "ref22",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/ICIP48927.2020.9367336"
+      },
+      {
+        "key": "ref23",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/IROS.2018.8593941"
+      }
+    ],
+    "container-title": [
+      "IEEE Access"
+    ],
+    "original-title": [],
+    "link": [
+      {
+        "URL": "http://xplorestaging.ieee.org/ielx8/6287639/10380310/10681089.pdf?arnumber=10681089",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2024,
+          10,
+          3
+        ]
+      ],
+      "date-time": "2024-10-03T05:33:40Z",
+      "timestamp": 1727933620000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://ieeexplore.ieee.org/document/10681089/"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "references-count": 23,
+    "URL": "https://doi.org/10.1109/access.2024.3461655",
+    "relation": {},
+    "ISSN": [
+      "2169-3536"
+    ],
+    "issn-type": [
+      {
+        "value": "2169-3536",
+        "type": "electronic"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    }
+  }
+}

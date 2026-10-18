@@ -1,0 +1,135 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,cite}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\med}{\operatorname{median}}
+\newcommand{\diag}{\operatorname{diag}}
+\title{Physics-Regularized Six-Wheel Odometry under Encoder Faults and Wheel Slip}
+\author{\IEEEauthorblockN{Author names to be added}
+\IEEEauthorblockA{Affiliations and email addresses to be added}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Redundant wheel encoders can reject measurement faults without resolving wheel--ground slip. We evaluate four encoder-only odometry estimators: arithmetic mean (M1), median (M2), median with neural residual correction (M3), and an identical network with multi-step kinematic regularization (M4). A six-wheel skid-steer vehicle in ROS~2 Jazzy and Gazebo Harmonic provides synchronized encoder data and independent model-pose ground truth. Six trajectories train the networks, three select checkpoints, and nine evaluate familiar encoder faults; separate tests examine unseen corruptions and low-friction contact. Under a same-side two-encoder fault (C3), pooled position RMSE is 1.1077~m for M2 and 0.0327/0.0324~m for fixed-seed M3/M4. Across five seeds, C3 RMSE (mean $\pm$ standard deviation) is $0.0302\pm0.0044$~m for M3 and $0.0381\pm0.0133$~m for M4. Regularization provides no consistent advantage across conditions. In low-friction tests without encoder corruption, M3/M4 reach 0.6700/0.6716~m, exceeding M2's 0.5820~m. Robust aggregation handles isolated measurement disagreement, whereas learned corrections depend on the training conditions. The observed transfer failures are consistent with the ambiguity of inferring ground motion from wheel rotation when contact conditions are unknown.
+\end{abstract}
+\begin{IEEEkeywords}
+six-wheel drive, skid steering, encoder faults, wheel slip, residual learning, physics regularization
+\end{IEEEkeywords}
+
+\section{Introduction}
+Wheel odometry estimates displacement from measured wheel rotation. An encoder fault and a loss of traction violate different parts of this inference: the former corrupts the reported rotation, whereas the latter changes its relation to body motion. For skid-steer vehicles, contact-dependent turning already limits the accuracy of nominal differential-drive kinematics~\cite{mandow2007}. Additional encoders provide redundancy, but do not directly measure ground velocity.
+
+A six-wheel platform supplies three measurements per side. Their median remains between the two healthy readings when one encoder is corrupted. With two corrupted readings on the same side, this guarantee no longer holds. Agreement among all three readings is also compatible with physical slip. Consequently, resistance to synthetic encoder outliers is insufficient evidence of slip robustness.
+
+A learned residual can compensate for recurring errors in an aggregate wheel estimate. Its usefulness under unfamiliar faults or altered contact conditions depends on what the training data identify. Kinematic regularization adds structure by penalizing disagreement between integrated predictions and reference motion. It does not supply an independent observation at deployment, and its assumed planar model omits some skid-steer motion. Its effect must therefore be assessed against a matched supervised model.
+
+We compare arithmetic-mean odometry (M1), median odometry (M2), a neural correction to M2 (M3), and the same network trained with an additional multi-step kinematic loss (M4). The study contributes a synchronized simulation protocol with direct Gazebo model-pose ground truth, a paired five-seed comparison of the two neural objectives, and separate tests of familiar faults, unseen faults, and physical low-friction motion. These evaluations establish where each estimator fails as well as where it reduces error. They support conclusions about the recorded simulation conditions, rather than general robustness across terrains or robots.
+
+\section{Related Work}
+\subsection{Skid-Steer Odometry}
+Instantaneous-center-of-rotation models account for skid-steer motion beyond nominal differential-drive geometry~\cite{mandow2007}. Joint kinematic and pose estimation can obtain further information from cameras, encoders, and an optional IMU~\cite{zuo2020}. More recently, online kinematic calibration has been incorporated into LiDAR--IMU--wheel estimation for changing motion conditions~\cite{okawara2024}. These methods motivate treating the wheel-to-body relation as uncertain. Their complementary measurements distinguish them from the encoder-only inference evaluated here.
+
+\subsection{Learning-Based Odometry}
+WhONet learns corrections associated with uncertain wheel-speed measurements~\cite{onyekpe2021}, while attention-based wheel-odometry correction has been studied with online learning~\cite{navone2023}. WING combines learned wheel and inertial processing with ground-manifold constraints~\cite{wing2025}. These approaches differ in available sensors, temporal processing, and adaptation. We do not reproduce their architectures or compare their reported errors with ours. Instead, a small, memoryless residual network is held fixed while its training objective changes, allowing the effect of kinematic regularization to be examined separately.
+
+\subsection{Physics-Guided Learning}
+Theory-guided learning incorporates domain knowledge into statistical estimation~\cite{karpatne2017}. Physics-informed neural networks can enforce differential-equation residuals during training~\cite{raissi2019}. M4 uses a more limited constraint: predicted velocities are integrated under planar kinematics and compared with measured training-pose transitions. This is a supervised, physics-regularized residual estimator, rather than a learned wheel--terrain dynamics model. The comparison with M3 tests whether this additional trajectory constraint improves error and transfer under the same inputs, architecture, and data.
+
+\section{Estimation and Learning}
+\subsection{Kinematics and Robust Aggregation}
+Let $\dot{\phi}_{s,j,k}$ be the measured angular velocity of wheel $j\in\{1,2,3\}$ on side $s\in\{L,R\}$ at timestamp $t_k$. The simulated wheel radius is $r=0.040$~m and nominal track separation is $b=0.220$~m. M1 and M2 estimate side speeds as
+\begin{equation}
+u^{(1)}_{s,k}=\frac{r}{3}\sum_{j=1}^{3}\dot{\phi}_{s,j,k},
+\qquad
+u^{(2)}_{s,k}=r\,\med_j\dot{\phi}_{s,j,k}.
+\label{eq:aggregate}
+\end{equation}
+For $a\in\{1,2\}$, the corresponding body-twist estimate is
+\begin{equation}
+\mathbf q^{(a)}_k=
+\begin{bmatrix}v^{(a)}_k\\ \omega^{(a)}_k\end{bmatrix}
+=
+\begin{bmatrix}
+(u^{(a)}_{R,k}+u^{(a)}_{L,k})/2\\
+(u^{(a)}_{R,k}-u^{(a)}_{L,k})/b
+\end{bmatrix}.
+\label{eq:twist}
+\end{equation}
+A zero-valued measurement remains in the aggregate; zero is not interpreted as missing data. All estimators receive the same six-wheel input array under each intervention.
+
+Every method uses midpoint pose integration at encoder timestamps. For $\Delta t_k=t_k-t_{k-1}$,
+\begin{align}
+\psi_k&=\psi_{k-1}+\omega_k\Delta t_k,\label{eq:yaw}\\
+\mathbf p_k&=\mathbf p_{k-1}+v_k\Delta t_k
+\begin{bmatrix}
+\cos(\psi_{k-1}+\omega_k\Delta t_k/2)\\
+\sin(\psi_{k-1}+\omega_k\Delta t_k/2)
+\end{bmatrix}.
+\label{eq:position}
+\end{align}
+The current sample supplies the twist for the interval ending at $t_k$, matching the live estimator. Each trajectory starts at zero relative pose; ground truth is expressed in the same initial planar frame.
+
+\subsection{Neural Residual Correction}
+M3 and M4 use the eight-dimensional feature vector
+\begin{equation}
+\mathbf x_k=
+[\,r\dot{\boldsymbol\phi}_k^{\mathsf T},
+v^{(2)}_k,\omega^{(2)}_k\,]^{\mathsf T},
+\label{eq:features}
+\end{equation}
+where the six wheel channels are ordered front, middle, rear on the left, then front, middle, rear on the right. Features are standardized using training-set means and standard deviations only; each standard deviation is floored at 0.01 in its feature units. The normalized input is denoted $\mathbf z_k$.
+
+Both estimators use fully connected layers of widths $8$--$32$--$32$--$2$, two tanh hidden activations, and a linear output. Including biases, the network has
+\[
+(8\cdot32+32)+(32\cdot32+32)+(32\cdot2+2)=1410
+\]
+trainable parameters. The output layer starts at zero. With $S=\diag(0.2,0.6)$, the corrected twist is
+\begin{equation}
+\widehat{\mathbf q}_k=\mathbf q^{(2)}_k+S f_\theta(\mathbf z_k).
+\label{eq:correction}
+\end{equation}
+The output scales have units of m/s and rad/s. The network processes one sample at inference; training windows do not provide it with recurrent state.
+
+Reference twists $\mathbf q_k^{\mathrm{gt}}$ are derived from synchronized Gazebo model poses. Position and unwrapped yaw are uniformly resampled and differentiated using a 31-point cubic Savitzky--Golay filter~\cite{savitzky1964}. Derivatives are interpolated to encoder timestamps, and translational velocity is projected onto the body-forward axis. This offline label construction uses ground truth; inference receives neither ground truth nor commanded velocities.
+
+For $B$ windows, each containing $H=50$ predictions, define the normalized residual target
+$\mathbf y_{n,h}=S^{-1}(\mathbf q^{\mathrm{gt}}_{n,h}-\mathbf q^{(2)}_{n,h})$.
+M3 minimizes
+\begin{equation}
+L_v=\frac{1}{2BH}\sum_{n=1}^{B}\sum_{h=1}^{H}
+\left\|f_\theta(\mathbf z_{n,h})-\mathbf y_{n,h}\right\|_2^2.
+\label{eq:supervised}
+\end{equation}
+Windows advance by ten samples and remain within individual recordings. Both neural estimators use the same supervised term.
+
+\subsection{Multi-Step Kinematic Regularization}
+For a window beginning at index $a_n$, M4 integrates corrected twists at indices $a_n+1,\ldots,a_n+H$ from zero pose using~\eqref{eq:yaw}--\eqref{eq:position}. Its predicted endpoint is $\widehat{\boldsymbol\xi}_n=[\widehat{\Delta x},\widehat{\Delta y},\widehat{\Delta\psi}]^{\mathsf T}$. The reference transition is
+\begin{equation}
+\boldsymbol\xi_n^{\mathrm{gt}}=
+\begin{bmatrix}
+R(-\psi_{a_n}^{\mathrm{gt}})
+(\mathbf p_{a_n+H}^{\mathrm{gt}}-\mathbf p_{a_n}^{\mathrm{gt}})\\
+\psi_{a_n+H}^{\mathrm{gt}}-\psi_{a_n}^{\mathrm{gt}}
+\end{bmatrix},
+\label{eq:target}
+\end{equation}
+where $R$ is the planar rotation matrix and yaw is unwrapped. For the measured window duration $\tau_n=t_{a_n+H}-t_{a_n}$, set
+\begin{equation}
+D_n=\diag(0.2\tau_n,\,0.2\tau_n,\,0.6\tau_n).
+\end{equation}
+Its entries are displacement scales in metres, metres, and radians. The additional loss is
+\begin{align}
+L_{\mathrm{kin}}&=\frac{1}{3B}\sum_{n=1}^{B}
+\left\|D_n^{-1}
+(\widehat{\boldsymbol\xi}_n-\boldsymbol\xi_n^{\mathrm{gt}})
+\right\|_2^2,\\
+L_{\mathrm{M4}}&=L_v+\lambda L_{\mathrm{kin}},\qquad \lambda=1.
+\label{eq:total}
+\end{align}
+Heading-dependent integration couples predictions over the window, so this term differs from pointwise velocity supervision. M3 and M4 share their initial weights and minibatch order within each seed; checkpoints are selected using validation trajectories.
+
+The added loss constrains predicted motion using training-pose transitions. It neither measures slip during deployment nor identifies contact forces. Its planar model also omits lateral velocity. Different body motions can be compatible with the same wheel measurements when slip is unconstrained; training regularization alone does not resolve that ambiguity.
+% Review checkpoint: Sections IV--VI will follow after author review.
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

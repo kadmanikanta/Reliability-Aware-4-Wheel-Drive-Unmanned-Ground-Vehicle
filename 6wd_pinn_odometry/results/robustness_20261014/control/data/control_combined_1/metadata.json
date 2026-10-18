@@ -1,0 +1,58 @@
+{
+  "id": "control_combined_1",
+  "split": "test",
+  "trajectory": "combined",
+  "segments": [
+    [
+      4,
+      0,
+      0
+    ],
+    [
+      6,
+      0.16,
+      0
+    ],
+    [
+      8,
+      0.13,
+      0.3
+    ],
+    [
+      5,
+      0.12,
+      0
+    ],
+    [
+      8,
+      0.1,
+      -0.35
+    ],
+    [
+      15,
+      0,
+      0
+    ]
+  ],
+  "start_ns": 144517000000,
+  "end_ns": 190517000000,
+  "counts": {
+    "gt": 2799,
+    "encoders": 4640,
+    "mean": 4640,
+    "median": 4640,
+    "commands": 1162
+  },
+  "model_id": 10,
+  "ground_truth_frame": "empty_world",
+  "source": "/world/empty_world/dynamic_pose/info",
+  "ground_truth_entity": "reliability_aware_6wd_ugv",
+  "fault_application": "Actual contact-friction intervention; encoder measurements unmodified",
+  "physical_intervention": {
+    "environment": "control",
+    "ground_mu": 1.0,
+    "ground_mu2": 1.0,
+    "encoder_corruption": false,
+    "world_file": "/home/mani/robotics/reliability_aware_robot/6wd_pinn_odometry/results/robustness_20261014/control/worlds/empty.sdf"
+  }
+}

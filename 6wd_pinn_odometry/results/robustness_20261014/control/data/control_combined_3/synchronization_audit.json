@@ -1,0 +1,27 @@
+{
+  "id": "control_combined_3",
+  "split": "test",
+  "samples": 4600,
+  "duration_s": 45.99,
+  "duplicate_encoder_stamps_discarded": 0,
+  "encoder_timestamp_policy": "retain first repeated stamp as live node does; reject backwards time",
+  "max_gt_bracket_s": 0.018000000000000002,
+  "max_encoder_gap_s": 0.013999999999999346,
+  "model_id": 10,
+  "quaternion_norm_max_error": 4.440892098500626e-16,
+  "gt_displacement_m": 2.2845186335253893,
+  "gt_path_length_m": 3.396716799055161,
+  "online_replay": {
+    "mean": {
+      "matched": 4600,
+      "velocity_max_abs": 0.0,
+      "relative_pose_max_abs": 1.4654943925052066e-14
+    },
+    "median": {
+      "matched": 4600,
+      "velocity_max_abs": 0.0,
+      "relative_pose_max_abs": 1.7763568394002505e-14
+    }
+  },
+  "status": "PASS"
+}

@@ -1,0 +1,9 @@
+.tools/
+.cache/
+build/
+previews/
+*.aux
+*.log
+*.out
+*.blg
+*.synctex.gz

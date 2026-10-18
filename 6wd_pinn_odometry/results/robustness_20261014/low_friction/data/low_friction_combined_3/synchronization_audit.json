@@ -1,0 +1,27 @@
+{
+  "id": "low_friction_combined_3",
+  "split": "test",
+  "samples": 4598,
+  "duration_s": 45.99,
+  "duplicate_encoder_stamps_discarded": 2,
+  "encoder_timestamp_policy": "retain first repeated stamp as live node does; reject backwards time",
+  "max_gt_bracket_s": 0.018000000000000002,
+  "max_encoder_gap_s": 0.030999999999998806,
+  "model_id": 10,
+  "quaternion_norm_max_error": 4.440892098500626e-16,
+  "gt_displacement_m": 1.7034003057502445,
+  "gt_path_length_m": 2.9285117120173503,
+  "online_replay": {
+    "mean": {
+      "matched": 4598,
+      "velocity_max_abs": 0.0,
+      "relative_pose_max_abs": 2.580158309228864e-13
+    },
+    "median": {
+      "matched": 4598,
+      "velocity_max_abs": 0.0,
+      "relative_pose_max_abs": 1.503241975342462e-13
+    }
+  },
+  "status": "PASS"
+}

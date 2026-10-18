@@ -1,0 +1,82 @@
+[
+  {
+    "environment": "control",
+    "method": "M1",
+    "trials": 9,
+    "samples": 35094,
+    "position_rmse_m": 0.24467525195510606,
+    "heading_rmse_deg": 23.17932009398609,
+    "max_position_error_m": 0.49823431436166854,
+    "mean_final_drift_m": 0.2550188906068016
+  },
+  {
+    "environment": "control",
+    "method": "M2",
+    "trials": 9,
+    "samples": 35094,
+    "position_rmse_m": 0.24467525208786306,
+    "heading_rmse_deg": 23.179320105730824,
+    "max_position_error_m": 0.49823431482424596,
+    "mean_final_drift_m": 0.2550188905519492
+  },
+  {
+    "environment": "control",
+    "method": "M3",
+    "trials": 9,
+    "samples": 35094,
+    "position_rmse_m": 0.03518525759621072,
+    "heading_rmse_deg": 3.805633296186505,
+    "max_position_error_m": 0.08980670201019274,
+    "mean_final_drift_m": 0.03512747332473949
+  },
+  {
+    "environment": "control",
+    "method": "M4",
+    "trials": 9,
+    "samples": 35094,
+    "position_rmse_m": 0.03583723970450571,
+    "heading_rmse_deg": 3.9682835059472024,
+    "max_position_error_m": 0.08871482245800512,
+    "mean_final_drift_m": 0.03576096753365147
+  },
+  {
+    "environment": "low_friction",
+    "method": "M1",
+    "trials": 9,
+    "samples": 35094,
+    "position_rmse_m": 0.5820087166927596,
+    "heading_rmse_deg": 65.7006580493746,
+    "max_position_error_m": 1.321312510162277,
+    "mean_final_drift_m": 0.47182851737831677
+  },
+  {
+    "environment": "low_friction",
+    "method": "M2",
+    "trials": 9,
+    "samples": 35094,
+    "position_rmse_m": 0.5820087167043528,
+    "heading_rmse_deg": 65.70065805470988,
+    "max_position_error_m": 1.3213125102099008,
+    "mean_final_drift_m": 0.47182851735193687
+  },
+  {
+    "environment": "low_friction",
+    "method": "M3",
+    "trials": 9,
+    "samples": 35094,
+    "position_rmse_m": 0.6699505476998044,
+    "heading_rmse_deg": 48.853783546764234,
+    "max_position_error_m": 1.38481312762897,
+    "mean_final_drift_m": 0.6541372842017971
+  },
+  {
+    "environment": "low_friction",
+    "method": "M4",
+    "trials": 9,
+    "samples": 35094,
+    "position_rmse_m": 0.671592414502295,
+    "heading_rmse_deg": 49.00096278411605,
+    "max_position_error_m": 1.3871119009405306,
+    "mean_final_drift_m": 0.654631325533357
+  }
+]

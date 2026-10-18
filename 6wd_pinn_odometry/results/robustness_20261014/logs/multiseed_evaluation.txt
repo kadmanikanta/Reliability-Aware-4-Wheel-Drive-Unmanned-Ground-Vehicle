@@ -1,0 +1,74 @@
+[
+  {
+    "condition": "C0",
+    "method": "M3",
+    "seeds": 5,
+    "position_rmse_mean_m": 0.02799814255361214,
+    "position_rmse_std_m": 0.0052141923508856195,
+    "heading_rmse_mean_deg": 2.1298000516293447,
+    "heading_rmse_std_deg": 0.29794346330034754
+  },
+  {
+    "condition": "C0",
+    "method": "M4",
+    "seeds": 5,
+    "position_rmse_mean_m": 0.02724403052304995,
+    "position_rmse_std_m": 0.005465344576926975,
+    "heading_rmse_mean_deg": 2.0422636684863127,
+    "heading_rmse_std_deg": 0.19244955188274065
+  },
+  {
+    "condition": "C1",
+    "method": "M3",
+    "seeds": 5,
+    "position_rmse_mean_m": 0.03298170678977969,
+    "position_rmse_std_m": 0.003689387300224531,
+    "heading_rmse_mean_deg": 3.0636302364478234,
+    "heading_rmse_std_deg": 0.42296997336507847
+  },
+  {
+    "condition": "C1",
+    "method": "M4",
+    "seeds": 5,
+    "position_rmse_mean_m": 0.03460576329927596,
+    "position_rmse_std_m": 0.0034651306220328435,
+    "heading_rmse_mean_deg": 3.1622918741018124,
+    "heading_rmse_std_deg": 0.35169710594445286
+  },
+  {
+    "condition": "C2",
+    "method": "M3",
+    "seeds": 5,
+    "position_rmse_mean_m": 0.029492799859226072,
+    "position_rmse_std_m": 0.005471774581540804,
+    "heading_rmse_mean_deg": 2.4875708053524943,
+    "heading_rmse_std_deg": 0.6505840226706133
+  },
+  {
+    "condition": "C2",
+    "method": "M4",
+    "seeds": 5,
+    "position_rmse_mean_m": 0.02852830646494936,
+    "position_rmse_std_m": 0.005081577952756215,
+    "heading_rmse_mean_deg": 2.431516981532586,
+    "heading_rmse_std_deg": 0.514461486605602
+  },
+  {
+    "condition": "C3",
+    "method": "M3",
+    "seeds": 5,
+    "position_rmse_mean_m": 0.030175756646445534,
+    "position_rmse_std_m": 0.00438580089089925,
+    "heading_rmse_mean_deg": 2.8537295061239996,
+    "heading_rmse_std_deg": 0.32502455404639385
+  },
+  {
+    "condition": "C3",
+    "method": "M4",
+    "seeds": 5,
+    "position_rmse_mean_m": 0.038064886479462774,
+    "position_rmse_std_m": 0.013261641101956332,
+    "heading_rmse_mean_deg": 3.434561368918581,
+    "heading_rmse_std_deg": 0.8968533491459147
+  }
+]

@@ -1,0 +1,144 @@
+.gitignore:31: trailing whitespace.
++*.mov
+.gitignore:32: trailing whitespace.
++
+.gitignore:33: trailing whitespace.
++
+.gitignore:34: trailing whitespace.
++# ROS 2 / colcon generated files
+.gitignore:35: trailing whitespace.
++build/
+.gitignore:36: trailing whitespace.
++install/
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:1: trailing whitespace.
++import fcntl
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:3: trailing whitespace.
++import subprocess
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:6: trailing whitespace.
++from launch import LaunchDescription
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:8: trailing whitespace.
++from launch.actions import ExecuteProcess, OpaqueFunction
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:21: trailing whitespace.
++
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:22: trailing whitespace.
++# Keep the descriptor alive until launch has reaped its children. Never unlink
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:23: trailing whitespace.
++# a lock file: another process could otherwise lock a different inode.
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:24: trailing whitespace.
++_simulation_lock = None
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:25: trailing whitespace.
++
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:26: trailing whitespace.
++
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:27: trailing whitespace.
++def claim_simulation(context):
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:28: trailing whitespace.
++    """Reject repeated launches and already-running standalone publishers."""
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:29: trailing whitespace.
++    global _simulation_lock
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:30: trailing whitespace.
++    domain = int(os.environ.get("ROS_DOMAIN_ID", "0"))
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:31: trailing whitespace.
++    lock = open(f"/tmp/reliability-6wd-{os.getuid()}-{domain}-simulation.lock", "a+")
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:32: trailing whitespace.
++    try:
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:33: trailing whitespace.
++        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:34: trailing whitespace.
++        # Direct discovery avoids relying on a cached ROS CLI daemon graph.
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:35: trailing whitespace.
++        result = subprocess.run(
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:36: trailing whitespace.
++            ["ros2", "node", "list", "--no-daemon", "--spin-time", "2"],
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:37: trailing whitespace.
++            check=True, capture_output=True, text=True, timeout=15,
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:38: trailing whitespace.
++        )
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:39: trailing whitespace.
++        conflicts = set(result.stdout.splitlines()) & {
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:40: trailing whitespace.
++            "/clock_bridge", "/robot_state_publisher",
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:41: trailing whitespace.
++            "/controller_manager", "/gz_ros_control",
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:42: trailing whitespace.
++        }
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:43: trailing whitespace.
++        if conflicts:
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:44: trailing whitespace.
++            raise RuntimeError(
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:45: trailing whitespace.
++                "Simulation startup refused; existing nodes: "
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:46: trailing whitespace.
++                + ", ".join(sorted(conflicts))
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:47: trailing whitespace.
++                + ". Stop their owning launch before restarting."
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:48: trailing whitespace.
++            )
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:49: trailing whitespace.
++    except BlockingIOError:
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:50: trailing whitespace.
++        lock.close()
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:51: trailing whitespace.
++        raise RuntimeError(
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:52: trailing whitespace.
++            f"Simulation already running for user {os.getuid()}, ROS domain {domain}. "
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:53: trailing whitespace.
++            "Use the existing terminal or stop it with Ctrl+C."
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:54: trailing whitespace.
++        ) from None
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:55: trailing whitespace.
++    except BaseException:
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:56: trailing whitespace.
++        lock.close()
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:57: trailing whitespace.
++        raise
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:58: trailing whitespace.
++    _simulation_lock = lock
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:59: trailing whitespace.
++    return []
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:60: trailing whitespace.
++
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:61: trailing whitespace.
++
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:123: trailing whitespace.
++    # Launch Gazebo directly so SIGINT reaches its supervisor, which reaps
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:124: trailing whitespace.
++    # the server and GUI. The ros_gz_sim shell wrapper can leave them orphaned.
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:125: trailing whitespace.
++    gazebo = ExecuteProcess(
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:126: trailing whitespace.
++        cmd=["gz", "sim", "-r", world_file, "--force-version", "8"],
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:127: trailing whitespace.
++        output="screen",
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:128: trailing whitespace.
++    )
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:131: trailing whitespace.
++    # Bridge this world's simulation time into ROS. A one-way bridge
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:132: trailing whitespace.
++    # avoids advertising a Gazebo clock publisher and blocking its source.
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:133: trailing whitespace.
++    clock_bridge = Node(
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:134: trailing whitespace.
++        package="ros_gz_bridge",
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:135: trailing whitespace.
++        executable="parameter_bridge",
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:136: trailing whitespace.
++        name="clock_bridge",
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:137: trailing whitespace.
++        output="screen",
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:138: trailing whitespace.
++        arguments=[
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:139: trailing whitespace.
++            "/world/empty_world/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock"
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:140: trailing whitespace.
++        ],
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:141: trailing whitespace.
++        remappings=[("/world/empty_world/clock", "/clock")],
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:259: trailing whitespace.
++            OpaqueFunction(function=claim_simulation),
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:260: trailing whitespace.
++
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:263: trailing whitespace.
++            clock_bridge,
+ros2_ws/src/robot_simulation/launch/simulation.launch.py:264: trailing whitespace.
++

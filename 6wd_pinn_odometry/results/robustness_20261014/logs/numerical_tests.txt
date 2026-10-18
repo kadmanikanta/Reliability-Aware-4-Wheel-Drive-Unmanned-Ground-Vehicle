@@ -1,0 +1,9 @@
+test_bias_channels_window_and_input_preservation (__main__.RobustnessTests.test_bias_channels_window_and_input_preservation) ... ok
+test_half_forward_speed_half_slip_rotated_heading (__main__.RobustnessTests.test_half_forward_speed_half_slip_rotated_heading) ... ok
+test_ideal_rolling_zero_slip (__main__.RobustnessTests.test_ideal_rolling_zero_slip) ... ok
+test_stale_velocity_holds_then_recovers (__main__.RobustnessTests.test_stale_velocity_holds_then_recovers) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.023s
+
+OK

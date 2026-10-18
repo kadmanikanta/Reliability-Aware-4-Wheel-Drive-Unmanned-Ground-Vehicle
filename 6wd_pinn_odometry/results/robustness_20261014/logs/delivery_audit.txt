@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "generated_utc": "2026-10-15T02:39:05.953944+00:00",
+  "check_count": 114,
+  "relative_links_checked": 103,
+  "scientific_checks": 246,
+  "raw_recordings": 40,
+  "figure_pairs": 9,
+  "commit_or_push_performed": false,
+  "artifact_files": 304
+}

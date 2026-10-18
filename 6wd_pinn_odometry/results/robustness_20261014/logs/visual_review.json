@@ -1,0 +1,12 @@
+{
+  "inspected_utc": "2026-10-15T02:40:24.880842+00:00",
+  "figures": [
+    "extended_faults",
+    "multiseed_comparison",
+    "physical_comparison",
+    "physical_slip_timeseries",
+    "physical_trajectories"
+  ],
+  "findings": "Plots checked against measured tables. Legends moved outside bars to avoid hiding G2. Neural colors made consistent. Physical time axes shared.",
+  "baseline_figures": "Previously inspected and hash-frozen"
+}

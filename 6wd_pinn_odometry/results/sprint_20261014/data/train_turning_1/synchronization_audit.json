@@ -1,0 +1,27 @@
+{
+  "id": "train_turning_1",
+  "split": "train",
+  "samples": 2501,
+  "duration_s": 25.0,
+  "duplicate_encoder_stamps_discarded": 0,
+  "encoder_timestamp_policy": "retain first repeated stamp as live node does; reject backwards time",
+  "max_gt_bracket_s": 0.017,
+  "max_encoder_gap_s": 0.015000000000000568,
+  "model_id": 10,
+  "quaternion_norm_max_error": 4.440892098500626e-16,
+  "gt_displacement_m": 1.3736108499932902,
+  "gt_path_length_m": 1.9803304979034169,
+  "online_replay": {
+    "mean": {
+      "matched": 2501,
+      "velocity_max_abs": 0.0,
+      "relative_pose_max_abs": 3.066991105526995e-15
+    },
+    "median": {
+      "matched": 2501,
+      "velocity_max_abs": 0.0,
+      "relative_pose_max_abs": 3.3306690738754696e-15
+    }
+  },
+  "status": "PASS"
+}

@@ -1,0 +1,72 @@
+{
+  "status": "COMPLETE_FOR_DEFINED_SIMULATION_PROTOCOL",
+  "completed_utc": "2026-10-15T02:40:24.880842+00:00",
+  "initial_recording_date": "2026-10-14",
+  "resumed_finalization_date": "2026-10-15",
+  "original_two_hour_wall_clock_deadline_met": false,
+  "original_deadline_utc": "2026-10-14T06:23:26Z",
+  "baseline_scientific_checks": 214,
+  "extension_scientific_checks": 246,
+  "delivery_checks": 114,
+  "numerical_tests": 17,
+  "raw_recordings": 40,
+  "held_out_encoder_trajectories": 9,
+  "physical_test_trajectories": 18,
+  "neural_seeds": 5,
+  "figure_pairs": 9,
+  "simulation_stopped": true,
+  "commit_or_push_performed": false,
+  "known_failures": [
+    "Pre-existing conference flake8 warnings (44)",
+    "Pre-existing root CRLF whitespace findings",
+    "Neural models fail to generalize robustly to severe physical slip and selected unseen faults"
+  ],
+  "remaining_research": [
+    "Hardware validation",
+    "Online neural deployment",
+    "Calibrated/randomized terrain studies",
+    "True message dropout/frozen timestamp tests"
+  ],
+  "largest_nonignored_files": [
+    {
+      "bytes": 1149441,
+      "path": "6wd_pinn_odometry/results/robustness_20261014/low_friction/data/low_friction_combined_1/encoders.csv"
+    },
+    {
+      "bytes": 1149315,
+      "path": "6wd_pinn_odometry/results/robustness_20261014/control/data/control_combined_2/encoders.csv"
+    },
+    {
+      "bytes": 1146797,
+      "path": "6wd_pinn_odometry/results/robustness_20261014/control/data/control_combined_1/encoders.csv"
+    },
+    {
+      "bytes": 1135799,
+      "path": "6wd_pinn_odometry/results/robustness_20261014/low_friction/data/low_friction_combined_2/encoders.csv"
+    },
+    {
+      "bytes": 1128988,
+      "path": "6wd_pinn_odometry/results/robustness_20261014/low_friction/data/low_friction_combined_3/encoders.csv"
+    },
+    {
+      "bytes": 1128058,
+      "path": "6wd_pinn_odometry/results/robustness_20261014/control/data/control_combined_3/encoders.csv"
+    },
+    {
+      "bytes": 939854,
+      "path": "6wd_pinn_odometry/results/robustness_20261014/low_friction/data/low_friction_turning_1/encoders.csv"
+    },
+    {
+      "bytes": 937948,
+      "path": "6wd_pinn_odometry/results/robustness_20261014/control/data/control_turning_1/encoders.csv"
+    },
+    {
+      "bytes": 933734,
+      "path": "6wd_pinn_odometry/results/robustness_20261014/control/data/control_turning_2/encoders.csv"
+    },
+    {
+      "bytes": 929988,
+      "path": "6wd_pinn_odometry/results/robustness_20261014/low_friction/data/low_friction_turning_2/encoders.csv"
+    }
+  ]
+}

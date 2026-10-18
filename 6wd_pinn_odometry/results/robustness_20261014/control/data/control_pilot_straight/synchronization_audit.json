@@ -1,0 +1,27 @@
+{
+  "id": "control_pilot_straight",
+  "split": "pilot",
+  "samples": 2900,
+  "duration_s": 28.989,
+  "duplicate_encoder_stamps_discarded": 0,
+  "encoder_timestamp_policy": "retain first repeated stamp as live node does; reject backwards time",
+  "max_gt_bracket_s": 0.018000000000000002,
+  "max_encoder_gap_s": 0.012000000000000455,
+  "model_id": 10,
+  "quaternion_norm_max_error": 1.1324274851176597e-14,
+  "gt_displacement_m": 1.5000017914516417,
+  "gt_path_length_m": 1.5000017914516417,
+  "online_replay": {
+    "mean": {
+      "matched": 2900,
+      "velocity_max_abs": 0.0,
+      "relative_pose_max_abs": 1.5987211554602254e-14
+    },
+    "median": {
+      "matched": 2900,
+      "velocity_max_abs": 0.0,
+      "relative_pose_max_abs": 1.554312234475219e-14
+    }
+  },
+  "status": "PASS"
+}

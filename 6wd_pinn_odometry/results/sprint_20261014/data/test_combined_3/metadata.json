@@ -1,0 +1,51 @@
+{
+  "id": "test_combined_3",
+  "split": "test",
+  "trajectory": "combined",
+  "segments": [
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      6,
+      0.16,
+      0
+    ],
+    [
+      8,
+      0.13,
+      0.3
+    ],
+    [
+      5,
+      0.12,
+      0
+    ],
+    [
+      8,
+      0.1,
+      -0.35
+    ],
+    [
+      2,
+      0,
+      0
+    ]
+  ],
+  "start_ns": 649019000000,
+  "end_ns": 680020000000,
+  "counts": {
+    "gt": 2867,
+    "encoders": 3141,
+    "mean": 3141,
+    "median": 3141,
+    "commands": 782
+  },
+  "model_id": 10,
+  "ground_truth_frame": "empty_world",
+  "source": "/world/empty_world/dynamic_pose/info",
+  "ground_truth_entity": "reliability_aware_6wd_ugv",
+  "fault_application": "offline encoder velocity corruption; no physical intervention"
+}

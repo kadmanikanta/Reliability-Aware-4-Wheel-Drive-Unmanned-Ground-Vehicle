@@ -1,0 +1,29 @@
+\begin{table*}[t]
+\centering
+\caption{Held-out simulated odometry under offline encoder corruption.
+Each row pools nine trajectories (three repeats per motion).
+Physical wheel slip was not experimentally manipulated.}
+\label{tab:encoder-fault-odometry}
+\begin{tabular}{llrrrr}
+\toprule
+Condition & Method & Position RMSE (m) & Heading RMSE ($^\circ$) & Max. error (m) & Mean final drift (m) \\
+\midrule
+C0 & M1 & 0.2040 & 18.8912 & 0.4559 & 0.2526 \\
+C0 & M2 & 0.2040 & 18.8912 & 0.4559 & 0.2526 \\
+C0 & M3 & 0.0250 & 2.0322 & 0.0794 & 0.0295 \\
+C0 & M4 & 0.0267 & 2.1102 & 0.0855 & 0.0310 \\
+C1 & M1 & 1.6415 & 88.5816 & 3.0071 & 2.6770 \\
+C1 & M2 & 0.2040 & 18.8912 & 0.4559 & 0.2526 \\
+C1 & M3 & 0.0273 & 2.6097 & 0.0733 & 0.0443 \\
+C1 & M4 & 0.0299 & 2.7491 & 0.0824 & 0.0482 \\
+C2 & M1 & 1.0041 & 90.5645 & 2.4156 & 1.7265 \\
+C2 & M2 & 0.2040 & 18.8912 & 0.4559 & 0.2526 \\
+C2 & M3 & 0.0306 & 2.8212 & 0.1017 & 0.0431 \\
+C2 & M4 & 0.0289 & 2.8075 & 0.0950 & 0.0396 \\
+C3 & M1 & 1.2004 & 105.4511 & 2.5256 & 1.9490 \\
+C3 & M2 & 1.1077 & 98.5037 & 2.4114 & 1.4857 \\
+C3 & M3 & 0.0327 & 3.2711 & 0.1181 & 0.0382 \\
+C3 & M4 & 0.0324 & 3.3333 & 0.1140 & 0.0365 \\
+\bottomrule
+\end{tabular}
+\end{table*}

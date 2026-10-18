@@ -1,0 +1,46 @@
+{
+  "id": "train_straight_2",
+  "split": "train",
+  "trajectory": "straight",
+  "segments": [
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      8,
+      0.14,
+      0
+    ],
+    [
+      4,
+      0,
+      0
+    ],
+    [
+      8,
+      -0.12,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ]
+  ],
+  "start_ns": 289001000000,
+  "end_ns": 313002000000,
+  "counts": {
+    "gt": 2151,
+    "encoders": 2440,
+    "mean": 2439,
+    "median": 2439,
+    "commands": 609
+  },
+  "model_id": 10,
+  "ground_truth_frame": "empty_world",
+  "source": "/world/empty_world/dynamic_pose/info",
+  "ground_truth_entity": "reliability_aware_6wd_ugv",
+  "fault_application": "offline encoder velocity corruption; no physical intervention"
+}

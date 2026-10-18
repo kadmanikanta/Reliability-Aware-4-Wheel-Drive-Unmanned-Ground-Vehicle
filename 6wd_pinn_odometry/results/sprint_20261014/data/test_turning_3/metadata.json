@@ -1,0 +1,36 @@
+{
+  "id": "test_turning_3",
+  "split": "test",
+  "trajectory": "turning",
+  "segments": [
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      18,
+      0.12,
+      0.35
+    ],
+    [
+      2,
+      0,
+      0
+    ]
+  ],
+  "start_ns": 624518000000,
+  "end_ns": 646518000000,
+  "counts": {
+    "gt": 2331,
+    "encoders": 2240,
+    "mean": 2240,
+    "median": 2240,
+    "commands": 558
+  },
+  "model_id": 10,
+  "ground_truth_frame": "empty_world",
+  "source": "/world/empty_world/dynamic_pose/info",
+  "ground_truth_entity": "reliability_aware_6wd_ugv",
+  "fault_application": "offline encoder velocity corruption; no physical intervention"
+}

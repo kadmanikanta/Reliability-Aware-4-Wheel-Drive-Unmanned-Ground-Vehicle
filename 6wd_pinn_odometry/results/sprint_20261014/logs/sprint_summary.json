@@ -1,0 +1,22 @@
+{
+  "started_utc": "2026-10-14T04:23:26+00:00",
+  "completed_utc": "2026-10-14T05:02:10.951158+00:00",
+  "completed_ist": "2026-10-14T10:32:10.951158+05:30",
+  "elapsed_minutes": 38.749185966666666,
+  "main_experiments": "COMPLETE: C0-C3, M1-M4, 9 held-out trajectories",
+  "accepted_split": {
+    "train": 6,
+    "validation": 3,
+    "test": 9
+  },
+  "additional_preserved_recordings": {
+    "pilot": 1,
+    "excluded_for_timing": 1
+  },
+  "integrity_checks_passed": 214,
+  "numerical_tests_passed": 13,
+  "documentation": "PASS",
+  "physical_slip": "NOT EXECUTED",
+  "git_commit_push": "NOT PERFORMED",
+  "simulation": "Stopped after verified zero wheel speeds; final ROS graph empty"
+}

@@ -1,0 +1,43 @@
+{
+  "id": "low_friction_straight_3",
+  "split": "test",
+  "trajectory": "straight",
+  "segments": [
+    [
+      4,
+      0,
+      0
+    ],
+    [
+      15,
+      0.15,
+      0
+    ],
+    [
+      15,
+      0,
+      0
+    ]
+  ],
+  "start_ns": 480697000000,
+  "end_ns": 514697000000,
+  "counts": {
+    "gt": 2323,
+    "encoders": 3440,
+    "mean": 3440,
+    "median": 3440,
+    "commands": 862
+  },
+  "model_id": 10,
+  "ground_truth_frame": "empty_world",
+  "source": "/world/empty_world/dynamic_pose/info",
+  "ground_truth_entity": "reliability_aware_6wd_ugv",
+  "fault_application": "Actual contact-friction intervention; encoder measurements unmodified",
+  "physical_intervention": {
+    "environment": "low_friction",
+    "ground_mu": 0.002,
+    "ground_mu2": 0.002,
+    "encoder_corruption": false,
+    "world_file": "/home/mani/robotics/reliability_aware_robot/6wd_pinn_odometry/results/robustness_20261014/low_friction/worlds/empty.sdf"
+  }
+}

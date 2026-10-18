@@ -1,0 +1,36 @@
+{
+  "id": "test_straight_1",
+  "split": "test",
+  "trajectory": "straight",
+  "segments": [
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      15,
+      0.15,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ]
+  ],
+  "start_ns": 444009000000,
+  "end_ns": 463010000000,
+  "counts": {
+    "gt": 1633,
+    "encoders": 1941,
+    "mean": 1941,
+    "median": 1941,
+    "commands": 485
+  },
+  "model_id": 10,
+  "ground_truth_frame": "empty_world",
+  "source": "/world/empty_world/dynamic_pose/info",
+  "ground_truth_entity": "reliability_aware_6wd_ugv",
+  "fault_application": "offline encoder velocity corruption; no physical intervention"
+}

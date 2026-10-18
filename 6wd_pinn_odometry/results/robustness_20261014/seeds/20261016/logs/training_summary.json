@@ -1,0 +1,15 @@
+{
+  "M3": {
+    "best_epoch": 103,
+    "validation_score": 0.018822576489794227,
+    "parameters": 1410,
+    "checkpoint_sha256": "58b3797daa283b280eb2bcf0479b25f1fa69872d83ca1ed0de9741d55839322a"
+  },
+  "M4": {
+    "best_epoch": 113,
+    "validation_score": 0.017908950806815926,
+    "parameters": 1410,
+    "checkpoint_sha256": "9fb0ac05d2391047832032e77d02e17e20fe365eafbdd34fe97a1b1b1307d196"
+  },
+  "wall_time_s": 166.0424204689998
+}

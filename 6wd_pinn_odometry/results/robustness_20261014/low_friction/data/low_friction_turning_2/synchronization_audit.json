@@ -1,0 +1,27 @@
+{
+  "id": "low_friction_turning_2",
+  "split": "test",
+  "samples": 3698,
+  "duration_s": 36.99,
+  "duplicate_encoder_stamps_discarded": 2,
+  "encoder_timestamp_policy": "retain first repeated stamp as live node does; reject backwards time",
+  "max_gt_bracket_s": 0.017,
+  "max_encoder_gap_s": 0.03200000000000003,
+  "model_id": 10,
+  "quaternion_norm_max_error": 1.3322676295501878e-15,
+  "gt_displacement_m": 0.9304573564308285,
+  "gt_path_length_m": 1.6991719536925465,
+  "online_replay": {
+    "mean": {
+      "matched": 3698,
+      "velocity_max_abs": 0.0,
+      "relative_pose_max_abs": 6.42871172962245e-14
+    },
+    "median": {
+      "matched": 3698,
+      "velocity_max_abs": 0.0,
+      "relative_pose_max_abs": 6.702798038826785e-14
+    }
+  },
+  "status": "PASS"
+}

@@ -1,0 +1,162 @@
+[
+  {
+    "condition": "C4",
+    "method": "M1",
+    "trials": 9,
+    "samples": 21602,
+    "position_rmse_m": 0.6560817237879598,
+    "heading_rmse_deg": 18.891171812593242,
+    "max_position_error_m": 1.283797423722348,
+    "mean_final_drift_m": 0.8473039193331462
+  },
+  {
+    "condition": "C4",
+    "method": "M2",
+    "trials": 9,
+    "samples": 21602,
+    "position_rmse_m": 0.20395419787258653,
+    "heading_rmse_deg": 18.891171802811932,
+    "max_position_error_m": 0.4558505584629226,
+    "mean_final_drift_m": 0.25255214374951107
+  },
+  {
+    "condition": "C4",
+    "method": "M3",
+    "trials": 9,
+    "samples": 21602,
+    "position_rmse_m": 0.8827532671691052,
+    "heading_rmse_deg": 83.7796412927161,
+    "max_position_error_m": 1.9330928660683309,
+    "mean_final_drift_m": 1.3498157727281321
+  },
+  {
+    "condition": "C4",
+    "method": "M4",
+    "trials": 9,
+    "samples": 21602,
+    "position_rmse_m": 0.8812034976004736,
+    "heading_rmse_deg": 83.6979306120564,
+    "max_position_error_m": 1.9413606841459534,
+    "mean_final_drift_m": 1.3458339413298757
+  },
+  {
+    "condition": "C5",
+    "method": "M1",
+    "trials": 9,
+    "samples": 21602,
+    "position_rmse_m": 0.1766166470555618,
+    "heading_rmse_deg": 18.487962286062096,
+    "max_position_error_m": 0.36397463591157453,
+    "mean_final_drift_m": 0.22342083279918798
+  },
+  {
+    "condition": "C5",
+    "method": "M2",
+    "trials": 9,
+    "samples": 21602,
+    "position_rmse_m": 0.20395419811902407,
+    "heading_rmse_deg": 18.891171820411994,
+    "max_position_error_m": 0.45585055900006455,
+    "mean_final_drift_m": 0.252552144070733
+  },
+  {
+    "condition": "C5",
+    "method": "M3",
+    "trials": 9,
+    "samples": 21602,
+    "position_rmse_m": 0.025454793500929683,
+    "heading_rmse_deg": 2.0425916058534215,
+    "max_position_error_m": 0.08153477406257861,
+    "mean_final_drift_m": 0.029739583965914848
+  },
+  {
+    "condition": "C5",
+    "method": "M4",
+    "trials": 9,
+    "samples": 21602,
+    "position_rmse_m": 0.02721640628906099,
+    "heading_rmse_deg": 2.1215030503997814,
+    "max_position_error_m": 0.08763049428515537,
+    "mean_final_drift_m": 0.031336672865295456
+  },
+  {
+    "condition": "G1",
+    "method": "M1",
+    "trials": 9,
+    "samples": 21602,
+    "position_rmse_m": 1.2160595017087052,
+    "heading_rmse_deg": 88.5816334152154,
+    "max_position_error_m": 2.470592352530263,
+    "mean_final_drift_m": 2.076086070872229
+  },
+  {
+    "condition": "G1",
+    "method": "M2",
+    "trials": 9,
+    "samples": 21602,
+    "position_rmse_m": 0.20395419775132015,
+    "heading_rmse_deg": 18.891171793091722,
+    "max_position_error_m": 0.4558505580313408,
+    "mean_final_drift_m": 0.2525521435999018
+  },
+  {
+    "condition": "G1",
+    "method": "M3",
+    "trials": 9,
+    "samples": 21602,
+    "position_rmse_m": 0.6451557238105662,
+    "heading_rmse_deg": 48.00283396357674,
+    "max_position_error_m": 1.629615139984203,
+    "mean_final_drift_m": 1.1098004604000034
+  },
+  {
+    "condition": "G1",
+    "method": "M4",
+    "trials": 9,
+    "samples": 21602,
+    "position_rmse_m": 0.6370417147936719,
+    "heading_rmse_deg": 47.39372278758117,
+    "max_position_error_m": 1.6096515119286154,
+    "mean_final_drift_m": 1.0965408593474797
+  },
+  {
+    "condition": "G2",
+    "method": "M1",
+    "trials": 9,
+    "samples": 21602,
+    "position_rmse_m": 1.2004333781726766,
+    "heading_rmse_deg": 105.45107737738574,
+    "max_position_error_m": 2.525579484623774,
+    "mean_final_drift_m": 1.9489600614847136
+  },
+  {
+    "condition": "G2",
+    "method": "M2",
+    "trials": 9,
+    "samples": 21602,
+    "position_rmse_m": 0.20395419771673326,
+    "heading_rmse_deg": 18.89117179324307,
+    "max_position_error_m": 0.4558505579783524,
+    "mean_final_drift_m": 0.2525521435398741
+  },
+  {
+    "condition": "G2",
+    "method": "M3",
+    "trials": 9,
+    "samples": 21602,
+    "position_rmse_m": 0.09626877611231618,
+    "heading_rmse_deg": 7.520507359543341,
+    "max_position_error_m": 0.2597271754761306,
+    "mean_final_drift_m": 0.13534667460246277
+  },
+  {
+    "condition": "G2",
+    "method": "M4",
+    "trials": 9,
+    "samples": 21602,
+    "position_rmse_m": 0.09009596839310749,
+    "heading_rmse_deg": 7.291562933416123,
+    "max_position_error_m": 0.2411633338250044,
+    "mean_final_drift_m": 0.12248712646999432
+  }
+]

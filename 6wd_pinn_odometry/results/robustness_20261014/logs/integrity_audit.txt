@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "check_count": 246,
+  "baseline_frozen": true,
+  "physical_tests": 18,
+  "encoder_test_trajectories": 9,
+  "neural_seeds": 5,
+  "caveats": [
+    "Six duplicate physical encoder stamps retained raw and deduplicated as live zero-dt behavior",
+    "Initial low-friction startup timestamp check failed; preserved retry passed",
+    "Pre-existing lint and CRLF whitespace failures remain separate"
+  ]
+}

@@ -1,0 +1,35 @@
+# Generated ROS workspaces
+build/
+install/
+log/
+
+# Preserved recordings and trained weights are local artifacts, not ordinary Git content.
+experiments/bags/
+*.bag
+*.db3
+*.mcap
+results/**/models/*.pt
+results/**/models/*.pth
+results/**/models/*.ckpt
+
+# Local environments, caches, credentials, and editor temporary files.
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.swp
+*.tmp
+
+# Preserved debugging artifacts from an interrupted shell write.
+results/**/provenance/shell_write_artifacts/
+
+# Reproducible duplicate training copies; original datasets remain in sprint_20261014.
+results/robustness_20261014/seeds/*/data/
+
+# Retained smoke-test copies produced by the reproducibility helper.
+results/**/provenance/verified_seed_reproduction/

@@ -1,0 +1,221 @@
+{
+  "scope": "Abstract and Sections I\u2013III review checkpoint; not the completed six-page manuscript",
+  "checks": [
+    {
+      "name": "C3 has nine held-out trajectories",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "C3 predictions match summary M2",
+      "passed": true,
+      "detail": {
+        "recomputed": 1.1076952281401686,
+        "table": 1.1076952281401686
+      }
+    },
+    {
+      "name": "C3 predictions match summary M3",
+      "passed": true,
+      "detail": {
+        "recomputed": 0.03273533732947538,
+        "table": 0.03273533732947538
+      }
+    },
+    {
+      "name": "C3 predictions match summary M4",
+      "passed": true,
+      "detail": {
+        "recomputed": 0.03238257017286095,
+        "table": 0.03238257017286095
+      }
+    },
+    {
+      "name": "Low friction has nine held-out trajectories",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Physical predictions match summary M2",
+      "passed": true,
+      "detail": {
+        "recomputed": 0.5820087167043528,
+        "table": 0.5820087167043528
+      }
+    },
+    {
+      "name": "Physical predictions match summary M3",
+      "passed": true,
+      "detail": {
+        "recomputed": 0.6699505476998044,
+        "table": 0.6699505476998044
+      }
+    },
+    {
+      "name": "Physical predictions match summary M4",
+      "passed": true,
+      "detail": {
+        "recomputed": 0.671592414502295,
+        "table": 0.671592414502295
+      }
+    },
+    {
+      "name": "Abstract at most 200 whitespace-delimited words",
+      "passed": true,
+      "detail": 178
+    },
+    {
+      "name": "Abstract contains rounded C3_M2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Abstract contains rounded C3_M3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Abstract contains rounded C3_M4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Abstract contains rounded physical_M2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Abstract contains rounded physical_M3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Abstract contains rounded physical_M4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Five seed values M3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Seed mean/SD M3",
+      "passed": true,
+      "detail": {
+        "mean": 0.030175756646445534,
+        "sd": 0.00438580089089925
+      }
+    },
+    {
+      "name": "Abstract includes seed mean/SD M3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Five seed values M4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Seed mean/SD M4",
+      "passed": true,
+      "detail": {
+        "mean": 0.038064886479462774,
+        "sd": 0.013261641101956332
+      }
+    },
+    {
+      "name": "Abstract includes seed mean/SD M4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Architecture 8-32-32-2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Parameter count 1410",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Recording split 6/3/9",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Disjoint recordings",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M3/M4 physics weights",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Review PDF has three pages",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "All requested review sections present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "No later section drafted",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "No overflow, missing characters, or unresolved references",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Nine resolved bibliography entries",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "All PDF fonts embedded",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Page text bounds 1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Page text bounds 2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Page text bounds 3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Source Word manuscript exists",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "passed": 36,
+  "total": 36,
+  "abstract_word_count": 178,
+  "pdf_pages": 3,
+  "metrics": {
+    "C3_M2": 1.1076952281401686,
+    "C3_M3": 0.03273533732947538,
+    "C3_M4": 0.03238257017286095,
+    "physical_M2": 0.5820087167043528,
+    "physical_M3": 0.6699505476998044,
+    "physical_M4": 0.671592414502295
+  }
+}

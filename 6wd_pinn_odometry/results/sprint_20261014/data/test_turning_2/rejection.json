@@ -1,0 +1,5 @@
+{
+  "reason": "Encoder gap 0.136 s exceeds preregistered 0.100 s limit",
+  "replacement": "test_turning_2_retry1",
+  "selection_basis": "timestamp quality only, before neural training"
+}

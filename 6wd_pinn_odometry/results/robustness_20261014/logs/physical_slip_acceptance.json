@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "straight_trial_evidence": [
+    {
+      "environment": "low_friction",
+      "trial": "low_friction_straight_1",
+      "trajectory": "straight",
+      "mean_signed_slip_ratio_active": 0.25440919409039425,
+      "duration_slip_gt_20pct_s": 6.12,
+      "active_duration_s": 15.02,
+      "max_abs_tail_body_speed_m_s": 0.0,
+      "wheel_integrated_distance_m": 2.2529999999897177,
+      "ground_truth_path_length_m": 2.253013404038507
+    },
+    {
+      "environment": "low_friction",
+      "trial": "low_friction_straight_2",
+      "trajectory": "straight",
+      "mean_signed_slip_ratio_active": 0.18032337550931077,
+      "duration_slip_gt_20pct_s": 4.321,
+      "active_duration_s": 14.991000000000001,
+      "max_abs_tail_body_speed_m_s": 0.0,
+      "wheel_integrated_distance_m": 2.2486499999999947,
+      "ground_truth_path_length_m": 2.2491225220181437
+    },
+    {
+      "environment": "low_friction",
+      "trial": "low_friction_straight_3",
+      "trajectory": "straight",
+      "mean_signed_slip_ratio_active": 0.1803244651333968,
+      "duration_slip_gt_20pct_s": 4.329,
+      "active_duration_s": 15.0,
+      "max_abs_tail_body_speed_m_s": 0.0,
+      "wheel_integrated_distance_m": 2.249999999999994,
+      "ground_truth_path_length_m": 2.2513719055143318
+    }
+  ],
+  "criterion": "Wheel speed > 0.05 m/s and signed longitudinal slip > 20% for >= 1 s",
+  "unmodified_encoders": true,
+  "models": "Frozen baseline seed 20261014, no low-friction training",
+  "tail_stationary_check_m_s": 0.01
+}

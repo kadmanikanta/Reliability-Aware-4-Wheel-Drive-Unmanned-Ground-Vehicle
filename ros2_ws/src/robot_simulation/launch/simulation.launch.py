@@ -1,12 +1,11 @@
+import fcntl
 import os
+import subprocess
+
 
 from launch import LaunchDescription
 
-from launch.actions import IncludeLaunchDescription
-
-from launch.launch_description_sources import (
-    PythonLaunchDescriptionSource
-)
+from launch.actions import ExecuteProcess, OpaqueFunction
 
 from launch.substitutions import Command
 
@@ -17,6 +16,47 @@ from launch_ros.parameter_descriptions import ParameterValue
 from ament_index_python.packages import (
     get_package_share_directory
 )
+
+
+
+# Keep the descriptor alive until launch has reaped its children. Never unlink
+# a lock file: another process could otherwise lock a different inode.
+_simulation_lock = None
+
+
+def claim_simulation(context):
+    """Reject repeated launches and already-running standalone publishers."""
+    global _simulation_lock
+    domain = int(os.environ.get("ROS_DOMAIN_ID", "0"))
+    lock = open(f"/tmp/reliability-6wd-{os.getuid()}-{domain}-simulation.lock", "a+")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        # Direct discovery avoids relying on a cached ROS CLI daemon graph.
+        result = subprocess.run(
+            ["ros2", "node", "list", "--no-daemon", "--spin-time", "2"],
+            check=True, capture_output=True, text=True, timeout=15,
+        )
+        conflicts = set(result.stdout.splitlines()) & {
+            "/clock_bridge", "/robot_state_publisher",
+            "/controller_manager", "/gz_ros_control",
+        }
+        if conflicts:
+            raise RuntimeError(
+                "Simulation startup refused; existing nodes: "
+                + ", ".join(sorted(conflicts))
+                + ". Stop their owning launch before restarting."
+            )
+    except BlockingIOError:
+        lock.close()
+        raise RuntimeError(
+            f"Simulation already running for user {os.getuid()}, ROS domain {domain}. "
+            "Use the existing terminal or stop it with Ctrl+C."
+        ) from None
+    except BaseException:
+        lock.close()
+        raise
+    _simulation_lock = lock
+    return []
 
 
 def generate_launch_description():
@@ -36,13 +76,6 @@ def generate_launch_description():
             "robot_simulation"
         )
     )
-
-    ros_gz_sim_share = (
-        get_package_share_directory(
-            "ros_gz_sim"
-        )
-    )
-
 
     # --------------------------------------------------------
     # Robot model
@@ -87,23 +120,25 @@ def generate_launch_description():
     # Start Gazebo Harmonic
     # --------------------------------------------------------
 
-    gazebo = IncludeLaunchDescription(
+    # Launch Gazebo directly so SIGINT reaches its supervisor, which reaps
+    # the server and GUI. The ros_gz_sim shell wrapper can leave them orphaned.
+    gazebo = ExecuteProcess(
+        cmd=["gz", "sim", "-r", world_file, "--force-version", "8"],
+        output="screen",
+    )
 
-        PythonLaunchDescriptionSource(
 
-            os.path.join(
-                ros_gz_sim_share,
-                "launch",
-                "gz_sim.launch.py"
-            )
-        ),
-
-        launch_arguments={
-
-            "gz_args":
-                f"-r {world_file}"
-
-        }.items()
+    # Bridge this world's simulation time into ROS. A one-way bridge
+    # avoids advertising a Gazebo clock publisher and blocking its source.
+    clock_bridge = Node(
+        package="ros_gz_bridge",
+        executable="parameter_bridge",
+        name="clock_bridge",
+        output="screen",
+        arguments=[
+            "/world/empty_world/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock"
+        ],
+        remappings=[("/world/empty_world/clock", "/clock")],
     )
 
 
@@ -221,7 +256,11 @@ def generate_launch_description():
     return LaunchDescription(
         [
 
+            OpaqueFunction(function=claim_simulation),
+
             gazebo,
+
+            clock_bridge,
 
             robot_state_publisher,
 

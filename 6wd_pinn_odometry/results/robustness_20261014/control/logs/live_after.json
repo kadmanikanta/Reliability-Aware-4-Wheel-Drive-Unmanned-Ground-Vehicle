@@ -1,0 +1,19 @@
+{
+  "paired_odometry": {
+    "wheel_radius": 0.04,
+    "wheel_separation": 0.22,
+    "use_sim_time": true
+  },
+  "diff_drive_controller": {
+    "wheel_radius": 0.04,
+    "wheel_separation": 0.22,
+    "use_sim_time": true
+  },
+  "controllers": {
+    "joint_state_broadcaster": "active",
+    "diff_drive_controller": "active"
+  },
+  "stationary_max_abs_wheel_speed_rad_s": 8.058951110505813e-16,
+  "command_publishers_after_collection": 0,
+  "status": "PASS"
+}

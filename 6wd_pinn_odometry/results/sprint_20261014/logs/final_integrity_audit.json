@@ -1,0 +1,894 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "complete_predefined_split",
+      "status": "PASS",
+      "counts": {
+        "train": 6,
+        "validation": 3,
+        "test": 9
+      }
+    },
+    {
+      "check": "disjoint_trajectory_IDs",
+      "status": "PASS"
+    },
+    {
+      "check": "trainer_manifest_matches_config",
+      "status": "PASS"
+    },
+    {
+      "check": "recording_train_combined_2",
+      "status": "PASS"
+    },
+    {
+      "check": "recording_train_straight_1",
+      "status": "PASS"
+    },
+    {
+      "check": "recording_train_turning_1",
+      "status": "PASS"
+    },
+    {
+      "check": "recording_train_straight_2",
+      "status": "PASS"
+    },
+    {
+      "check": "recording_train_turning_2",
+      "status": "PASS"
+    },
+    {
+      "check": "recording_train_combined_1",
+      "status": "PASS"
+    },
+    {
+      "check": "recording_val_turning",
+      "status": "PASS"
+    },
+    {
+      "check": "recording_val_straight",
+      "status": "PASS"
+    },
+    {
+      "check": "recording_val_combined",
+      "status": "PASS"
+    },
+    {
+      "check": "recording_test_combined_1",
+      "status": "PASS"
+    },
+    {
+      "check": "recording_test_combined_2",
+      "status": "PASS"
+    },
+    {
+      "check": "recording_test_turning_2_retry1",
+      "status": "PASS"
+    },
+    {
+      "check": "recording_test_combined_3",
+      "status": "PASS"
+    },
+    {
+      "check": "recording_test_straight_2",
+      "status": "PASS"
+    },
+    {
+      "check": "recording_test_turning_1",
+      "status": "PASS"
+    },
+    {
+      "check": "recording_test_straight_3",
+      "status": "PASS"
+    },
+    {
+      "check": "recording_test_straight_1",
+      "status": "PASS"
+    },
+    {
+      "check": "recording_test_turning_3",
+      "status": "PASS"
+    },
+    {
+      "check": "no_timestamp_overlap_between_trajectories",
+      "status": "PASS"
+    },
+    {
+      "check": "all_accepted_recording_timing_and_replay",
+      "status": "PASS",
+      "samples": 43403,
+      "max_ground_truth_bracket_s": 0.018000000000000002,
+      "max_encoder_interval_s": 0.021000000000000796,
+      "duplicate_encoder_stamps_discarded": 1,
+      "max_live_replay_pose_difference": 1.1013412404281553e-13
+    },
+    {
+      "check": "complete_four_method_test_table",
+      "status": "PASS",
+      "rows": 144
+    },
+    {
+      "check": "identical_inputs_test_combined_1_C0",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_1_C0_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_1_C0_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_1_C0_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_1_C0_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "identical_inputs_test_combined_1_C1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_1_C1_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_1_C1_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_1_C1_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_1_C1_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "identical_inputs_test_combined_1_C2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_1_C2_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_1_C2_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_1_C2_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_1_C2_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "identical_inputs_test_combined_1_C3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_1_C3_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_1_C3_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_1_C3_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_1_C3_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "identical_inputs_test_combined_2_C0",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_2_C0_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_2_C0_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_2_C0_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_2_C0_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "identical_inputs_test_combined_2_C1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_2_C1_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_2_C1_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_2_C1_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_2_C1_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "identical_inputs_test_combined_2_C2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_2_C2_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_2_C2_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_2_C2_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_2_C2_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "identical_inputs_test_combined_2_C3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_2_C3_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_2_C3_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_2_C3_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_2_C3_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "identical_inputs_test_turning_2_retry1_C0",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_2_retry1_C0_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_2_retry1_C0_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_2_retry1_C0_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_2_retry1_C0_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "identical_inputs_test_turning_2_retry1_C1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_2_retry1_C1_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_2_retry1_C1_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_2_retry1_C1_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_2_retry1_C1_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "identical_inputs_test_turning_2_retry1_C2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_2_retry1_C2_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_2_retry1_C2_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_2_retry1_C2_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_2_retry1_C2_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "identical_inputs_test_turning_2_retry1_C3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_2_retry1_C3_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_2_retry1_C3_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_2_retry1_C3_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_2_retry1_C3_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "identical_inputs_test_combined_3_C0",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_3_C0_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_3_C0_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_3_C0_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_3_C0_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "identical_inputs_test_combined_3_C1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_3_C1_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_3_C1_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_3_C1_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_3_C1_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "identical_inputs_test_combined_3_C2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_3_C2_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_3_C2_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_3_C2_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_3_C2_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "identical_inputs_test_combined_3_C3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_3_C3_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_3_C3_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_3_C3_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_combined_3_C3_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "identical_inputs_test_straight_2_C0",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_2_C0_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_2_C0_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_2_C0_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_2_C0_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "identical_inputs_test_straight_2_C1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_2_C1_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_2_C1_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_2_C1_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_2_C1_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "identical_inputs_test_straight_2_C2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_2_C2_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_2_C2_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_2_C2_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_2_C2_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "identical_inputs_test_straight_2_C3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_2_C3_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_2_C3_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_2_C3_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_2_C3_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "identical_inputs_test_turning_1_C0",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_1_C0_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_1_C0_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_1_C0_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_1_C0_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "identical_inputs_test_turning_1_C1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_1_C1_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_1_C1_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_1_C1_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_1_C1_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "identical_inputs_test_turning_1_C2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_1_C2_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_1_C2_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_1_C2_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_1_C2_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "identical_inputs_test_turning_1_C3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_1_C3_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_1_C3_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_1_C3_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_1_C3_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "identical_inputs_test_straight_3_C0",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_3_C0_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_3_C0_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_3_C0_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_3_C0_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "identical_inputs_test_straight_3_C1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_3_C1_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_3_C1_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_3_C1_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_3_C1_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "identical_inputs_test_straight_3_C2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_3_C2_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_3_C2_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_3_C2_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_3_C2_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "identical_inputs_test_straight_3_C3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_3_C3_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_3_C3_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_3_C3_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_3_C3_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "identical_inputs_test_straight_1_C0",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_1_C0_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_1_C0_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_1_C0_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_1_C0_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "identical_inputs_test_straight_1_C1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_1_C1_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_1_C1_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_1_C1_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_1_C1_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "identical_inputs_test_straight_1_C2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_1_C2_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_1_C2_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_1_C2_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_1_C2_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "identical_inputs_test_straight_1_C3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_1_C3_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_1_C3_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_1_C3_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_straight_1_C3_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "identical_inputs_test_turning_3_C0",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_3_C0_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_3_C0_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_3_C0_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_3_C0_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "identical_inputs_test_turning_3_C1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_3_C1_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_3_C1_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_3_C1_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_3_C1_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "identical_inputs_test_turning_3_C2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_3_C2_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_3_C2_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_3_C2_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_3_C2_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "identical_inputs_test_turning_3_C3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_3_C3_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_3_C3_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_3_C3_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_predictions_test_turning_3_C3_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "metrics_recompute_from_saved_predictions",
+      "status": "PASS",
+      "max_difference": 0
+    },
+    {
+      "check": "frozen_checkpoint_inference_reproduces_saved_trajectories",
+      "status": "PASS",
+      "max_difference": 0
+    },
+    {
+      "check": "M3_checkpoint_integrity",
+      "status": "PASS"
+    },
+    {
+      "check": "M4_checkpoint_integrity",
+      "status": "PASS"
+    },
+    {
+      "check": "M3_validation_only_selection",
+      "status": "PASS",
+      "epochs": 120,
+      "selected_epoch": 26
+    },
+    {
+      "check": "M4_validation_only_selection",
+      "status": "PASS",
+      "epochs": 120,
+      "selected_epoch": 26
+    },
+    {
+      "check": "original_platform_and_journal_sources_preserved",
+      "status": "PASS",
+      "files": 15
+    },
+    {
+      "check": "live_platform_before_and_after_collection",
+      "status": "PASS"
+    },
+    {
+      "check": "safe_stationary_completion",
+      "status": "PASS",
+      "max_wheel_speed_rad_s": 1.3926211762411e-15
+    },
+    {
+      "check": "clean_simulation_shutdown",
+      "status": "PASS"
+    }
+  ],
+  "artifact_count": 248,
+  "accepted_train_validation_test": [
+    6,
+    3,
+    9
+  ],
+  "rejected_recordings": [
+    "test_turning_2"
+  ],
+  "scope_limits": [
+    "Physical-slip intervention not executed",
+    "One neural initialization seed",
+    "Pre-existing package flake8 failure is separate from scientific checks"
+  ]
+}

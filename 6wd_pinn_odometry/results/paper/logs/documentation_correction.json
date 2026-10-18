@@ -1,0 +1,8 @@
+{
+  "issue": "Prior prose counted only six low-friction duplicate encoder stamps; six control duplicates were omitted.",
+  "verified_total": 12,
+  "control": 6,
+  "low_friction": 6,
+  "metrics_changed": false,
+  "evidence": "../robustness_20261014/logs/physical_synchronization_audit.json"
+}

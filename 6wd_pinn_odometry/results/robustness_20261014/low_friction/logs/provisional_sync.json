@@ -1,0 +1,56 @@
+[
+  {
+    "id": "low_friction_pilot_straight",
+    "status": "PASS",
+    "max_encoder_gap_s": 0.013999999999999346,
+    "duplicates": 0
+  },
+  {
+    "id": "low_friction_straight_1",
+    "status": "PASS",
+    "max_encoder_gap_s": 0.015000000000000568,
+    "duplicates": 0
+  },
+  {
+    "id": "low_friction_turning_1",
+    "status": "PASS",
+    "max_encoder_gap_s": 0.017000000000000348,
+    "duplicates": 0
+  },
+  {
+    "id": "low_friction_combined_1",
+    "status": "PASS",
+    "max_encoder_gap_s": 0.018000000000000682,
+    "duplicates": 0
+  },
+  {
+    "id": "low_friction_straight_2",
+    "status": "PASS",
+    "max_encoder_gap_s": 0.023999999999997357,
+    "duplicates": 2
+  },
+  {
+    "id": "low_friction_turning_2",
+    "status": "PASS",
+    "max_encoder_gap_s": 0.03200000000000003,
+    "duplicates": 2
+  },
+  {
+    "id": "low_friction_combined_2",
+    "status": "PASS",
+    "max_encoder_gap_s": 0.022999999999999687,
+    "duplicates": 0
+  },
+  {
+    "id": "low_friction_straight_3",
+    "status": "PASS",
+    "max_encoder_gap_s": 0.013000000000001677,
+    "duplicates": 0
+  },
+  {
+    "id": "low_friction_turning_3",
+    "status": "PASS",
+    "max_encoder_gap_s": 0.014000000000002899,
+    "duplicates": 0
+  }
+]

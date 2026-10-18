@@ -1,0 +1,337 @@
+{
+  "schema_version": 1,
+  "seed": 20261014,
+  "model_name": "reliability_aware_6wd_ugv",
+  "ground_truth_topic": "/world/empty_world/dynamic_pose/info",
+  "command_topic": "/diff_drive_controller/cmd_vel",
+  "wheel_radius_m": 0.04,
+  "wheel_separation_m": 0.22,
+  "encoder_order": [
+    "front_left_wheel_joint",
+    "middle_left_wheel_joint",
+    "rear_left_wheel_joint",
+    "front_right_wheel_joint",
+    "middle_right_wheel_joint",
+    "rear_right_wheel_joint"
+  ],
+  "max_ground_truth_gap_s": 0.08,
+  "max_encoder_gap_s": 0.1,
+  "fault_window_fraction": [
+    0.25,
+    0.75
+  ],
+  "conditions": {
+    "C0": {
+      "type": "nominal"
+    },
+    "C1": {
+      "type": "additive_encoder_outlier",
+      "indices": [
+        2
+      ],
+      "bias_rad_s": 8
+    },
+    "C2": {
+      "type": "zero_encoder",
+      "indices": [
+        2
+      ]
+    },
+    "C3": {
+      "type": "same_side_additive_encoder_fault",
+      "indices": [
+        0,
+        2
+      ],
+      "bias_rad_s": 8
+    },
+    "C4": {
+      "type": "planned",
+      "description": "Opposite-side simultaneous encoder faults; not executed"
+    },
+    "C5": {
+      "type": "planned",
+      "description": "Intermittent encoder dropout or frozen timestamps; not executed"
+    },
+    "C6": {
+      "type": "planned",
+      "description": "Controlled physical wheel slip via verified contact/friction intervention; not executed"
+    }
+  },
+  "trials": [
+    {
+      "id": "low_friction_pilot_straight",
+      "split": "pilot",
+      "trajectory": "straight",
+      "segments": [
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          10,
+          0.15,
+          0
+        ],
+        [
+          15,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "low_friction_straight_1",
+      "split": "test",
+      "trajectory": "straight",
+      "segments": [
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          15,
+          0.15,
+          0
+        ],
+        [
+          15,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "low_friction_turning_1",
+      "split": "test",
+      "trajectory": "turning",
+      "segments": [
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          18,
+          0.12,
+          0.35
+        ],
+        [
+          15,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "low_friction_combined_1",
+      "split": "test",
+      "trajectory": "combined",
+      "segments": [
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          6,
+          0.16,
+          0
+        ],
+        [
+          8,
+          0.13,
+          0.3
+        ],
+        [
+          5,
+          0.12,
+          0
+        ],
+        [
+          8,
+          0.1,
+          -0.35
+        ],
+        [
+          15,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "low_friction_straight_2",
+      "split": "test",
+      "trajectory": "straight",
+      "segments": [
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          15,
+          0.15,
+          0
+        ],
+        [
+          15,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "low_friction_turning_2",
+      "split": "test",
+      "trajectory": "turning",
+      "segments": [
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          18,
+          0.12,
+          0.35
+        ],
+        [
+          15,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "low_friction_combined_2",
+      "split": "test",
+      "trajectory": "combined",
+      "segments": [
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          6,
+          0.16,
+          0
+        ],
+        [
+          8,
+          0.13,
+          0.3
+        ],
+        [
+          5,
+          0.12,
+          0
+        ],
+        [
+          8,
+          0.1,
+          -0.35
+        ],
+        [
+          15,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "low_friction_straight_3",
+      "split": "test",
+      "trajectory": "straight",
+      "segments": [
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          15,
+          0.15,
+          0
+        ],
+        [
+          15,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "low_friction_turning_3",
+      "split": "test",
+      "trajectory": "turning",
+      "segments": [
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          18,
+          0.12,
+          0.35
+        ],
+        [
+          15,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "low_friction_combined_3",
+      "split": "test",
+      "trajectory": "combined",
+      "segments": [
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          6,
+          0.16,
+          0
+        ],
+        [
+          8,
+          0.13,
+          0.3
+        ],
+        [
+          5,
+          0.12,
+          0
+        ],
+        [
+          8,
+          0.1,
+          -0.35
+        ],
+        [
+          15,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "excluded_trials": {},
+  "physical_intervention": {
+    "environment": "low_friction",
+    "ground_mu": 0.002,
+    "ground_mu2": 0.002,
+    "encoder_corruption": false,
+    "world_file": "/home/mani/robotics/reliability_aware_robot/6wd_pinn_odometry/results/robustness_20261014/low_friction/worlds/empty.sdf"
+  },
+  "recording_description": "Actual contact-friction intervention; encoder measurements unmodified"
+}

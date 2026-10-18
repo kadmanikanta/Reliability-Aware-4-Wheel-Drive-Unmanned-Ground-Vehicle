@@ -1,0 +1,18 @@
+note: Running TeX ...
+warning: sections_I_III.tex:27: Underfull \hbox (badness 2080) in paragraph at lines 26--27
+warning: sections_I_III.tex:34: Underfull \hbox (badness 3271) in paragraph at lines 33--34
+note: Running BibTeX on sections_I_III.aux ...
+note: Rerunning TeX because bibtex was run ...
+warning: sections_I_III.tex:27: Underfull \hbox (badness 2080) in paragraph at lines 26--27
+warning: sections_I_III.tex:34: Underfull \hbox (badness 3271) in paragraph at lines 33--34
+note: Rerunning TeX because "sections_I_III.aux" changed ...
+warning: sections_I_III.tex:27: Underfull \hbox (badness 2080) in paragraph at lines 26--27
+warning: sections_I_III.tex:34: Underfull \hbox (badness 3271) in paragraph at lines 33--34
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+note: Running xdvipdfmx ...
+note: Writing `build/sections_I_III.blg` (389 B)
+note: Writing `build/sections_I_III.pdf` (61.9453125 KiB)
+note: Writing `build/sections_I_III.bbl` (3.3408203125 KiB)
+note: Writing `build/sections_I_III.log` (12.107421875 KiB)
+note: Writing `build/sections_I_III.aux` (3.0703125 KiB)
+note: Writing `build/sections_I_III.out` (1.5966796875 KiB)

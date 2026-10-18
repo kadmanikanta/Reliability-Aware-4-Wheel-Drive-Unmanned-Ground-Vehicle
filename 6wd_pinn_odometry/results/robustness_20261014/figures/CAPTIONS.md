@@ -1,0 +1,9 @@
+# Extension figure captions
+
+- **extended_faults:** Nine held-out Gazebo trajectories replayed with C4 (rear-left and rear-right +8 rad/s), C5 (intermittently stale rear-left velocity, correct timestamps), G1 (front-right −8 rad/s), and G2 (rear-left +16 rad/s). All methods share each input array. Pooled position and wrapped-heading RMSE; frozen seed 20261014. These are synthetic encoder faults.
+- **multiseed_comparison:** Five paired training seeds on the same six training, three validation and nine test runs. Points show mean pooled test RMSE; bars show sample SD across seeds, not confidence intervals. No test-based seed selection.
+- **physical_comparison:** Nine tests per friction setting with identical commands. Ground μ = μ₂ = 1 versus 0.002, verified from runtime world data and DART libraries. No encoder corruption. Models are frozen from normal-friction training; full-trial errors include stops.
+- **physical_slip_timeseries:** First straight test per environment. Top: wheel-derived versus actual body-forward speed. Middle: longitudinal slip where wheel speed >0.05 m/s; >20% for ≥1 s is the acceptance criterion. Central 0.2 s differentiation creates brief control transition artifacts. Bottom: error against model pose. Acceleration lag and braking coast can cancel final drift despite large transient error. M1/M2 overlap.
+- **physical_trajectories:** First repeat per motion/environment, with a single initial SE(2) alignment and no fitted trajectory alignment. Ground truth is the actual robot model world pose. M1/M2 overlap for symmetric wheel inputs.
+
+PNG and vector PDF counterparts are provided. C6 is a severe simulated friction stress test, not a calibrated real material. For the five-seed table, values are mean ± sample SD. Other tables pool sample-weighted RMSE, global maximum error and mean endpoint position drift. LaTeX fragments require booktabs and are not compiled here.

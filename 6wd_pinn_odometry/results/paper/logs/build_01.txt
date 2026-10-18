@@ -1,0 +1,139 @@
+note: Running TeX ...
+note: downloading cite.sty
+note: downloading amsmath.sty
+note: downloading amsopn.sty
+note: downloading amstext.sty
+note: downloading amsgen.sty
+note: downloading amsbsy.sty
+note: downloading amssymb.sty
+note: downloading amsfonts.sty
+note: downloading graphicx.sty
+note: downloading keyval.sty
+note: downloading graphics.sty
+note: downloading trig.sty
+note: downloading graphics.cfg
+note: downloading xetex.def
+note: downloading booktabs.sty
+note: downloading array.sty
+note: downloading url.sty
+note: downloading hyperref.sty
+note: downloading ltxcmds.sty
+note: downloading iftex.sty
+note: downloading pdftexcmds.sty
+note: downloading infwarerr.sty
+note: downloading kvsetkeys.sty
+note: downloading kvdefinekeys.sty
+note: downloading pdfescape.sty
+note: downloading hycolor.sty
+note: downloading letltxmacro.sty
+note: downloading auxhook.sty
+note: downloading kvoptions.sty
+note: downloading pd1enc.def
+note: downloading intcalc.sty
+note: downloading etexcmds.sty
+note: downloading puenc.def
+note: downloading pzdr.tfm
+note: downloading bitset.sty
+note: downloading bigintcalc.sty
+note: downloading hxetex.def
+note: downloading stringenc.sty
+note: downloading rerunfilecheck.sty
+note: downloading uniquecounter.sty
+note: downloading nameref.sty
+note: downloading refcount.sty
+note: downloading gettitlestring.sty
+note: downloading cmr9.tfm
+note: downloading cmr6.tfm
+note: downloading cmmi9.tfm
+note: downloading cmmi6.tfm
+note: downloading cmsy9.tfm
+note: downloading cmsy6.tfm
+note: downloading cmex9.tfm
+note: downloading cmex7.tfm
+note: downloading umsa.fd
+note: downloading msam10.tfm
+note: downloading msam7.tfm
+note: downloading msam5.tfm
+note: downloading umsb.fd
+note: downloading msbm10.tfm
+note: downloading msbm7.tfm
+note: downloading msbm5.tfm
+note: downloading cmbx10.tfm
+note: downloading cmbx7.tfm
+note: downloading cmbx5.tfm
+note: downloading cmmib10.tfm
+note: downloading cmmib7.tfm
+note: downloading cmmib5.tfm
+note: downloading cmbsy10.tfm
+note: downloading cmbsy7.tfm
+note: downloading cmbsy5.tfm
+warning: main.tex:107: Underfull \hbox (badness 2205) in paragraph at lines 106--107
+warning: main.tex:120: Underfull \hbox (badness 10000) in paragraph at lines 119--120
+warning: main.tex:120: Underfull \hbox (badness 4940) in paragraph at lines 119--120
+note: downloading cmr8.tfm
+note: downloading cmmi8.tfm
+note: downloading cmsy8.tfm
+note: downloading cmex8.tfm
+note: downloading cmbx8.tfm
+note: downloading cmbx6.tfm
+warning: main.tex:160: Underfull \hbox (badness 5245) in paragraph at lines 159--160
+note: downloading cmbx9.tfm
+warning: main.tex:175: Underfull \hbox (badness 1478) in paragraph at lines 174--175
+warning: main.tex:231: Underfull \hbox (badness 6808) in paragraph at lines 230--231
+warning: main.tex:231: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:241: Underfull \hbox (badness 10000) in paragraph at lines 240--241
+warning: main.tex:241: Underfull \hbox (badness 10000) in paragraph at lines 240--241
+warning: main.tex:241: Underfull \hbox (badness 3354) in paragraph at lines 240--241
+warning: main.tex:241: Underfull \hbox (badness 3769) in paragraph at lines 240--241
+note: Running BibTeX on main.aux ...
+note: downloading IEEEtran.bst
+note: Rerunning TeX because bibtex was run ...
+warning: main.tex:107: Underfull \hbox (badness 2205) in paragraph at lines 106--107
+warning: main.tex:120: Underfull \hbox (badness 10000) in paragraph at lines 119--120
+warning: main.tex:120: Underfull \hbox (badness 4940) in paragraph at lines 119--120
+warning: main.tex:160: Underfull \hbox (badness 5245) in paragraph at lines 159--160
+warning: main.tex:175: Underfull \hbox (badness 1478) in paragraph at lines 174--175
+warning: main.tex:231: Underfull \hbox (badness 6808) in paragraph at lines 230--231
+warning: main.tex:231: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:241: Underfull \hbox (badness 10000) in paragraph at lines 240--241
+warning: main.tex:241: Underfull \hbox (badness 10000) in paragraph at lines 240--241
+warning: main.tex:241: Underfull \hbox (badness 3354) in paragraph at lines 240--241
+warning: main.tex:241: Underfull \hbox (badness 3769) in paragraph at lines 240--241
+note: Rerunning TeX because "main.out" changed ...
+warning: main.tex:107: Underfull \hbox (badness 2205) in paragraph at lines 106--107
+warning: main.tex:120: Underfull \hbox (badness 10000) in paragraph at lines 119--120
+warning: main.tex:120: Underfull \hbox (badness 4940) in paragraph at lines 119--120
+warning: main.tex:160: Underfull \hbox (badness 5245) in paragraph at lines 159--160
+warning: main.tex:175: Underfull \hbox (badness 1478) in paragraph at lines 174--175
+warning: main.tex:231: Underfull \hbox (badness 6808) in paragraph at lines 230--231
+warning: main.tex:231: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main.tex:241: Underfull \hbox (badness 10000) in paragraph at lines 240--241
+warning: main.tex:241: Underfull \hbox (badness 10000) in paragraph at lines 240--241
+warning: main.tex:241: Underfull \hbox (badness 3354) in paragraph at lines 240--241
+warning: main.tex:241: Underfull \hbox (badness 3769) in paragraph at lines 240--241
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+note: Running xdvipdfmx ...
+note: downloading cmr9.pfb
+note: downloading cmmi9.pfb
+note: downloading cmsy9.pfb
+note: downloading cmr10.pfb
+note: downloading cmmi10.pfb
+note: downloading cmmi7.pfb
+note: downloading cmsy10.pfb
+note: downloading cmr7.pfb
+note: downloading cmex10.pfb
+note: downloading cmsy7.pfb
+note: downloading cmbx10.pfb
+note: downloading cmmib10.pfb
+note: downloading msbm10.pfb
+note: downloading cmr8.pfb
+note: downloading cmsy8.pfb
+note: downloading cmmi8.pfb
+note: downloading cmr6.pfb
+note: downloading cmsy6.pfb
+note: Writing `build/main.blg` (379 B)
+note: Writing `build/main.bbl` (3.244140625 KiB)
+note: Writing `build/main.aux` (8.0517578125 KiB)
+note: Writing `build/main.log` (17.4775390625 KiB)
+note: Writing `build/main.pdf` (150.419921875 KiB)
+note: Writing `build/main.out` (4.296875 KiB)

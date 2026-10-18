@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "runtime_ground_mu": 1.0,
+  "runtime_ground_mu2": 1.0,
+  "loaded_physics_libraries": [
+    "/opt/ros/jazzy/opt/gz_dartsim_vendor/lib/libdart-collision-bullet.so.6.13.2",
+    "/opt/ros/jazzy/opt/gz_dartsim_vendor/lib/libdart-collision-ode.so.6.13.2",
+    "/opt/ros/jazzy/opt/gz_dartsim_vendor/lib/libdart-external-odelcpsolver.so.6.13.2",
+    "/opt/ros/jazzy/opt/gz_dartsim_vendor/lib/libdart.so.6.13.2",
+    "/opt/ros/jazzy/opt/gz_physics_vendor/lib/gz-physics-7/engine-plugins/libgz-physics7-dartsim-plugin.so.7.8.0",
+    "/opt/ros/jazzy/opt/gz_physics_vendor/lib/libgz-physics7.so.7.8.0"
+  ],
+  "source": "Gazebo generate_world_sdf service and loaded server libraries",
+  "parsing_note": "Ground model extracted separately; spawned URDF include URI is not XML-escaped by Gazebo"
+}

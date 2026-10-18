@@ -1,0 +1,587 @@
+{
+  "indexed": {
+    "date-parts": [
+      [
+        2026,
+        7,
+        24
+      ]
+    ],
+    "date-time": "2026-07-24T05:55:42Z",
+    "timestamp": 1784872542561,
+    "version": "3.55.0"
+  },
+  "reference-count": 28,
+  "publisher": "Elsevier BV",
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2021,
+            10,
+            1
+          ]
+        ],
+        "date-time": "2021-10-01T00:00:00Z",
+        "timestamp": 1633046400000
+      },
+      "content-version": "tdm",
+      "delay-in-days": 0,
+      "URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2021,
+            10,
+            1
+          ]
+        ],
+        "date-time": "2021-10-01T00:00:00Z",
+        "timestamp": 1633046400000
+      },
+      "content-version": "tdm",
+      "delay-in-days": 0,
+      "URL": "https://www.elsevier.com/legal/tdmrep-license"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2021,
+            10,
+            1
+          ]
+        ],
+        "date-time": "2021-10-01T00:00:00Z",
+        "timestamp": 1633046400000
+      },
+      "content-version": "stm-asf",
+      "delay-in-days": 0,
+      "URL": "https://doi.org/10.15223/policy-017"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2021,
+            10,
+            1
+          ]
+        ],
+        "date-time": "2021-10-01T00:00:00Z",
+        "timestamp": 1633046400000
+      },
+      "content-version": "stm-asf",
+      "delay-in-days": 0,
+      "URL": "https://doi.org/10.15223/policy-037"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2021,
+            10,
+            1
+          ]
+        ],
+        "date-time": "2021-10-01T00:00:00Z",
+        "timestamp": 1633046400000
+      },
+      "content-version": "stm-asf",
+      "delay-in-days": 0,
+      "URL": "https://doi.org/10.15223/policy-012"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2021,
+            10,
+            1
+          ]
+        ],
+        "date-time": "2021-10-01T00:00:00Z",
+        "timestamp": 1633046400000
+      },
+      "content-version": "stm-asf",
+      "delay-in-days": 0,
+      "URL": "https://doi.org/10.15223/policy-029"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2021,
+            10,
+            1
+          ]
+        ],
+        "date-time": "2021-10-01T00:00:00Z",
+        "timestamp": 1633046400000
+      },
+      "content-version": "stm-asf",
+      "delay-in-days": 0,
+      "URL": "https://doi.org/10.15223/policy-004"
+    }
+  ],
+  "content-domain": {
+    "domain": [
+      "elsevier.com",
+      "sciencedirect.com"
+    ],
+    "crossmark-restriction": true
+  },
+  "short-container-title": [
+    "Engineering Applications of Artificial Intelligence"
+  ],
+  "published-print": {
+    "date-parts": [
+      [
+        2021,
+        10
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.engappai.2021.104421",
+  "type": "journal-article",
+  "created": {
+    "date-parts": [
+      [
+        2021,
+        9,
+        3
+      ]
+    ],
+    "date-time": "2021-09-03T18:48:13Z",
+    "timestamp": 1630694893000
+  },
+  "page": "104421",
+  "update-policy": "https://doi.org/10.1016/elsevier_cm_policy",
+  "source": "Crossref",
+  "is-referenced-by-count": 33,
+  "special_numbering": "C",
+  "title": [
+    "WhONet: Wheel Odometry neural Network for vehicular localisation in GNSS-deprived environments"
+  ],
+  "prefix": "10.1016",
+  "volume": "105",
+  "author": [
+    {
+      "ORCID": "https://orcid.org/0000-0001-8033-9394",
+      "authenticated-orcid": false,
+      "given": "Uche",
+      "family": "Onyekpe",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Vasile",
+      "family": "Palade",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Anuradha",
+      "family": "Herath",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-0096-4016",
+      "authenticated-orcid": false,
+      "given": "Stratis",
+      "family": "Kanarachos",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-3618-6594",
+      "authenticated-orcid": false,
+      "given": "Michael E.",
+      "family": "Fitzpatrick",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "member": "78",
+  "reference": [
+    {
+      "key": "10.1016/j.engappai.2021.104421_b1",
+      "series-title": "Correction of systematic odometry errors in mobile robots, 9ad",
+      "author": "Borenstein",
+      "year": "1996"
+    },
+    {
+      "key": "10.1016/j.engappai.2021.104421_b2",
+      "series-title": "Measurement and correction of systematic odometry errors in mobile robots",
+      "author": "Borenstein",
+      "year": "1996"
+    },
+    {
+      "key": "10.1016/j.engappai.2021.104421_b3",
+      "series-title": "The utilization of single point positioning and multi-layers feed-forward network for INS/GPS integration",
+      "first-page": "258",
+      "author": "Chiang",
+      "year": "2003"
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.engappai.2021.104421_b4",
+      "doi-asserted-by": "crossref",
+      "first-page": "582",
+      "DOI": "10.1109/TAES.2008.4560208",
+      "article-title": "Constructive neural-networks-based MEMS/GPS integration scheme",
+      "volume": "44",
+      "author": "Chiang",
+      "year": "2008",
+      "journal-title": "IEEE Trans. Aerosp. Electron. Syst."
+    },
+    {
+      "key": "10.1016/j.engappai.2021.104421_b5",
+      "article-title": "An INS/GNSS integrated navigation in GNSS denied environment using recurrent neural network",
+      "author": "Dai",
+      "year": "2019",
+      "journal-title": "Def. Technol."
+    },
+    {
+      "issue": "5",
+      "key": "10.1016/j.engappai.2021.104421_b6",
+      "doi-asserted-by": "crossref",
+      "first-page": "1606",
+      "DOI": "10.1109/TIM.2006.881033",
+      "article-title": "The utilization of artificial neural networks for multisensor system integration in navigation and positioning instruments",
+      "volume": "55",
+      "author": "El-Sheimy",
+      "year": "2006",
+      "journal-title": "IEEE Trans. Instrum. Meas."
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.engappai.2021.104421_b7",
+      "doi-asserted-by": "crossref",
+      "first-page": "256",
+      "DOI": "10.3390/rs12020256",
+      "article-title": "A LSTM algorithm estimating pseudo measurements for aiding INS during GNSS signal outages",
+      "volume": "12",
+      "author": "Fang",
+      "year": "2020",
+      "journal-title": "Remote Sens."
+    },
+    {
+      "key": "10.1016/j.engappai.2021.104421_b8",
+      "series-title": "Accurate 3-D position and orientation method for indoor mobile robot navigation based on photoelectric scanning",
+      "author": "Huang",
+      "year": "2015"
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.engappai.2021.104421_b9",
+      "doi-asserted-by": "crossref",
+      "first-page": "1",
+      "DOI": "10.1561/2000000094",
+      "article-title": "Using inertial sensors for position and orientation estimation",
+      "volume": "11",
+      "author": "Kok",
+      "year": "2017",
+      "journal-title": "Found. Trends Signal Process."
+    },
+    {
+      "key": "10.1016/j.engappai.2021.104421_b10",
+      "doi-asserted-by": "crossref",
+      "unstructured": "Malleswaran, M., Vaidehi, V., Deborah, S.A., 2011c. CNN based GPS/INS data integration using new dynamic learning algorithm. In: Int. Conf. Recent Trends Inf. Technol. ICRTIT 2011, June, pp. 211\u2013216.",
+      "DOI": "10.1109/ICRTIT.2011.5972270"
+    },
+    {
+      "key": "10.1016/j.engappai.2021.104421_b11",
+      "doi-asserted-by": "crossref",
+      "unstructured": "Malleswaran, M., Vaidehi, V., Manjula, S., Deborah, S.A., 2011a. Performance comparison of HONNs and FFNNs in GPS and INS integration for vehicular navigation. In: Int. Conf. Recent Trends Inf. Technol. ICRTIT 2011, June, pp. 223\u2013228.",
+      "DOI": "10.1109/ICRTIT.2011.5972273"
+    },
+    {
+      "key": "10.1016/j.engappai.2021.104421_b12",
+      "doi-asserted-by": "crossref",
+      "unstructured": "Malleswaran, M., Vaidehi, V., Mohankumar, M., 2011b. A hybrid approach for GPS/INS integration using Kalman filter and IDNN. In: 3rd Int. Conf. Adv. Comput. ICoAC 2011, pp. 378\u2013383.",
+      "DOI": "10.1109/ICoAC.2011.6165205"
+    },
+    {
+      "issue": "5",
+      "key": "10.1016/j.engappai.2021.104421_b13",
+      "doi-asserted-by": "crossref",
+      "first-page": "367",
+      "DOI": "10.1080/08839514.2013.785793",
+      "article-title": "Performance analysis of various artificial intelligent neural networks for GPS/INS integration",
+      "volume": "27",
+      "author": "Malleswaran",
+      "year": "2013",
+      "journal-title": "Appl. Artif. Intell."
+    },
+    {
+      "issue": "1",
+      "key": "10.1016/j.engappai.2021.104421_b14",
+      "doi-asserted-by": "crossref",
+      "first-page": "48",
+      "DOI": "10.1016/j.inffus.2010.01.003",
+      "article-title": "GPS/INS integration utilizing dynamic neural networks for vehicular navigation",
+      "volume": "12",
+      "author": "Noureldin",
+      "year": "2011",
+      "journal-title": "Inf. Fusion"
+    },
+    {
+      "issue": "3",
+      "key": "10.1016/j.engappai.2021.104421_b15",
+      "doi-asserted-by": "crossref",
+      "first-page": "1077",
+      "DOI": "10.1109/TVT.2008.926076",
+      "article-title": "Performance enhancement of MEMS-based INS/GPS integration for low-cost navigation applications",
+      "volume": "58",
+      "author": "Noureldin",
+      "year": "2009",
+      "journal-title": "IEEE Trans. Veh. Technol."
+    },
+    {
+      "key": "10.1016/j.engappai.2021.104421_b16",
+      "series-title": "Deep Learning Applications, Vol. 2. Advances in Intelligent Systems and Computing, Vol. 1232",
+      "first-page": "229",
+      "article-title": "Vehicular localisation at high and low estimation rates during GNSS outages : A deep learning approach",
+      "author": "Onyekpe",
+      "year": "2020"
+    },
+    {
+      "key": "10.1016/j.engappai.2021.104421_b17",
+      "doi-asserted-by": "crossref",
+      "unstructured": "Onyekpe, U., Kanarachos, S., Palade, V., Christopoulos, S.-R.G., 2020b. Learning uncertainties in wheel odometry for vehicular localisation in GNSS deprived environments. In: International Conference on Machine Learning Applications (ICMLA).",
+      "DOI": "10.1109/ICMLA51294.2020.00121"
+    },
+    {
+      "issue": "3",
+      "key": "10.1016/j.engappai.2021.104421_b18",
+      "doi-asserted-by": "crossref",
+      "first-page": "1270",
+      "DOI": "10.3390/app11031270",
+      "article-title": "Learning to localise automated vehicles in challenging environments using inertial navigation systems (INS)",
+      "volume": "11",
+      "author": "Onyekpe",
+      "year": "2021",
+      "journal-title": "Appl. Sci."
+    },
+    {
+      "key": "10.1016/j.engappai.2021.104421_b19",
+      "series-title": "A quaternion gated recurrent unit neural network for sensor fusion, 12",
+      "first-page": "117",
+      "author": "Onyekpe",
+      "year": "2021"
+    },
+    {
+      "key": "10.1016/j.engappai.2021.104421_b20",
+      "article-title": "IO-VNBD: Inertial and odometry benchmark dataset for ground vehicle positioning",
+      "volume": "35",
+      "author": "Onyekpe",
+      "year": "2021",
+      "journal-title": "Data Br."
+    },
+    {
+      "key": "10.1016/j.engappai.2021.104421_b21",
+      "series-title": "Vincenty \u22c5 PyPI",
+      "author": "Pietrzak",
+      "year": "2016"
+    },
+    {
+      "key": "10.1016/j.engappai.2021.104421_b22",
+      "series-title": "Learning internal representations by error propagation",
+      "author": "Rumelhart",
+      "year": "1985"
+    },
+    {
+      "issue": "10",
+      "key": "10.1016/j.engappai.2021.104421_b23",
+      "doi-asserted-by": "crossref",
+      "first-page": "2783",
+      "DOI": "10.1088/0957-0233/17/10/033",
+      "article-title": "Bridging GPS outages using neural network estimates of INS position and velocity errors",
+      "volume": "17",
+      "author": "Semeniuk",
+      "year": "2006",
+      "journal-title": "Meas. Sci. Technol."
+    },
+    {
+      "issue": "3",
+      "key": "10.1016/j.engappai.2021.104421_b24",
+      "doi-asserted-by": "crossref",
+      "first-page": "8",
+      "DOI": "10.1109/MAES.2005.1412121",
+      "article-title": "Online INS/GPS integration with a radial basis function neural network",
+      "volume": "20",
+      "author": "Sharaf",
+      "year": "2005",
+      "journal-title": "IEEE Aerosp. Electron. Syst. Mag."
+    },
+    {
+      "key": "10.1016/j.engappai.2021.104421_b25",
+      "doi-asserted-by": "crossref",
+      "unstructured": "Simons-Morton, B.G., Ouimet, M.C., Wang, J., Klauer, S.G., Lee, S.E., Dingus, T.A., 2009. Hard braking events among novice teenage drivers by passenger characteristics. In: Proceedings of the... International Driving Symposium on Human Factors in Driver Assessment, Training, and Vehicle Design, pp. 236\u2013242.",
+      "DOI": "10.17077/drivingassessment.1327"
+    },
+    {
+      "key": "10.1016/j.engappai.2021.104421_b26",
+      "series-title": "VBOX Video HD2",
+      "year": "2019"
+    },
+    {
+      "issue": "176",
+      "key": "10.1016/j.engappai.2021.104421_b27",
+      "doi-asserted-by": "crossref",
+      "first-page": "88",
+      "DOI": "10.1179/sre.1975.23.176.88",
+      "article-title": "Direct and inverse solutions of geodesics on the ellipsoid with application of nested equations",
+      "volume": "23",
+      "author": "Vincenty",
+      "year": "1975",
+      "journal-title": "Surv. Rev."
+    },
+    {
+      "key": "10.1016/j.engappai.2021.104421_b28",
+      "article-title": "CUPAC\u2014The Coventry university public road dataset for automated cars",
+      "volume": "28",
+      "author": "Weber",
+      "year": "2020",
+      "journal-title": "Data Br."
+    }
+  ],
+  "container-title": [
+    "Engineering Applications of Artificial Intelligence"
+  ],
+  "original-title": [],
+  "language": "en",
+  "link": [
+    {
+      "URL": "https://api.elsevier.com/content/article/PII:S0952197621002694?httpAccept=text/xml",
+      "content-type": "text/xml",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+    },
+    {
+      "URL": "https://api.elsevier.com/content/article/PII:S0952197621002694?httpAccept=text/plain",
+      "content-type": "text/plain",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+    }
+  ],
+  "deposited": {
+    "date-parts": [
+      [
+        2025,
+        10,
+        16
+      ]
+    ],
+    "date-time": "2025-10-16T07:17:04Z",
+    "timestamp": 1760599024000
+  },
+  "score": 1,
+  "resource": {
+    "primary": {
+      "URL": "https://linkinghub.elsevier.com/retrieve/pii/S0952197621002694"
+    }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+    "date-parts": [
+      [
+        2021,
+        10
+      ]
+    ]
+  },
+  "references-count": 28,
+  "alternative-id": [
+    "S0952197621002694"
+  ],
+  "URL": "https://doi.org/10.1016/j.engappai.2021.104421",
+  "relation": {},
+  "ISSN": [
+    "0952-1976"
+  ],
+  "issn-type": [
+    {
+      "value": "0952-1976",
+      "type": "print"
+    }
+  ],
+  "subject": [],
+  "published": {
+    "date-parts": [
+      [
+        2021,
+        10
+      ]
+    ]
+  },
+  "assertion": [
+    {
+      "value": "Elsevier",
+      "name": "publisher",
+      "label": "This article is maintained by"
+    },
+    {
+      "value": "WhONet: Wheel Odometry neural Network for vehicular localisation in GNSS-deprived environments",
+      "name": "articletitle",
+      "label": "Article Title"
+    },
+    {
+      "value": "Engineering Applications of Artificial Intelligence",
+      "name": "journaltitle",
+      "label": "Journal Title"
+    },
+    {
+      "value": "https://doi.org/10.1016/j.engappai.2021.104421",
+      "name": "articlelink",
+      "label": "CrossRef DOI link to publisher maintained version"
+    },
+    {
+      "value": "article",
+      "name": "content_type",
+      "label": "Content Type"
+    },
+    {
+      "value": "\u00a9 2021 Elsevier Ltd. All rights reserved.",
+      "name": "copyright",
+      "label": "Copyright"
+    }
+  ],
+  "article-number": "104421"
+}

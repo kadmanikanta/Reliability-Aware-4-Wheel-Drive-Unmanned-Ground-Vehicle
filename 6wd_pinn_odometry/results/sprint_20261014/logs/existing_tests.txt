@@ -1,0 +1,321 @@
+Starting >>> conference_odometry
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+cachedir: /home/mani/robotics/reliability_aware_robot/6wd_pinn_odometry/ros2_ws/build/conference_odometry/.pytest_cache
+rootdir: /home/mani/robotics/reliability_aware_robot/6wd_pinn_odometry/ros2_ws/src/conference_odometry
+plugins: ament-xmllint-0.17.5, launch-testing-ros-0.26.12, ament-lint-0.17.5, ament-flake8-0.17.5, ament-copyright-0.17.5, launch-testing-3.4.11, ament-pep257-0.17.5, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+collected 3 items
+
+test/test_copyright.py s                                                 [ 33%]
+test/test_flake8.py F                                                    [ 66%]
+test/test_pep257.py .                                                    [100%]
+
+=================================== FAILURES ===================================
+_________________________________ test_flake8 __________________________________
+test/test_flake8.py:23: in test_flake8
+    assert rc == 0, \
+E   AssertionError: Found 44 code style errors / warnings:
+E     ./conference_odometry/estimators.py:4:1: I100 Import statements are in the wrong order. 'from dataclasses import dataclass' should be before 'import statistics'
+E     ./conference_odometry/estimators.py:8:5: Q000 Double quotes found but single quotes preferred
+E     ./conference_odometry/estimators.py:9:5: Q000 Double quotes found but single quotes preferred
+E     ./conference_odometry/estimators.py:10:5: Q000 Double quotes found but single quotes preferred
+E     ./conference_odometry/estimators.py:14:5: Q000 Double quotes found but single quotes preferred
+E     ./conference_odometry/estimators.py:15:5: Q000 Double quotes found but single quotes preferred
+E     ./conference_odometry/estimators.py:16:5: Q000 Double quotes found but single quotes preferred
+E     ./conference_odometry/estimators.py:32:30: Q000 Double quotes found but single quotes preferred
+E     ./conference_odometry/estimators.py:37:45: Q000 Double quotes found but single quotes preferred
+E     ./conference_odometry/estimators.py:39:27: Q000 Double quotes found but single quotes preferred
+E     ./conference_odometry/estimators.py:39:35: Q000 Double quotes found but single quotes preferred
+E     ./conference_odometry/estimators.py:40:30: Q000 Double quotes found but single quotes preferred
+E     ./conference_odometry/estimators.py:46:34: Q000 Double quotes found but single quotes preferred
+E     ./conference_odometry/estimators.py:49:34: Q000 Double quotes found but single quotes preferred
+E     ./conference_odometry/estimators.py:62:42: Q000 Double quotes found but single quotes preferred
+E     ./conference_odometry/odometry_node.py:5:1: I100 Import statements are in the wrong order. 'from dataclasses import dataclass' should be before 'import os'
+E     ./conference_odometry/odometry_node.py:13:1: I100 Import statements are in the wrong order. 'from nav_msgs.msg import Odometry' should be before 'from sensor_msgs.msg import JointState'
+E     ./conference_odometry/odometry_node.py:15:1: I101 Imported names are in the wrong order. Should be LEFT_WHEELS, RIGHT_WHEELS, SixWheelEstimator
+E     ./conference_odometry/odometry_node.py:15:1: I100 Import statements are in the wrong order. 'from conference_odometry.estimators import SixWheelEstimator, LEFT_WHEELS, RIGHT_WHEELS' should be before 'from nav_msgs.msg import Odometry'
+E     ./conference_odometry/odometry_node.py:32:26: Q000 Double quotes found but single quotes preferred
+E     ./conference_odometry/odometry_node.py:34:32: Q000 Double quotes found but single quotes preferred
+E     ./conference_odometry/odometry_node.py:35:32: Q000 Double quotes found but single quotes preferred
+E     ./conference_odometry/odometry_node.py:38:13: Q000 Double quotes found but single quotes preferred
+E     ./conference_odometry/odometry_node.py:42:13: Q000 Double quotes found but single quotes preferred
+E     ./conference_odometry/odometry_node.py:51:13: Q000 Double quotes found but single quotes preferred
+E     ./conference_odometry/odometry_node.py:52:13: Q000 Double quotes found but single quotes preferred
+E     ./conference_odometry/odometry_node.py:58:23: Q000 Double quotes found but single quotes preferred
+E     ./conference_odometry/odometry_node.py:62:23: Q000 Double quotes found but single quotes preferred
+E     ./conference_odometry/odometry_node.py:67:13: Q000 Double quotes found but single quotes preferred
+E     ./conference_odometry/odometry_node.py:73:13: Q000 Double quotes found but single quotes preferred
+E     ./conference_odometry/odometry_node.py:80:17: Q000 Double quotes found but single quotes preferred
+E     ./conference_odometry/odometry_node.py:113:14: Q000 Double quotes found but single quotes preferred
+E     ./conference_odometry/odometry_node.py:114:14: Q000 Double quotes found but single quotes preferred
+E     ./conference_odometry/odometry_node.py:152:36: Q000 Double quotes found but single quotes preferred
+E     ./conference_odometry/odometry_node.py:153:35: Q000 Double quotes found but single quotes preferred
+E     ./conference_odometry/odometry_node.py:195:33: Q000 Double quotes found but single quotes preferred
+E     ./conference_odometry/odometry_node.py:195:50: Q000 Double quotes found but single quotes preferred
+E     ./conference_odometry/odometry_node.py:196:17: Q000 Double quotes found but single quotes preferred
+E     ./conference_odometry/odometry_node.py:197:26: Q000 Double quotes found but single quotes preferred
+E     ./conference_odometry/odometry_node.py:202:17: Q000 Double quotes found but single quotes preferred
+E     ./conference_odometry/odometry_node.py:203:17: Q000 Double quotes found but single quotes preferred
+E     ./conference_odometry/odometry_node.py:219:16: Q000 Double quotes found but single quotes preferred
+E     ./setup.py:26:5: E122 continuation line missing indentation or outdented
+E     ./setup.py:29:1: E122 continuation line missing indentation or outdented
+E   assert 1 == 0
+----------------------------- Captured stdout call -----------------------------
+
+./conference_odometry/estimators.py:4:1: I100 Import statements are in the wrong order. 'from dataclasses import dataclass' should be before 'import statistics'
+from dataclasses import dataclass
+^
+
+./conference_odometry/estimators.py:8:5: Q000 Double quotes found but single quotes preferred
+    "front_left_wheel_joint",
+    ^
+
+./conference_odometry/estimators.py:9:5: Q000 Double quotes found but single quotes preferred
+    "middle_left_wheel_joint",
+    ^
+
+./conference_odometry/estimators.py:10:5: Q000 Double quotes found but single quotes preferred
+    "rear_left_wheel_joint",
+    ^
+
+./conference_odometry/estimators.py:14:5: Q000 Double quotes found but single quotes preferred
+    "front_right_wheel_joint",
+    ^
+
+./conference_odometry/estimators.py:15:5: Q000 Double quotes found but single quotes preferred
+    "middle_right_wheel_joint",
+    ^
+
+./conference_odometry/estimators.py:16:5: Q000 Double quotes found but single quotes preferred
+    "rear_right_wheel_joint",
+    ^
+
+./conference_odometry/estimators.py:32:30: Q000 Double quotes found but single quotes preferred
+            raise ValueError("Invalid robot dimensions")
+                             ^
+
+./conference_odometry/estimators.py:37:45: Q000 Double quotes found but single quotes preferred
+    def estimate(self, wheel_speeds, method="mean"):
+                                            ^
+
+./conference_odometry/estimators.py:39:27: Q000 Double quotes found but single quotes preferred
+        if method not in ("mean", "median"):
+                          ^
+
+./conference_odometry/estimators.py:39:35: Q000 Double quotes found but single quotes preferred
+        if method not in ("mean", "median"):
+                                  ^
+
+./conference_odometry/estimators.py:40:30: Q000 Double quotes found but single quotes preferred
+            raise ValueError("Unsupported method")
+                             ^
+
+./conference_odometry/estimators.py:46:34: Q000 Double quotes found but single quotes preferred
+                raise ValueError(f"Missing wheel: {joint}")
+                                 ^
+
+./conference_odometry/estimators.py:49:34: Q000 Double quotes found but single quotes preferred
+                raise ValueError(f"Invalid value: {joint}")
+                                 ^
+
+./conference_odometry/estimators.py:62:42: Q000 Double quotes found but single quotes preferred
+            statistics.mean if method == "mean"
+                                         ^
+
+./conference_odometry/odometry_node.py:5:1: I100 Import statements are in the wrong order. 'from dataclasses import dataclass' should be before 'import os'
+from dataclasses import dataclass
+^
+
+./conference_odometry/odometry_node.py:13:1: I100 Import statements are in the wrong order. 'from nav_msgs.msg import Odometry' should be before 'from sensor_msgs.msg import JointState'
+from nav_msgs.msg import Odometry
+^
+
+./conference_odometry/odometry_node.py:15:1: I101 Imported names are in the wrong order. Should be LEFT_WHEELS, RIGHT_WHEELS, SixWheelEstimator
+from conference_odometry.estimators import (
+^
+
+./conference_odometry/odometry_node.py:15:1: I100 Import statements are in the wrong order. 'from conference_odometry.estimators import SixWheelEstimator, LEFT_WHEELS, RIGHT_WHEELS' should be before 'from nav_msgs.msg import Odometry'
+from conference_odometry.estimators import (
+^
+
+./conference_odometry/odometry_node.py:32:26: Q000 Double quotes found but single quotes preferred
+        super().__init__("paired_odometry")
+                         ^
+
+./conference_odometry/odometry_node.py:34:32: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("wheel_radius", 0.04)
+                               ^
+
+./conference_odometry/odometry_node.py:35:32: Q000 Double quotes found but single quotes preferred
+        self.declare_parameter("wheel_separation", 0.22)
+                               ^
+
+./conference_odometry/odometry_node.py:38:13: Q000 Double quotes found but single quotes preferred
+            "wheel_radius"
+            ^
+
+./conference_odometry/odometry_node.py:42:13: Q000 Double quotes found but single quotes preferred
+            "wheel_separation"
+            ^
+
+./conference_odometry/odometry_node.py:51:13: Q000 Double quotes found but single quotes preferred
+            "mean": RobotPose(),
+            ^
+
+./conference_odometry/odometry_node.py:52:13: Q000 Double quotes found but single quotes preferred
+            "median": RobotPose(),
+            ^
+
+./conference_odometry/odometry_node.py:58:23: Q000 Double quotes found but single quotes preferred
+            Odometry, "/odom/mean", 10
+                      ^
+
+./conference_odometry/odometry_node.py:62:23: Q000 Double quotes found but single quotes preferred
+            Odometry, "/odom/median", 10
+                      ^
+
+./conference_odometry/odometry_node.py:67:13: Q000 Double quotes found but single quotes preferred
+            "/joint_states",
+            ^
+
+./conference_odometry/odometry_node.py:73:13: Q000 Double quotes found but single quotes preferred
+            "Paired six-wheel odometry node started"
+            ^
+
+./conference_odometry/odometry_node.py:80:17: Q000 Double quotes found but single quotes preferred
+                "JointState names/velocities mismatch"
+                ^
+
+./conference_odometry/odometry_node.py:113:14: Q000 Double quotes found but single quotes preferred
+            ("mean", self.mean_pub),
+             ^
+
+./conference_odometry/odometry_node.py:114:14: Q000 Double quotes found but single quotes preferred
+            ("median", self.median_pub),
+             ^
+
+./conference_odometry/odometry_node.py:152:36: Q000 Double quotes found but single quotes preferred
+            odom.header.frame_id = "odom"
+                                   ^
+
+./conference_odometry/odometry_node.py:153:35: Q000 Double quotes found but single quotes preferred
+            odom.child_frame_id = "base_footprint"
+                                  ^
+
+./conference_odometry/odometry_node.py:195:33: Q000 Double quotes found but single quotes preferred
+    domain = int(os.environ.get("ROS_DOMAIN_ID", "0"))
+                                ^
+
+./conference_odometry/odometry_node.py:195:50: Q000 Double quotes found but single quotes preferred
+    domain = int(os.environ.get("ROS_DOMAIN_ID", "0"))
+                                                 ^
+
+./conference_odometry/odometry_node.py:196:17: Q000 Double quotes found but single quotes preferred
+    lock_path = f"/tmp/reliability-6wd-{os.getuid()}-{domain}-paired-odometry.lock"
+                ^
+
+./conference_odometry/odometry_node.py:197:26: Q000 Double quotes found but single quotes preferred
+    with open(lock_path, "a+") as instance_lock:
+                         ^
+
+./conference_odometry/odometry_node.py:202:17: Q000 Double quotes found but single quotes preferred
+                f"Paired odometry already running for user {os.getuid()}, "
+                ^
+
+./conference_odometry/odometry_node.py:203:17: Q000 Double quotes found but single quotes preferred
+                f"ROS domain {domain}. Use the existing terminal or Ctrl+C first."
+                ^
+
+./conference_odometry/odometry_node.py:219:16: Q000 Double quotes found but single quotes preferred
+if __name__ == "__main__":
+               ^
+
+./setup.py:26:5: E122 continuation line missing indentation or outdented
+    'console_scripts': [
+    ^
+
+./setup.py:29:1: E122 continuation line missing indentation or outdented
+},
+^
+
+2     E122 continuation line missing indentation or outdented
+4     I100 Import statements are in the wrong order. 'from dataclasses import dataclass' should be before 'import statistics'
+1     I101 Imported names are in the wrong order. Should be LEFT_WHEELS, RIGHT_WHEELS, SixWheelEstimator
+37    Q000 Double quotes found but single quotes preferred
+
+7 files checked
+44 errors
+
+'E'-type errors: 2
+'I'-type errors: 5
+'Q'-type errors: 37
+
+Checked files:
+
+* ./setup.py
+* ./test/test_flake8.py
+* ./test/test_copyright.py
+* ./test/test_pep257.py
+* ./conference_odometry/estimators.py
+* ./conference_odometry/__init__.py
+* ./conference_odometry/odometry_node.py
+- generated xml file: /home/mani/robotics/reliability_aware_robot/6wd_pinn_odometry/ros2_ws/build/conference_odometry/pytest.xml -
+=========================== short test summary info ============================
+FAILED test/test_flake8.py::test_flake8 - AssertionError: Found 44 code style...
+==================== 1 failed, 1 passed, 1 skipped in 0.89s ====================
+Finished <<< conference_odometry [3.43s]	[ with test failures ]
+
+Summary: 1 package finished [4.26s]
+  1 package had test failures: conference_odometry
+build/conference_odometry/pytest.xml: 3 tests, 0 errors, 1 failure, 1 skipped
+- conference_odometry.test.test_flake8 test_flake8
+  <<< failure message
+    AssertionError: Found 44 code style errors / warnings:
+      ./conference_odometry/estimators.py:4:1: I100 Import statements are in the wrong order. 'from dataclasses import dataclass' should be before 'import statistics'
+      ./conference_odometry/estimators.py:8:5: Q000 Double quotes found but single quotes preferred
+      ./conference_odometry/estimators.py:9:5: Q000 Double quotes found but single quotes preferred
+      ./conference_odometry/estimators.py:10:5: Q000 Double quotes found but single quotes preferred
+      ./conference_odometry/estimators.py:14:5: Q000 Double quotes found but single quotes preferred
+      ./conference_odometry/estimators.py:15:5: Q000 Double quotes found but single quotes preferred
+      ./conference_odometry/estimators.py:16:5: Q000 Double quotes found but single quotes preferred
+      ./conference_odometry/estimators.py:32:30: Q000 Double quotes found but single quotes preferred
+      ./conference_odometry/estimators.py:37:45: Q000 Double quotes found but single quotes preferred
+      ./conference_odometry/estimators.py:39:27: Q000 Double quotes found but single quotes preferred
+      ./conference_odometry/estimators.py:39:35: Q000 Double quotes found but single quotes preferred
+      ./conference_odometry/estimators.py:40:30: Q000 Double quotes found but single quotes preferred
+      ./conference_odometry/estimators.py:46:34: Q000 Double quotes found but single quotes preferred
+      ./conference_odometry/estimators.py:49:34: Q000 Double quotes found but single quotes preferred
+      ./conference_odometry/estimators.py:62:42: Q000 Double quotes found but single quotes preferred
+      ./conference_odometry/odometry_node.py:5:1: I100 Import statements are in the wrong order. 'from dataclasses import dataclass' should be before 'import os'
+      ./conference_odometry/odometry_node.py:13:1: I100 Import statements are in the wrong order. 'from nav_msgs.msg import Odometry' should be before 'from sensor_msgs.msg import JointState'
+      ./conference_odometry/odometry_node.py:15:1: I101 Imported names are in the wrong order. Should be LEFT_WHEELS, RIGHT_WHEELS, SixWheelEstimator
+      ./conference_odometry/odometry_node.py:15:1: I100 Import statements are in the wrong order. 'from conference_odometry.estimators import SixWheelEstimator, LEFT_WHEELS, RIGHT_WHEELS' should be before 'from nav_msgs.msg import Odometry'
+      ./conference_odometry/odometry_node.py:32:26: Q000 Double quotes found but single quotes preferred
+      ./conference_odometry/odometry_node.py:34:32: Q000 Double quotes found but single quotes preferred
+      ./conference_odometry/odometry_node.py:35:32: Q000 Double quotes found but single quotes preferred
+      ./conference_odometry/odometry_node.py:38:13: Q000 Double quotes found but single quotes preferred
+      ./conference_odometry/odometry_node.py:42:13: Q000 Double quotes found but single quotes preferred
+      ./conference_odometry/odometry_node.py:51:13: Q000 Double quotes found but single quotes preferred
+      ./conference_odometry/odometry_node.py:52:13: Q000 Double quotes found but single quotes preferred
+      ./conference_odometry/odometry_node.py:58:23: Q000 Double quotes found but single quotes preferred
+      ./conference_odometry/odometry_node.py:62:23: Q000 Double quotes found but single quotes preferred
+      ./conference_odometry/odometry_node.py:67:13: Q000 Double quotes found but single quotes preferred
+      ./conference_odometry/odometry_node.py:73:13: Q000 Double quotes found but single quotes preferred
+      ./conference_odometry/odometry_node.py:80:17: Q000 Double quotes found but single quotes preferred
+      ./conference_odometry/odometry_node.py:113:14: Q000 Double quotes found but single quotes preferred
+      ./conference_odometry/odometry_node.py:114:14: Q000 Double quotes found but single quotes preferred
+      ./conference_odometry/odometry_node.py:152:36: Q000 Double quotes found but single quotes preferred
+      ./conference_odometry/odometry_node.py:153:35: Q000 Double quotes found but single quotes preferred
+      ./conference_odometry/odometry_node.py:195:33: Q000 Double quotes found but single quotes preferred
+      ./conference_odometry/odometry_node.py:195:50: Q000 Double quotes found but single quotes preferred
+      ./conference_odometry/odometry_node.py:196:17: Q000 Double quotes found but single quotes preferred
+      ./conference_odometry/odometry_node.py:197:26: Q000 Double quotes found but single quotes preferred
+      ./conference_odometry/odometry_node.py:202:17: Q000 Double quotes found but single quotes preferred
+      ./conference_odometry/odometry_node.py:203:17: Q000 Double quotes found but single quotes preferred
+      ./conference_odometry/odometry_node.py:219:16: Q000 Double quotes found but single quotes preferred
+      ./setup.py:26:5: E122 continuation line missing indentation or outdented
+      ./setup.py:29:1: E122 continuation line missing indentation or outdented
+    assert 1 == 0
+  >>>
+
+Summary: 3 tests, 0 errors, 1 failure, 1 skipped

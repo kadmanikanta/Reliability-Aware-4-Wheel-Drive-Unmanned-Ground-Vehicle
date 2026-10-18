@@ -1,0 +1,67 @@
+{
+  "seed": 20261017,
+  "epochs": 120,
+  "architecture": [
+    8,
+    32,
+    32,
+    2
+  ],
+  "activation": "tanh",
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "batch_windows": 64,
+  "supervised": "MSE of scaled residual body forward/yaw velocity",
+  "physics": "0.5 s midpoint-unicycle SE(2) transition consistency with measured GT",
+  "physics_weight_M3": 0,
+  "physics_weight_M4": 1.0,
+  "selection": "minimum validation mean(position_RMSE_m + 0.2*heading_RMSE_rad)",
+  "labels": "31-point cubic Savitzky-Golay derivative on uniform time grid",
+  "output_residual_scale": [
+    0.20000000298023224,
+    0.6000000238418579
+  ],
+  "torch_version": "2.14.1+cpu",
+  "split_manifest": {
+    "train": [
+      "train_combined_1",
+      "train_combined_2",
+      "train_straight_1",
+      "train_straight_2",
+      "train_turning_1",
+      "train_turning_2"
+    ],
+    "validation": [
+      "val_combined",
+      "val_straight",
+      "val_turning"
+    ],
+    "test": [
+      "test_combined_1",
+      "test_combined_2",
+      "test_combined_3",
+      "test_straight_1",
+      "test_straight_2",
+      "test_straight_3",
+      "test_turning_1",
+      "test_turning_2_retry1",
+      "test_turning_3"
+    ]
+  },
+  "train_rows": 62404,
+  "train_windows": 6128,
+  "validation_windows": 2420,
+  "scaler_source": "training trajectories only",
+  "ground_truth_input": false,
+  "feature_order": [
+    "r*w_FL",
+    "r*w_ML",
+    "r*w_RL",
+    "r*w_FR",
+    "r*w_MR",
+    "r*w_RR",
+    "median_v",
+    "median_w"
+  ],
+  "held_out_policy": "No test measurement file opened during training or checkpoint selection"
+}

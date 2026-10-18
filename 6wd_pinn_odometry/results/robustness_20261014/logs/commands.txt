@@ -1,0 +1,57 @@
+# Research commands executed inside Ubuntu-24.04.
+# Working directory: /home/mani/robotics/reliability_aware_robot
+# Separate terminals held simulation and paired odometry.
+# Collection/training started 2026-10-14; final physical evaluation/audit resumed 2026-10-15.
+source /opt/ros/jazzy/setup.bash
+source ros2_ws/install/local_setup.bash
+source 6wd_pinn_odometry/ros2_ws/install/local_setup.bash
+export ROS_DOMAIN_ID=0
+
+# Low-friction environment, first:
+export SIXWD_EXPERIMENT_WORLD_ROOT=/home/mani/robotics/reliability_aware_robot/6wd_pinn_odometry/results/robustness_20261014/low_friction
+ros2 launch 6wd_pinn_odometry/results/robustness_20261014/scripts/physical.launch.py
+ros2 run conference_odometry paired_odometry --ros-args -p use_sim_time:=true
+python3 6wd_pinn_odometry/scripts/verify_singletons.py --duration 5
+# Initial timestamp check failed. Preserved retry passed:
+python3 6wd_pinn_odometry/scripts/verify_singletons.py --duration 8
+gz service -s /world/empty_world/generate_world_sdf --reqtype gz.msgs.SdfGeneratorConfig --reptype gz.msgs.StringMsg --timeout 5000 --req ''
+# Protobuf StringMsg response decoded to logs/runtime_world.sdf, preserving original response.
+python3 6wd_pinn_odometry/results/robustness_20261014/scripts/verify_friction.py --run 6wd_pinn_odometry/results/robustness_20261014/low_friction
+python3 6wd_pinn_odometry/results/robustness_20261014/scripts/collect.py --config 6wd_pinn_odometry/results/robustness_20261014/low_friction/experiment_config.json --out 6wd_pinn_odometry/results/robustness_20261014/low_friction --only low_friction_pilot_straight
+python3 6wd_pinn_odometry/results/robustness_20261014/scripts/collect.py --config 6wd_pinn_odometry/results/robustness_20261014/low_friction/experiment_config.json --out 6wd_pinn_odometry/results/robustness_20261014/low_friction --only low_friction_straight_1,low_friction_turning_1,low_friction_combined_1,low_friction_straight_2,low_friction_turning_2,low_friction_combined_2,low_friction_straight_3,low_friction_turning_3,low_friction_combined_3
+python3 6wd_pinn_odometry/results/sprint_20261014/scripts/verify_live.py
+# SIGINT sent only to the identified owned simulation launch and paired node.
+ros2 node list --no-daemon
+
+# Control, second, after empty ROS graph:
+export SIXWD_EXPERIMENT_WORLD_ROOT=/home/mani/robotics/reliability_aware_robot/6wd_pinn_odometry/results/robustness_20261014/control
+ros2 launch 6wd_pinn_odometry/results/robustness_20261014/scripts/physical.launch.py
+ros2 run conference_odometry paired_odometry --ros-args -p use_sim_time:=true
+python3 6wd_pinn_odometry/scripts/verify_singletons.py --duration 8
+gz service -s /world/empty_world/generate_world_sdf --reqtype gz.msgs.SdfGeneratorConfig --reptype gz.msgs.StringMsg --timeout 5000 --req ''
+python3 6wd_pinn_odometry/results/robustness_20261014/scripts/verify_friction.py --run 6wd_pinn_odometry/results/robustness_20261014/control
+python3 6wd_pinn_odometry/results/robustness_20261014/scripts/collect.py --config 6wd_pinn_odometry/results/robustness_20261014/control/experiment_config.json --out 6wd_pinn_odometry/results/robustness_20261014/control
+
+# Four additional neural training seeds (same data/hyperparameters; no test measurement files):
+6wd_pinn_odometry/results/sprint_20261014/.venv/bin/python 6wd_pinn_odometry/results/robustness_20261014/scripts/run_seeds.py
+6wd_pinn_odometry/results/sprint_20261014/.venv/bin/python 6wd_pinn_odometry/results/robustness_20261014/scripts/evaluate_extension.py sensor
+6wd_pinn_odometry/results/sprint_20261014/.venv/bin/python 6wd_pinn_odometry/results/robustness_20261014/scripts/evaluate_extension.py multiseed
+6wd_pinn_odometry/results/sprint_20261014/.venv/bin/python 6wd_pinn_odometry/results/robustness_20261014/scripts/test_robustness.py
+
+# Resumed finalization 2026-10-15:
+python3 6wd_pinn_odometry/results/sprint_20261014/scripts/verify_live.py
+python3 6wd_pinn_odometry/scripts/verify_singletons.py --duration 5
+6wd_pinn_odometry/results/sprint_20261014/.venv/bin/python 6wd_pinn_odometry/results/robustness_20261014/scripts/evaluate_extension.py physical
+# Verified stationary with no command publisher, then SIGINT to exact owned PIDs.
+ros2 node list --no-daemon --spin-time 3
+6wd_pinn_odometry/results/sprint_20261014/.venv/bin/python 6wd_pinn_odometry/results/robustness_20261014/scripts/audit_extension.py
+python3 6wd_pinn_odometry/results/robustness_20261014/scripts/document_results.py
+
+# Reproduction helper and figure rendering smoke tests:
+python3 6wd_pinn_odometry/results/robustness_20261014/scripts/prepare_seeds.py --destination 6wd_pinn_odometry/results/robustness_20261014/provenance/verified_seed_reproduction
+6wd_pinn_odometry/results/sprint_20261014/.venv/bin/python 6wd_pinn_odometry/results/robustness_20261014/scripts/render_figures.py
+
+# Final delivery verification:
+python3 6wd_pinn_odometry/results/robustness_20261014/scripts/audit_delivery.py
+git diff --check
+git status --short

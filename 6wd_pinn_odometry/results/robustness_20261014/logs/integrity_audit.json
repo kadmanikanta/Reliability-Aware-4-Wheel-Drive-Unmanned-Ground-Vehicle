@@ -1,0 +1,1012 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "frozen_baseline_scientific_artifacts_unchanged",
+      "status": "PASS",
+      "files": 248
+    },
+    {
+      "check": "journal_and_original_platform_sources_unchanged",
+      "status": "PASS",
+      "files": 15
+    },
+    {
+      "check": "seed_20261014_same_training_protocol",
+      "status": "PASS"
+    },
+    {
+      "check": "seed_20261014_M3_checkpoint_selection_and_integrity",
+      "status": "PASS"
+    },
+    {
+      "check": "seed_20261014_M4_checkpoint_selection_and_integrity",
+      "status": "PASS"
+    },
+    {
+      "check": "seed_20261015_same_training_protocol",
+      "status": "PASS"
+    },
+    {
+      "check": "seed_20261015_M3_checkpoint_selection_and_integrity",
+      "status": "PASS"
+    },
+    {
+      "check": "seed_20261015_M4_checkpoint_selection_and_integrity",
+      "status": "PASS"
+    },
+    {
+      "check": "seed_20261015_test_measurements_physically_absent",
+      "status": "PASS"
+    },
+    {
+      "check": "seed_20261015_identical_training_validation_measurements",
+      "status": "PASS"
+    },
+    {
+      "check": "seed_20261016_same_training_protocol",
+      "status": "PASS"
+    },
+    {
+      "check": "seed_20261016_M3_checkpoint_selection_and_integrity",
+      "status": "PASS"
+    },
+    {
+      "check": "seed_20261016_M4_checkpoint_selection_and_integrity",
+      "status": "PASS"
+    },
+    {
+      "check": "seed_20261016_test_measurements_physically_absent",
+      "status": "PASS"
+    },
+    {
+      "check": "seed_20261016_identical_training_validation_measurements",
+      "status": "PASS"
+    },
+    {
+      "check": "seed_20261017_same_training_protocol",
+      "status": "PASS"
+    },
+    {
+      "check": "seed_20261017_M3_checkpoint_selection_and_integrity",
+      "status": "PASS"
+    },
+    {
+      "check": "seed_20261017_M4_checkpoint_selection_and_integrity",
+      "status": "PASS"
+    },
+    {
+      "check": "seed_20261017_test_measurements_physically_absent",
+      "status": "PASS"
+    },
+    {
+      "check": "seed_20261017_identical_training_validation_measurements",
+      "status": "PASS"
+    },
+    {
+      "check": "seed_20261018_same_training_protocol",
+      "status": "PASS"
+    },
+    {
+      "check": "seed_20261018_M3_checkpoint_selection_and_integrity",
+      "status": "PASS"
+    },
+    {
+      "check": "seed_20261018_M4_checkpoint_selection_and_integrity",
+      "status": "PASS"
+    },
+    {
+      "check": "seed_20261018_test_measurements_physically_absent",
+      "status": "PASS"
+    },
+    {
+      "check": "seed_20261018_identical_training_validation_measurements",
+      "status": "PASS"
+    },
+    {
+      "check": "complete_extended_encoder_table",
+      "status": "PASS"
+    },
+    {
+      "check": "complete_physical_table",
+      "status": "PASS"
+    },
+    {
+      "check": "encoder_identical_inputs_test_turning_2_retry1_C4",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_2_retry1_C4_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_2_retry1_C4_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_2_retry1_C4_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_2_retry1_C4_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "encoder_identical_inputs_test_turning_2_retry1_C5",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_2_retry1_C5_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_2_retry1_C5_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_2_retry1_C5_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_2_retry1_C5_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "encoder_identical_inputs_test_turning_2_retry1_G1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_2_retry1_G1_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_2_retry1_G1_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_2_retry1_G1_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_2_retry1_G1_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "encoder_identical_inputs_test_turning_2_retry1_G2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_2_retry1_G2_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_2_retry1_G2_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_2_retry1_G2_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_2_retry1_G2_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "encoder_identical_inputs_test_straight_1_C4",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_1_C4_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_1_C4_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_1_C4_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_1_C4_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "encoder_identical_inputs_test_straight_1_C5",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_1_C5_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_1_C5_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_1_C5_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_1_C5_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "encoder_identical_inputs_test_straight_1_G1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_1_G1_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_1_G1_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_1_G1_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_1_G1_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "encoder_identical_inputs_test_straight_1_G2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_1_G2_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_1_G2_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_1_G2_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_1_G2_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "encoder_identical_inputs_test_straight_3_C4",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_3_C4_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_3_C4_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_3_C4_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_3_C4_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "encoder_identical_inputs_test_straight_3_C5",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_3_C5_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_3_C5_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_3_C5_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_3_C5_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "encoder_identical_inputs_test_straight_3_G1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_3_G1_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_3_G1_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_3_G1_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_3_G1_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "encoder_identical_inputs_test_straight_3_G2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_3_G2_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_3_G2_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_3_G2_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_3_G2_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "encoder_identical_inputs_test_turning_3_C4",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_3_C4_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_3_C4_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_3_C4_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_3_C4_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "encoder_identical_inputs_test_turning_3_C5",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_3_C5_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_3_C5_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_3_C5_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_3_C5_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "encoder_identical_inputs_test_turning_3_G1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_3_G1_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_3_G1_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_3_G1_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_3_G1_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "encoder_identical_inputs_test_turning_3_G2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_3_G2_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_3_G2_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_3_G2_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_3_G2_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "encoder_identical_inputs_test_straight_2_C4",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_2_C4_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_2_C4_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_2_C4_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_2_C4_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "encoder_identical_inputs_test_straight_2_C5",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_2_C5_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_2_C5_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_2_C5_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_2_C5_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "encoder_identical_inputs_test_straight_2_G1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_2_G1_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_2_G1_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_2_G1_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_2_G1_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "encoder_identical_inputs_test_straight_2_G2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_2_G2_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_2_G2_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_2_G2_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_straight_2_G2_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "encoder_identical_inputs_test_combined_2_C4",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_2_C4_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_2_C4_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_2_C4_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_2_C4_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "encoder_identical_inputs_test_combined_2_C5",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_2_C5_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_2_C5_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_2_C5_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_2_C5_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "encoder_identical_inputs_test_combined_2_G1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_2_G1_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_2_G1_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_2_G1_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_2_G1_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "encoder_identical_inputs_test_combined_2_G2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_2_G2_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_2_G2_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_2_G2_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_2_G2_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "encoder_identical_inputs_test_combined_3_C4",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_3_C4_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_3_C4_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_3_C4_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_3_C4_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "encoder_identical_inputs_test_combined_3_C5",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_3_C5_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_3_C5_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_3_C5_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_3_C5_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "encoder_identical_inputs_test_combined_3_G1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_3_G1_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_3_G1_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_3_G1_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_3_G1_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "encoder_identical_inputs_test_combined_3_G2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_3_G2_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_3_G2_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_3_G2_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_3_G2_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "encoder_identical_inputs_test_combined_1_C4",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_1_C4_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_1_C4_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_1_C4_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_1_C4_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "encoder_identical_inputs_test_combined_1_C5",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_1_C5_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_1_C5_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_1_C5_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_1_C5_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "encoder_identical_inputs_test_combined_1_G1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_1_G1_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_1_G1_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_1_G1_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_1_G1_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "encoder_identical_inputs_test_combined_1_G2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_1_G2_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_1_G2_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_1_G2_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_combined_1_G2_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "encoder_identical_inputs_test_turning_1_C4",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_1_C4_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_1_C4_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_1_C4_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_1_C4_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "encoder_identical_inputs_test_turning_1_C5",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_1_C5_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_1_C5_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_1_C5_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_1_C5_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "encoder_identical_inputs_test_turning_1_G1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_1_G1_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_1_G1_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_1_G1_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_1_G1_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "encoder_identical_inputs_test_turning_1_G2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_1_G2_M1",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_1_G2_M2",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_1_G2_M3",
+      "status": "PASS"
+    },
+    {
+      "check": "finite_test_turning_1_G2_M4",
+      "status": "PASS"
+    },
+    {
+      "check": "runtime_friction_control",
+      "status": "PASS"
+    },
+    {
+      "check": "stationary_and_controllers_control",
+      "status": "PASS"
+    },
+    {
+      "check": "clean_shutdown_control",
+      "status": "PASS"
+    },
+    {
+      "check": "physical_unmodified_identical_inputs_control_straight_1",
+      "status": "PASS"
+    },
+    {
+      "check": "physical_unmodified_identical_inputs_control_turning_1",
+      "status": "PASS"
+    },
+    {
+      "check": "physical_unmodified_identical_inputs_control_combined_1",
+      "status": "PASS"
+    },
+    {
+      "check": "physical_unmodified_identical_inputs_control_straight_2",
+      "status": "PASS"
+    },
+    {
+      "check": "physical_unmodified_identical_inputs_control_turning_2",
+      "status": "PASS"
+    },
+    {
+      "check": "physical_unmodified_identical_inputs_control_combined_2",
+      "status": "PASS"
+    },
+    {
+      "check": "physical_unmodified_identical_inputs_control_straight_3",
+      "status": "PASS"
+    },
+    {
+      "check": "physical_unmodified_identical_inputs_control_turning_3",
+      "status": "PASS"
+    },
+    {
+      "check": "physical_unmodified_identical_inputs_control_combined_3",
+      "status": "PASS"
+    },
+    {
+      "check": "physical_nonoverlapping_trials_control",
+      "status": "PASS"
+    },
+    {
+      "check": "runtime_friction_low_friction",
+      "status": "PASS"
+    },
+    {
+      "check": "stationary_and_controllers_low_friction",
+      "status": "PASS"
+    },
+    {
+      "check": "clean_shutdown_low_friction",
+      "status": "PASS"
+    },
+    {
+      "check": "physical_unmodified_identical_inputs_low_friction_straight_1",
+      "status": "PASS"
+    },
+    {
+      "check": "physical_unmodified_identical_inputs_low_friction_turning_1",
+      "status": "PASS"
+    },
+    {
+      "check": "physical_unmodified_identical_inputs_low_friction_combined_1",
+      "status": "PASS"
+    },
+    {
+      "check": "physical_unmodified_identical_inputs_low_friction_straight_2",
+      "status": "PASS"
+    },
+    {
+      "check": "physical_unmodified_identical_inputs_low_friction_turning_2",
+      "status": "PASS"
+    },
+    {
+      "check": "physical_unmodified_identical_inputs_low_friction_combined_2",
+      "status": "PASS"
+    },
+    {
+      "check": "physical_unmodified_identical_inputs_low_friction_straight_3",
+      "status": "PASS"
+    },
+    {
+      "check": "physical_unmodified_identical_inputs_low_friction_turning_3",
+      "status": "PASS"
+    },
+    {
+      "check": "physical_unmodified_identical_inputs_low_friction_combined_3",
+      "status": "PASS"
+    },
+    {
+      "check": "physical_nonoverlapping_trials_low_friction",
+      "status": "PASS"
+    },
+    {
+      "check": "all_18_physical_timing_and_replay_checks",
+      "status": "PASS",
+      "max_gt_bracket_s": 0.018000000000000002,
+      "max_encoder_gap_s": 0.03200000000000003,
+      "duplicate_stamps": 12,
+      "max_replay_pose_difference": 4.605205106145149e-13
+    },
+    {
+      "check": "matched_physical_commands_straight",
+      "status": "PASS"
+    },
+    {
+      "check": "matched_physical_commands_turning",
+      "status": "PASS"
+    },
+    {
+      "check": "matched_physical_commands_combined",
+      "status": "PASS"
+    },
+    {
+      "check": "physical_slip_acceptance",
+      "status": "PASS"
+    },
+    {
+      "check": "saved_metrics_recompute",
+      "status": "PASS",
+      "max_difference": 0.0
+    },
+    {
+      "check": "four_method_inference_reproduces_saved_poses",
+      "status": "PASS",
+      "max_difference": 0.0
+    },
+    {
+      "check": "complete_multiseed_table",
+      "status": "PASS"
+    },
+    {
+      "check": "aggregate_recomputed_extended_fault_summary.csv",
+      "status": "PASS",
+      "max_difference": 0.0
+    },
+    {
+      "check": "aggregate_recomputed_physical_summary.csv",
+      "status": "PASS",
+      "max_difference": 0.0
+    },
+    {
+      "check": "aggregate_recomputed_physical_by_motion.csv",
+      "status": "PASS",
+      "max_difference": 0.0
+    },
+    {
+      "check": "aggregate_recomputed_multiseed_per_seed.csv",
+      "status": "PASS",
+      "max_difference": 0.0
+    },
+    {
+      "check": "seed_means_and_sample_standard_deviations",
+      "status": "PASS",
+      "max_difference": 0.0
+    }
+  ],
+  "check_count": 246,
+  "baseline_frozen": true,
+  "physical_tests": 18,
+  "encoder_test_trajectories": 9,
+  "neural_seeds": 5,
+  "caveats": [
+    "Twelve duplicate physical encoder stamps retained raw and deduplicated as live zero-dt behavior",
+    "Initial low-friction startup timestamp check failed; preserved retry passed",
+    "Pre-existing lint and CRLF whitespace failures remain separate"
+  ]
+}

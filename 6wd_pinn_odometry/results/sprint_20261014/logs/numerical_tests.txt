@@ -1,0 +1,18 @@
+test_bad_geometry_rejected (__main__.ExperimentNumerics.test_bad_geometry_rejected) ... ok
+test_bad_time_rejected (__main__.ExperimentNumerics.test_bad_time_rejected) ... ok
+test_corruption_is_paired_and_does_not_modify_raw (__main__.ExperimentNumerics.test_corruption_is_paired_and_does_not_modify_raw) ... ok
+test_differentiable_rollout_matches_baseline (__main__.ExperimentNumerics.test_differentiable_rollout_matches_baseline) ... ok
+test_metric_definition_and_heading_wrap (__main__.ExperimentNumerics.test_metric_definition_and_heading_wrap) ... ok
+test_nominal_analytic_velocity (__main__.ExperimentNumerics.test_nominal_analytic_velocity) ... ok
+test_nonfinite_and_missing_encoder_rejected (__main__.ExperimentNumerics.test_nonfinite_and_missing_encoder_rejected) ... ok
+test_one_outlier_and_majority_breakdown (__main__.ExperimentNumerics.test_one_outlier_and_majority_breakdown) ... ok
+test_physics_loss_changes_parameter_gradient (__main__.ExperimentNumerics.test_physics_loss_changes_parameter_gradient) ... ok
+test_quarter_circle_analytic_pose (__main__.ExperimentNumerics.test_quarter_circle_analytic_pose) ... ok
+test_repeated_encoder_stamp_matches_live_first_sample_policy (__main__.ExperimentNumerics.test_repeated_encoder_stamp_matches_live_first_sample_policy) ... ok
+test_world_frame_and_yaw_unwrap (__main__.ExperimentNumerics.test_world_frame_and_yaw_unwrap) ... ok
+test_zero_is_valid_fault_value (__main__.ExperimentNumerics.test_zero_is_valid_fault_value) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.066s
+
+OK

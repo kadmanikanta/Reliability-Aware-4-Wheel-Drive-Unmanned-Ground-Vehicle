@@ -1,0 +1,76 @@
+{
+  "name": "Post-benchmark robustness extension",
+  "fixed_before_new_evaluation": true,
+  "deadline_utc": "2026-10-14T06:23:26Z",
+  "frozen_model_run": "sprint_20261014",
+  "physical": {
+    "ground_friction_mu_values": [
+      1.0,
+      0.002
+    ],
+    "mu2_equals_mu": true,
+    "encoder_corruption": false,
+    "engine": "Existing Gazebo Harmonic default; inspect runtime",
+    "repeats_per_motion": 3,
+    "lead_stop_s": 4,
+    "tail_stop_s": 15,
+    "low_friction_is_severe_stress_test_not_calibrated_material": true,
+    "slip_acceptance": "Straight trials: wheel speed > 0.05 m/s and positive longitudinal slip ratio > 0.2 for >= 1 s; runtime ground friction must match requested SDF"
+  },
+  "additional_encoder_conditions": {
+    "C4": {
+      "kind": "opposite_side_outliers",
+      "indices": [
+        2,
+        5
+      ],
+      "bias_rad_s": 8,
+      "window_fraction": [
+        0.25,
+        0.75
+      ]
+    },
+    "C5": {
+      "kind": "intermittent_stale_velocity",
+      "index": 2,
+      "window_fraction": [
+        0.25,
+        0.75
+      ],
+      "period_s": 2.0,
+      "hold_duration_s": 1.0,
+      "timestamp_policy": "retain correct message timestamps; freeze selected velocity only"
+    },
+    "G1": {
+      "kind": "unseen_wheel_and_negative_bias",
+      "indices": [
+        3
+      ],
+      "bias_rad_s": -8,
+      "window_fraction": [
+        0.25,
+        0.75
+      ]
+    },
+    "G2": {
+      "kind": "unseen_magnitude",
+      "indices": [
+        2
+      ],
+      "bias_rad_s": 16,
+      "window_fraction": [
+        0.25,
+        0.75
+      ]
+    }
+  },
+  "neural_seeds": [
+    20261014,
+    20261015,
+    20261016,
+    20261017,
+    20261018
+  ],
+  "training": "same original train/validation split, architecture, epochs and loss weight; no hyperparameter changes after test",
+  "statistics": "report per-seed metrics and paired M4-minus-M3 changes; no significance claim from five seeds"
+}
